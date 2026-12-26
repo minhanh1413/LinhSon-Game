@@ -2092,6 +2092,8 @@ addEventListener('DOMContentLoaded',()=>{
  // A charm goes up as paper, turns at the top, then comes down on the foes.
  // turn, fall and land are seconds after the throw.
  const TOSS={up:.37,turn:.84,fall:1.14,land:1.95}
+ // The chibi Luyện Khí toss keeps the painted charm until frame 10, so the flying paper waits for that release.
+ const tossUp=()=>realm()===0&&slots?.has('hero-ngu-r0')?.536:TOSS.up
  // Soles of a foe: where shadows lie and charms come down.
  const sole=m=>m.y+(m.elite?34:21)
  // A pack stands in two rows. What covers the pack rests on the front row's ground.
@@ -2519,7 +2521,7 @@ addEventListener('DOMContentLoaded',()=>{
   // The foe may have fallen while the arm was still drawing back.
   if(v.m.hp<=0&&front)v.m=front
  }
- for(const z of fx)if(z.scroll&&!z.origin&&t-z.start>=TOSS.up)z.origin=handAt(t)
+ for(const z of fx)if(z.scroll&&!z.origin&&t-z.start>=tossUp())z.origin=handAt(t)
  for(const z of fx)if(z.scroll&&!z.done){
   const v=PhuLuc.list[z.spell],age=t-z.start
   // The fall follows its foe, and picks another one while there is still time to turn.
@@ -2665,9 +2667,9 @@ addEventListener('DOMContentLoaded',()=>{
  // The paper leaves the hand, grows as it climbs, burns at the top and turns into its element,
  // which comes straight down on the foes. All of it from painted cells.
  function paintCharm(z,f,hx,hy){
-  if(z.done||f<TOSS.up)return
+  if(z.done||f<tossUp())return
   const v=PhuLuc.list[z.spell],self=v.look==='self',[sx,sy]=z.origin||[hx-10,hy-52]
-  const turn=self?.6:TOSS.turn,rise=Math.min(1,(f-TOSS.up)/(turn-TOSS.up)),ease=1-(1-rise)**2
+  const turn=self?.6:TOSS.turn,rise=Math.min(1,(f-tossUp())/(turn-tossUp())),ease=1-(1-rise)**2
   const topX=self?hx:Math.min(252,Math.max(duel?170:212,z.to[0]-12)),topY=self?hy-86:Math.max(172,sy-108)
   const x=sx+(topX-sx)*ease,y=sy+(topY-sy)*ease,flutter=Math.floor(f*13)%4
   const sheet=(k,x,y,w)=>tile(PhuLuc.paper(z.spell),8,5,k,(z.spell-1)%5,x,y,w)

@@ -420,7 +420,7 @@ window.XemThu=(()=>{
   post({hello:{
    groups:Object.entries(groups).map(([id,g])=>({id,name:g.name,tiers:!!g.tiers,still:!!g.still,boss:!!g.boss,items:g.list().map(v=>({...v,icon:v.icon&&icon(v.icon)}))})),
    tiers:SoulBond.tiers,maps:P.maps.map(v=>v[0]),bosses:P.bosses.map(v=>v[0]),
-   realms:[2,3,4].map(r=>({id:r,name:RoadCore.ranks[r][0].name.replace(' sơ kỳ','')}))}})
+   realms:[0,1,2,3,4].map(r=>({id:r,name:RoadCore.ranks[r][0].name.replace(' sơ kỳ','')}))}})
  }
  return {images,hook}
 })()
