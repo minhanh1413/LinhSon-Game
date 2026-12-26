@@ -1,0 +1,75 @@
+/* Batch 17 · Full-height sheets share one coordinate system. */
+#road.managing:is(.menu15,.menu18,.menu23) article{inset:0;z-index:22;max-height:none;padding:0;margin:0;border:0;outline:none;border-radius:0;background:#ede3ca url(../assets/sprites/hud17/cp-01.webp) center/cover;overflow:hidden;container-type:size}
+#road .h17{height:100%;box-sizing:border-box;padding:calc(9px + env(safe-area-inset-top)) 5% calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:1cqh;color:#392e1d;font:600 clamp(12px,3.6cqw,17px)/1.35 var(--script)}
+#road article .h17 button[data-r]{box-sizing:border-box;margin:0;background:none;color:inherit;padding:0;border:0;border-radius:0;box-shadow:none;font:inherit;min-height:0;position:relative}
+#road article .h17 button[data-r=close]{position:absolute;right:2%;top:calc(8px + env(safe-area-inset-top));z-index:5;width:40px;height:40px;background:url(../assets/sprites/hud17/ui-10.webp) center/90% auto no-repeat;color:transparent}
+#road .hIcon{display:inline-block;width:var(--hi,29px);aspect-ratio:1;flex:none;background:url(../assets/sprites/hud17/icons.webp) 0 0/800% 600% no-repeat}
+#road .bfx{display:block;position:absolute;pointer-events:none;width:100%;top:50%;left:50%;transform:translate(-50%,-50%)}
+#road .h17 small{display:block;font-size:12px}
+#road .hTabs,#road .hActions{display:flex;align-items:stretch;justify-content:center;flex:none;gap:1%}
+#road .hTabs{padding:4px;background:url(../assets/sprites/hud17/ui-01.webp) center/100% 100%;height:clamp(48px,8cqh,68px)}
+#road article .hTabs button[data-r]{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;background:url(../assets/sprites/hud17/ui-03.webp) center/100% 100%;font-size:clamp(11px,3.2cqw,15px);--hi:min(4cqh,29px)}
+#road article .hTabs button.on[data-r]{background-image:url(../assets/sprites/hud17/ui-02.webp);color:#fff8df}
+#road .hProfile,#road .hResult,#road .hReturn{display:flex;align-items:center;flex-direction:column;flex:1;min-height:0;overflow:auto;gap:1cqh;scrollbar-width:none}
+#road .hRealm,#road .hTitle{width:76%;padding:1.6cqh 0;background:url(../assets/sprites/hud17/cp-04.webp) center/100% 100% no-repeat;font-size:1.23em}
+#road article .hProfile button[data-r=tab17]{background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100% no-repeat;width:65%;height:7cqh;min-height:44px;color:#3b2514;text-shadow:0 0 3px #fff8db}
+#road .hScene{display:grid;grid-template-columns:18% 64% 18%;flex:1;width:100%;align-items:center}
+#road article .hScene button[data-r]{display:grid;place-items:center;width:min(15.5cqw,10cqh);aspect-ratio:1;margin:1cqh auto;background:url(../assets/sprites/hud17/cp-06.webp) center/100% 100%;--hi:67%}
+#road .hScene .gt{width:89%}
+#road .hScene img{width:30%;position:absolute;right:-5%;top:-6%}
+#road .hStand{position:relative;height:min(100%,60cqw);background:url(../assets/sprites/hud17/cp-02.webp) center bottom/90% 41% no-repeat}
+#road .hStand canvas{height:auto;width:90%;inset:auto 5% 12%}
+#road .hStand .bfx{top:76%}
+#road article .hProfile button[data-r="profile:1"]{width:100%;background:url(../assets/sprites/hud17/cp-05.webp) center/100% 100%;padding:4% 7%}
+#road .hStats{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:1.5cqh 3%}
+#road .hStats>div{display:flex;gap:6px;align-items:center;font-size:.86em}
+#road .hStats strong{display:block;font-size:1.22em}
+#road .hScroll{width:100%;box-sizing:border-box;margin:auto;padding:12% 9%;background:url(../assets/sprites/hud17/ui-04.webp) center/100% 100%}
+#road .hScroll>strong{display:block;font-size:1.26em;margin-bottom:3cqh}
+#road .hScroll .hStats{row-gap:2.8cqh;margin-bottom:2cqh}
+#road article .hScroll>button[data-r]{display:flex;width:100%;align-items:center;gap:6px;padding:1.35cqh 0;border-bottom:1px solid #86634359}
+#road .hScroll button b{margin-left:auto;color:#205546;font-size:.91em}
+#road .hActions{width:100%;margin-top:1.5cqh;gap:4%}
+#road article .hActions button[data-r]{background:url(../assets/sprites/hud17/ui-08.webp) center/100% 100%;width:47%;min-height:45px}
+#road article .hActions button.on[data-r]{background-image:url(../assets/sprites/hud17/ui-07.webp);color:ivory}
+#road .hReturn{margin:-10px -6%;padding:0 6% 16px;background:url(../assets/sprites/hud17/or-01.webp) top center/100% 36cqh no-repeat}
+#road .hTitle{margin-top:25cqh;background-image:url(../assets/sprites/hud17/or-02.webp)}
+#road .hRewards,#road .hReport{box-sizing:border-box;flex:none;width:100%;background:url(../assets/sprites/hud17/or-03.webp) center/100% 100%;padding:8% 7%}
+#road .hSummary{display:flex;align-items:center;justify-content:space-evenly;gap:3px;margin:1cqh 0}
+#road .hRewards img,#road .hActions img,#road .hRecord img{width:28px;vertical-align:middle}
+#road .hItems{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+#road article .hItems button[data-r]{aspect-ratio:1;background:url(../assets/sprites/hud17/or-10.webp) center/100% 100%;display:grid;place-items:center}
+#road article .hItems button:has(.f5){background-image:url(../assets/sprites/hud17/or-11.webp)}
+#road .hItems b{position:absolute;bottom:0;right:0;font-size:12px;color:white;text-shadow:0 1px 2px black;background:#332611bc;padding:0 3px}
+#road .hTip{font-size:.88em;color:#295043;margin-top:8px}
+#road .hBanner{position:relative;margin-top:2cqh;width:100%;flex:none;padding:3cqh 0;background:url(../assets/sprites/hud17/br-01.webp) center/100% 100%;color:#985818;font-size:2em;letter-spacing:2px}
+#road .lost .hBanner{background-image:url(../assets/sprites/hud17/br-02.webp);color:#932c1e}
+#road .hBanner .bfx{width:45%}
+#road .hBoss{position:relative;display:grid;place-items:center;flex:none;width:min(38cqw,20cqh);aspect-ratio:1;background:radial-gradient(ellipse,#f9f2dc 48%,transparent 50%)}
+#road .hBoss img{position:absolute;width:100%;height:100%}
+#road article .hBoss .duelFace{width:62%;height:auto;aspect-ratio:1}
+#road .hReport{background-image:url(../assets/sprites/hud17/br-08.webp);padding:6% 7%;margin:auto}
+#road .hReport .vdGifts{margin:5px 0;gap:8px}
+#road .hReport .vdGifts button[data-r]{width:46px;height:46px;background:url(../assets/sprites/hud17/br-12.webp) center/100% 100%}
+#road .hReport .vdGifts button b{font-size:11px}
+#road .hBar{display:flex;align-items:center;gap:6px;margin:1cqh 0;font-size:.86em;--hi:26px}
+#road .hBar>span+span{flex:1;text-align:left}
+#road .hBar i,#road .hBar u{display:block;height:10px;background:url(../assets/sprites/hud17/br-09.webp) center/100% 100%}
+#road .hBar u{background-image:url(../assets/sprites/hud17/br-10.webp)}
+#road .hRecord{position:relative;color:#875318}
+#road .hRecord .bfx{width:25%}
+#road article .hReport button[data-r=tab25]{display:block;margin:6px auto 0;color:#26594a;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#road .bfx{display:none}}
+#road .hCollect{position:absolute;inset:50% auto auto 50%;width:38%;transform:translate(-50%,-50%);pointer-events:none;z-index:24}
+#road .hBanner img{position:absolute;right:12%;top:31%;height:38%}
+#road .hScroll{position:relative}
+#road .h17 .hScroll .f3{opacity:.35}
+#road footer button[data-r=tab26] .spiritEye{display:block;width:42px;height:42px;margin:-8px auto 0;background:url(../assets/sprites/hud17/icons.webp) 100% 20%/800% 600% no-repeat}
+#road .spiritSheet{--hi:36px;padding:0 3%}
+#road .spiritMeter,#road.menu26 article .spiritSheet>button[data-r]{display:flex;align-items:center;gap:12px;padding:8px 6px;text-align:left;width:100%;box-sizing:border-box;margin:0}
+#road .spiritMeter{background:#254e43;color:#fff1cb;border:3px double #b99a62;padding:8px 10px}
+#road .spiritMeter>div,#road .spiritSheet button span+span{flex:1}
+#road .spiritMeter progress{display:block;width:100%;height:8px;accent-color:#e4be70;margin-top:5px}
+#road.menu26 article .spiritMeter button[data-r]{color:#ffedbb;border:1px solid #c5ab70;padding:6px 10px}
+#road .spiritSheet small{display:block;color:#62573e;font-weight:400;margin:2px 0 0}
+#road .spiritSheet button b{font-size:18px;color:#235848}

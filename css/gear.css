@@ -1,0 +1,204 @@
+#road .gt{position:relative;display:inline-grid;place-items:center;vertical-align:middle;width:42px;aspect-ratio:1;background:var(--base);color:white;border:1px solid #554634;box-sizing:border-box;isolation:isolate;text-shadow:0 1px 2px #16130b,0 0 3px #16130b;font: bold 10pxvar(--script);white-space:nowrap}
+#road .gt.atlas{background-image:url(../assets/sprites/gear.webp);background-size:800% 1300%}
+#road .gt:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 36%,var(--edge) 88%);opacity:var(--a);z-index:-1}
+#road .gt em,#road .gt u{position:absolute;line-height:1;font-size:9px;text-decoration:none;font-style:normal}
+#road .gt em{top:1px;color:#ffe095;letter-spacing:-1px}
+#road .gt u{bottom:1px;right:2px}
+#road .gdrop{position:absolute;pointer-events:none;animation:gearDrop 1.05s ease-out both}
+@keyframes gearDrop{0%{transform:translate(-50%,0) scale(.45)}25%{transform:translate(-50%,-66px)}55%{transform:translate(-50%,-44px)}100%{opacity:0;transform:translate(-50%,-84px) scale(.7)}}
+@media(prefers-reduced-motion:reduce){#road .gdrop{animation:none;display:none}}
+#road .gIdle{position:absolute;left:3%;width:94%;bottom:calc(var(--dock) + 121px);font-size:13px}
+#road.managing .gIdle,#road.dueling .gIdle{display:none}
+#road .gOffer{display:flex;gap:8px;align-items:center;background:#fffae9f5;border:1px solid #9a7648;padding:5px 8px;margin-bottom:6px;box-shadow:0 2px 7px #16282040}
+#road .gOffer div{flex:1}
+#road .gOffer small{display:block;color:#246e52}
+#road .gOffer button,#road.menu25 .gactions button{border:3px double #c8ad7c;padding:5px 8px;border-radius:4px}
+#road .gStrip{display:grid;grid-template-columns:repeat(8,1fr);gap:1%;margin-top:7px}
+#road .gStrip button{min-width:0;position:relative;padding:0;background:none;border:0;min-height:0}
+#road .gStrip .gt{width:100%;font-size:clamp(8px,2.5vw,11px)}
+#road .gStrip b{position:absolute;right:-3px;top:-6px;background:#24594b;color:#fff4bd;border-radius:50%;width:16px;line-height:16px}
+#road.menu25.managing article{position:absolute;inset:0;margin:auto;width:92%;height:fit-content;max-height:86%;box-shadow:0 0 0 120vh #071c1a88;background:#faf4df}
+#road .gearUI{text-align:center;font-size:14px}
+#road .gCompare,#road .gactions{display:flex;gap:6px}
+#road .gCompare section,#road .gactions button{flex:1}
+#road .gCompare section{padding:6px;border:1px solid #bca373;background:#fffcf080}
+#road .gCompare .gt{width:64px}
+#road .gCompare h3{margin:3px}
+#road .gearUI small{display:block;margin:6px 0}
+#road .gearUI .up{color:#187146}
+#road .gearUI .down{color:#a53721}
+@media(max-height:760px){#road .gOffer{padding:2px 5px}#road .gOffer .gt{width:36px}}
+
+/* Độ sâu */
+#road .summit .depth{display:flex;align-items:center;justify-content:center;gap:7px;margin:5px auto 0}
+#road .summit .depth b{font-size:15px;letter-spacing:0}
+#road .summit .depth i{width:96px;height:7px;border:1px solid #6d7f70;border-radius:5px;background:#fffaf0cc;overflow:hidden}
+#road .summit .depth u{display:block;height:100%;background:#4f8a74;transition:width .4s}
+#road .summit .depth em{font:700 12px var(--script);min-width:34px;text-align:left}
+#road .summit .depth.keeper u{background:var(--seal)}
+#road .summit .depth.keeper em{color:#96291c;min-width:76px}
+#road.menu21 .farmList small{display:block;font-size:12px;opacity:.8}
+#road .landNote{margin:2px 0 8px;font-size:14px;text-align:center}
+/* Linh nang */
+#road .gBag{position:relative;flex:none;width:58px;height:54px;padding:0;background:none;border:0;box-shadow:none;touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+#road .gOffer .gBag{border:0;padding:0;background:none;box-shadow:none}
+#road .gBag:disabled{opacity:.45}
+#road .gBag b{position:absolute;right:0;bottom:0;min-width:20px;line-height:20px;padding:0 5px;border-radius:10px;background:#8f3626;color:#fff4d6;font-size:12px;z-index:2}
+#road .gPouch{display:block;width:100%;height:100%}
+#road .gPouch :is(svg,img){width:100%;height:100%;display:block;pointer-events:none}
+#road .gdrop .gPouch{width:34px;height:34px}
+#road .gLight{position:absolute;left:50%;top:34%;width:130%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--glow) 0,color-mix(in srgb,var(--glow) 55%,transparent) 34%,transparent 68%);pointer-events:none;z-index:1;opacity:0;animation:pouchLight .9s ease-out both}
+@keyframes pouchLight{0%{opacity:0}35%{opacity:1}70%{opacity:.8}100%{opacity:0}}
+/* linh-nang-dong: row 0 sways while bags wait, row 1 opens. The pouch fills 216 of the 256 px cell. */
+#road .gPouch{position:relative}
+#road .gPouch i.bagArt{position:absolute;height:auto;margin:0;left:50%;bottom:-8%;width:118%;aspect-ratio:1;transform:translateX(-50%);background-size:800% 200%;background-position:0 0;pointer-events:none}
+#road .gPouch.stocked .bagArt{animation:bagRow 1.2s steps(8) infinite}
+#road .gPouch.opening .bagArt{background-position-y:100%;animation:bagRow .6s steps(8) forwards}
+@keyframes bagRow{to{background-position-x:114.2857%}}
+/* The light rises from (128,200) of its cell, set on the pouch's mouth. */
+#road .gBag .newArt{top:-7%;width:150%;z-index:1;animation-delay:.3s}
+#road .gResults .newArt{top:4px;width:96px;z-index:1;animation-delay:calc(var(--n)*55ms)}
+@keyframes itemOut{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#road .gOffer small.down{color:#a53721}
+#road .gSeal{display:inline-block;white-space:nowrap;font:700 11px/16pxvar(--script);padding:0 3px;border-radius:3px;background:var(--ink);color:#fff8e6}
+#road .gt s{position:absolute;left:2px;bottom:1px;font-size:9px;line-height:1;text-decoration:none;color:#ffe9a8}
+#road.menu27.managing article{position:absolute;inset:0;margin:auto;width:94%;height:fit-content;max-height:88%;overflow:auto;box-shadow:0 0 0 120vh #071c1a88;background:#faf4df}
+#road .gBagUI{text-align:center;font-size:14px}
+#road .gBagUI h4,#road .gSmith h4{margin:12px 0 6px;font-size:14px}
+#road .gBagUI small{display:block}
+#road .gBagTop{display:grid;grid-template-columns:84px 1fr;gap:2px 12px;align-items:center}
+#road .gBagTop .gBag{width:84px;height:77px;grid-row:span 2}
+#road .gBagUI .gactions button,#road .gSmith>button{min-height:44px;border:3px double #c8ad7c;border-radius:4px}
+#road .gPity progress{width:100%;height:8px;accent-color:#b98a35}
+#road .gResults{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 5px;margin:10px 0}
+#road .gResults button{position:relative;padding:4px 1px;background:#fffcf080;border:1px solid #d3c199;border-radius:5px;min-height:0;font-size:11px;color:#3b3427}
+#road .gResults button:disabled{opacity:.55}
+#road .gResults .gt{display:grid;width:44px;margin:0 auto 3px}
+#road .gResults small{font-size:11px;margin:2px 0 0}
+#road .gResults .gLight{top:26px;width:92px}
+#road .gResults .up,#road .gBagUI .up{color:#187146;font-weight:700}
+#road .gResults .down{color:#a53721}
+#road .gChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#road .gChips button{min-height:36px;padding:4px 10px;border:1px solid #bca373;border-radius:18px;background:#fffcf0;color:#3b3427;font-size:13px;width:auto}
+#road .gChips button.on{background:#24594b;color:#fff4d6;border-color:#24594b}
+/* Cường hóa, tẩy luyện */
+#road .gSmith{margin-top:10px;padding-top:4px;border-top:1px solid #a3835680}
+#road .gSmith em{font-style:normal;font-size:12px;margin-left:10px}
+#road .gSmith button:disabled{opacity:.5}
+#road .gLine{display:flex;align-items:center;gap:6px;border-top:1px solid #a383563c;padding:4px 0;text-align:left}
+#road .gLine span{flex:1}
+#road .gLine span b{display:block;color:#8a4a12}
+#road .gLine.rare span{color:#8a5a00;font-weight:700}
+#road .gLine button{min-height:40px;padding:4px 12px;border:1px solid #bca373;border-radius:4px}
+@media(prefers-reduced-motion:reduce){#road :is(.gPouch,.gLight,.bagArt,.newArt,.gOffer>*,.gResults *){animation:none!important}#road :is(.gLight,.gBag .newArt,.gResults .newArt){display:none}}
+@media(max-height:760px){#road .gBag{width:46px;height:42px}}
+#road .gWish{margin-top:10px;padding-top:8px;border-top:1px solid #a383563c;text-align:center}
+#road .gWish>small{display:block;margin:6px 0}
+#road .hScroll .gLine small{display:block}
+#road .gAltar{margin:10px 0;padding:8px;border:1px solid #bca373;border-radius:4px;background:#fffcf0b8;text-align:center}
+#road .gAltar h4{margin:0 0 6px}
+#road .gAltar small{display:block;margin-top:6px}
+#road .gAltar .aClock{font-size:20px;color:#24594b}
+
+/* Thẻ đồ vừa rơi */
+#road .gOffer{gap:6px}
+#road .gOffer button{min-height:44px;flex:none}
+#road .gOffer div{min-width:0}
+/* Nút linh nang ở cạnh trái */
+#road .rail [data-r=tab27]{position:relative}
+#road .rail .gPouch{width:36px;height:34px}
+#road .rail [data-r=tab27] b{position:absolute;right:-5px;top:-5px;min-width:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#8f3626;color:#fff4d6;font-size:12px;line-height:20px;text-shadow:none}
+#road .rail [data-r=tab27] s{position:absolute;left:-5px;top:-5px;width:20px;border-radius:50%;background:#24594b;color:#fff4bd;font-size:13px;line-height:20px;text-decoration:none;text-shadow:none}
+#road .summit small em.easy{color:#187146}
+#road .summit small em.hard{color:#a53721}
+/* Màn linh nang */
+#road:is(.menu25,.menu27).managing article{padding-bottom:0}
+#road .gBagUI .gactions em,#road .gBar em,#road .gearUI .gactions em{display:block;font-style:normal;font-size:12px;font-weight:400;line-height:1.25}
+#road .gBagUI p{margin:8px 0;font-size:14px}
+#road .gBagUI .gSum small{display:inline}
+#road .gBagUI .gTuneRow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:8px 0;padding:4px 10px;border:1px solid #bca373;border-radius:4px;background:#fffcf0;color:#3b3427;font-size:14px;text-align:left}
+#road .gTuneRow span{white-space:nowrap}
+#road .gTuneRow em{flex:1;font-style:normal;font-size:12px;font-weight:400;text-align:right}
+#road .gTune{margin:-9px 0 10px;padding:2px 8px 10px;border:1px solid #bca373;border-top:0;border-radius:0 0 4px 4px;background:#fffcf0b8}
+#road .gTune small{margin-top:6px}
+#road .gChips.small{margin-top:6px}
+#road .gChips.small button{font-size:12px;padding:4px 8px}
+#road .gChips span{white-space:nowrap;align-self:center;font-size:12px}
+#road .gResults button.gone{opacity:.42}
+#road .gResults .gHeld,#road .gResults .gNew{position:absolute;right:2px;top:2px;border-radius:50%;background:#24594b;color:#fff4bd}
+#road .gResults .gHeld{width:18px;font-size:12px;line-height:18px}
+#road .gResults .gNew{width:9px;height:9px;background:#b4521e}
+#road .gResults .flash :is(.gt,.gSeal,small){animation:itemOut .22s calc(var(--n)*55ms + .35s) both}
+#road .gResults .flash .gLight{animation-delay:calc(var(--n)*55ms)}
+#road .gBar{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px -4px 0;padding:8px 4px 10px;background:#faf4df;border-top:1px solid #bca373}
+#road .gBar small{grid-column:1/-1}
+#road .gBar button{min-height:50px;margin:0;border:3px double #c8ad7c;border-radius:4px}
+#road .gBar button:disabled{opacity:.55}
+/* Màn so sánh */
+#road .gearUI h3{margin:2px 0 6px}
+#road .gCompare section small{margin:0 0 4px}
+#road .gCompare section>b{display:block;margin-top:4px}
+#road .gearUI .gPower{margin:8px 0;font-size:16px}
+#road .gRows div{display:flex;align-items:center;padding:4px 6px;border-top:1px solid #a383563c}
+#road .gRows span{flex:1;text-align:left}
+#road .gRows em{font-style:normal;min-width:62px;text-align:right;opacity:.75}
+#road .gRows strong{min-width:84px;text-align:right}
+#road .gearUI .gactions{margin-top:8px}
+#road .gearUI .gactions button{min-height:44px;margin:0}
+#road .gOthers{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}
+#road .gOthers button{position:relative;flex:none;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none}
+#road .gOthers .gt{width:46px}
+#road .gOthers b{position:absolute;right:-3px;top:-6px;width:16px;border-radius:50%;background:#24594b;color:#fff4bd;font-size:12px;line-height:16px}
+/* Việc chính luôn nằm trong tầm tay ở bảng dài */
+#road .mainAct,#road.menu10 .pillButtons{position:sticky;bottom:-18px;z-index:3;padding:6px 0 10px;text-align:center;background:linear-gradient(transparent,#f4ecd4 14%)}
+#road .mainAct small{display:block}
+#road .offer{display:grid;grid-template-columns:1fr auto auto;gap:6px}
+#road .offer button{min-height:46px;min-width:58px;margin:0}
+/* Đột phá: mỗi vạch là một tầng */
+#road .riseRing:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#4a3a22 0 1.4deg,transparent 0 var(--step));mask:radial-gradient(circle closest-side,transparent 87%,black 88% 97%,transparent 98%);pointer-events:none}
+#road .riseNext{width:fit-content;margin:8px auto;padding:4px 14px;border-radius:4px;background:#faf4dfd9;font-size:14px;line-height:1.4}
+/* Lịch luyện */
+#road.menu21 .farmList .shut{opacity:.72}
+#road.menu21 .farmList .shut .stateIcon{margin-right:5px}
+#road.menu21 .farmList small{font-size:13px}
+#road.menu21 .farmList progress{display:block;width:100%;height:7px;margin-top:4px;accent-color:#4f8a74}
+#road .farmRate{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:15px}
+#road .farmRate span{display:inline-flex;align-items:center;gap:4px}
+#road .farmRate .spent b{color:#a53721}
+#road .summit small em{font-style:normal}
+#road .rh [data-r=tab18]{font-size:14px;white-space:nowrap}
+#road .gResults button{min-width:0;margin:0}
+#road .gChips.line{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+#road .gChips.line button{flex:none;margin:0}
+@media(max-width:350px){#road .gResults{grid-template-columns:repeat(4,minmax(0,1fr))}#road .gChips.line{justify-content:flex-start}}
+/* Màn thấp: hai nút nằm ngang dưới tên bản đồ, chừa chỗ cho nhân vật */
+@media(max-height:700px){
+ #road .rail{display:flex;gap:10px;top:34%}
+ #road .gIdle{bottom:calc(var(--dock) + 98px)}
+ #road.menu13 .riseRing{width:19dvh;margin-block:4px}
+ #road.menu13 .riseRing b{font-size:11px}
+ #road.menu13 .risePanel .pillButtons{margin-top:4px}
+}
+#road .unsaved{margin:12px 0 4px;color:#96291c;text-align:center}
+
+/* Tỷ lệ rơi bằng màu: dải trên là cấp này, dải dưới là cấp sau */
+#road .oddsBox{margin:10px 0 14px;text-align:left}
+#road .oddsBox>b{display:block;margin-bottom:4px}
+#road .oddsRow{display:flex;align-items:center;gap:8px;margin:3px 0}
+#road .oddsRow small{flex:0 0 52px;margin:0;white-space:nowrap}
+#road .oddsRow i{flex:1;display:flex;height:18px;border-radius:5px;overflow:hidden;border:1px solid #5a4a2c66}
+#road .oddsRow:nth-of-type(2) i{height:12px;opacity:.78}
+#road .oddsRow u{min-width:2px;background:color-mix(in srgb,var(--c),#fff calc((5 - var(--s))*4%));box-shadow:inset -1px 0 #fff9}
+#road .oddsKeys{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:14px}
+#road .oddsKeys span{display:inline-flex;align-items:center;gap:5px}
+#road .oddsKeys i{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:0 0 0 1px #5a4a2c55}
+#road .oddsKeys em{font-style:normal;font-size:11px;color:#a53721}
+#road .oddsKeys em.up{color:#246e52}
+/* Thua thủ vệ */
+#road .gLost{display:flex;gap:8px;align-items:center;background:#fff3e4f7;border:1px solid #a2553c;border-left:5px solid #a53721;padding:6px 8px;margin-bottom:6px;box-shadow:0 2px 7px #16282040}
+#road .gLost div{flex:1;min-width:0}
+#road .gLost small{display:block;color:#5b4a34}
+#road .gLost button{flex:none;min-height:44px;border:3px double #c8ad7c;padding:5px 8px;border-radius:4px}
+#road .gRows .core span,#road .gRows .core em{font-weight:700}
+#road .gRows .scarce span{color:#8a5a00;font-weight:700}
+#road .gLost~.gOffer{display:none}

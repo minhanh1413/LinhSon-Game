@@ -1,0 +1,3 @@
+let els={},el=()=>({children:[],value:1,append(b){this.children.push(b)},replaceChildren(){this.children=[]},classList:{toggle(){}},getContext(){return {drawImage(im){if(!im)throw Error()},fillText(){}}}})
+global.document={querySelector:s=>els[s]??=el(),createElement:el};global.Image=class{decode(){return Promise.resolve()}};global.requestAnimationFrame=()=>{}
+new Function(require('fs').readFileSync('../Tam-Dai-Ky-Nhan-v2.html','utf8').split('<script>')[1].split('</script>')[0]+';return (async()=>{for(let b=0;b<3;b++){await choose(b);if(!ready)throw Error();for(let btn of $("nav").children){btn.onclick();for(let k=0;k<15;k++)$("#next").onclick();$("#prev").onclick()}console.log(names[b],$("nav").children.length,$("output").value)}})()')()

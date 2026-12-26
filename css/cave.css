@@ -1,0 +1,159 @@
+#road.menu19.managing article{padding:0;inset:0;max-height:none;border:none;border-radius:0;background:#f4eddb}
+#road.menu19 article header{margin:0;padding-top:calc(4px + env(safe-area-inset-top))}
+#road .caveMap{position:absolute;inset:calc(56px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);background:url(../assets/sprites/cave18/map/bg-dong-phu.webp) center/100% 100%;container-type:size}
+#road .caveMap>div:not(.caveLinks){position:absolute;transform:translate(-50%,-50%)}
+#road.menu19 article .caveMap button[data-r]{position:relative;display:grid;justify-items:center;align-items:center;background:none;border:none;padding:0;margin:0;box-shadow:none}
+#road .caveMap strong{background:url(../assets/sprites/cave18/ui/shared/UI-08-btn-secondary.webp) center/100% 100%;padding:7px 12px;min-width:74px;white-space:nowrap}
+#road .caveMap .signal{position:absolute;right:8px;top:5px}
+#road .caveLinks{position:absolute;bottom:1%;left:4%;width:92%;display:flex;justify-content:space-around;background:url(../assets/sprites/cave18/ui/shared/UI-01-nav-bar-bg.webp) center/100% 100%;padding:5px 0}
+#road.menu19 article .caveLinks button[data-r]{width:auto;flex:1;padding-inline:2px;white-space:nowrap;color:#fff3cc;text-shadow:0 1px 3px #241c0c}
+#road .bench.forgeTabs,#road .alchemyNav{display:grid;grid-template-columns:repeat(2,1fr)}
+#road article:has(.puBody) header button:is([data-r=tab19],[data-r=tab4]):not(.on){width:auto;padding:4px;background:none;border:none;box-shadow:none;color:#ffefcb;font-size:14px}
+#road .pillGrid{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0}
+#road.menu10 article .pillGrid button[data-r]{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;padding:4px;font-size:12px;min-width:0;gap:0 2px}
+#road .pillGrid .lsIcon{grid-row:span 2}
+#road .pillGrid .signal{position:absolute;right:2px;top:2px}
+#road .pillTitle,#road .pillQueue,#road .pillButtons,#road .kilnClock,#road .riseNeeds{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:9px 0}
+#road .pillTitle{justify-content:space-between;border-block:1px solid #a4885944}
+#road .ingredients{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:3px}
+#road.menu10 article .ingredients button[data-r]{display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin:0;padding:4px 2px;font-size:13px;line-height:1.35;background:#fff6df;color:#33291c;text-shadow:none;outline:none;border:1px solid #bfa77c;border-radius:5px;min-width:0;overflow-wrap:anywhere}
+#road.menu10 article .ingredients button[data-r] b{color:#205446;font-size:14px;font-variant-numeric:tabular-nums}
+#road.menu10 article .ingredients button[data-r]:not(.on) b{color:#912d22}
+#road .pillTools{padding:6px;background:#b59c6022}
+#road .kilnScene{height:clamp(188px,32vh,340px);position:relative;background:none;overflow:hidden;margin:8px 0}
+#road .pot{position:absolute;left:36%;top:54%;transform:translate(-50%,-50%);width:140px;text-align:center}
+#road .pillSide{position:absolute;right:2%;top:3%;width:33%;display:grid;max-height:95%;overflow:auto}
+#road.menu10 article .pillSide button[data-r]{padding:4px;margin:2px;font-size:12px;background:#fff6de;color:#33291c;text-shadow:none;border:1px solid #aa905d}
+#road.menu10 article .pillSide button.on[data-r]{color:#205446;outline-color:#537660}
+#road .pillSide small,#road .pillQueue span,#road .riseNeeds span{display:block}
+#road .pillQueue button{font-size:11px;padding:4px}
+#road .kilnClock progress{width:62%;accent-color:#2c6754}
+#road .risePanel{text-align:center;padding:14px 0}
+#road .riseRing{width:130px;height:130px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#34664d var(--fill),#d1c097 0);margin:20px auto}
+#road.menu13 article .riseRing button[data-r]{border-radius:50%;width:118px;height:118px;background:#fbf3df;border:1px solid #ae8d54;display:grid;justify-items:center;align-content:center;gap:5px}
+#road .riseRing .hIcon{width:48px}
+#road .riseNeeds button{min-width:104px}
+
+
+/* Linh điền is an independent scene in the idle game. */
+#realm.roadOnly{background:#f0e5ce}
+#realm.roadOnly :is(#atlas,#pilot,#routes,#kit,#crown,#ticker,#screen){display:none!important}
+#realm.roadOnly #gardenScene{transition:none}
+#realm.roadOnly .gardenHead strong{color:#352819;text-shadow:none;background:url(../assets/sprites/cave18/ui/shared/UI-06-title-banner.webp) center/100% 100%;padding:9px 5%}
+#road.menu19.managing article{bottom:var(--dock)}
+#road .caveMap img{width:min(33cqw,18cqh);height:min(33cqw,18cqh);object-fit:contain;filter:drop-shadow(0 4px 3px #352e2266)}
+#road .caveMap strong{margin-top:-2.8cqh;position:relative;color:#372c1e}
+#road.menu19 article .caveLinks button[data-r]{color:#372c1e;text-shadow:0 1px #fff}
+#road.menu19 article .caveMap button[data-r]{min-height:44px}
+#road.menu19 .caveLinks{bottom:0;padding:1px 0}
+#road.menu1{--room:url(../assets/sprites/cave18/rooms/luyen-khi/bg.webp)}
+#road.menu7{--room:url(../assets/sprites/cave18/rooms/luyen-khi/bg.webp)}
+#road.menu2{--room:url(../assets/sprites/cave18/rooms/phu-luc/bg.webp)}
+#road.menu4{--room:url(../assets/sprites/cave18/rooms/khoi-loi/bg.webp)}
+#road.menu5{--room:url(../assets/sprites/cave18/rooms/khi-van/bg.webp)}
+#road.menu10{--room:url(../assets/sprites/cave18/rooms/dan-phong/bg.webp)}
+#road.menu13{--room:url(../assets/sprites/cave18/rooms/dot-pha/bg.webp)}
+#road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13) article:not([hidden]){
+ inset:0 0 var(--dock);height:auto;max-height:none;border:none;border-radius:0;outline:none;
+ background:linear-gradient(transparent 12%,#f9f0db38 25%,#f9f0dbef 41%,#f9f0dbf5 92%,#f9f0db66),var(--room) center/cover;
+ padding-top:env(safe-area-inset-top)
+}
+#road.managing.menu5 article:not([hidden]){bottom:0}
+#road.managing:is(.menu10,.menu13) article:not([hidden]){background:var(--room) center/cover}
+#road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header{
+ text-align:center;background:none;border:0;margin-bottom:0;min-height:54px;box-sizing:border-box;top:auto
+}
+#road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header b{
+ display:inline-block;color:#362c20;background:url(../assets/sprites/cave18/ui/shared/UI-06-title-banner.webp) center/100% 100%;padding:6px 12%;font-size:18px
+}
+#road:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header button[data-r=close]{
+ float:left;background:url(../assets/sprites/cave18/ui/shared/UI-11-btn-back.webp) center/contain no-repeat;color:transparent;text-shadow:none;border:0
+}
+#road .station{position:relative;height:clamp(118px,24dvh,260px);display:grid;place-items:center;margin-bottom:8px}
+#road .station img{height:100%;max-width:94%;object-fit:contain;position:absolute}
+#road .caveBurst{pointer-events:none;position:absolute;inset:0;z-index:30;overflow:hidden}
+#road .caveBurst .cfx{background-position:0 0;width:min(90%,420px);animation-fill-mode:none}
+#road .caveBurst .cfx:nth-child(2){animation-delay:.36s}
+#road .caveBurst .cfx:nth-child(3){animation-delay:.8s}
+#road.menu10 article .alchemyNav button[data-r]{background:url(../assets/sprites/cave18/ui/shared/UI-03-tab-inactive.webp) center/100% 100%;color:#332619;border:0}
+#road.menu10 article .alchemyNav button.on[data-r]{background-image:url(../assets/sprites/cave18/ui/shared/UI-02-tab-selected.webp);color:#fff;text-shadow:0 1px 2px #112e26;box-shadow:inset 0 0 0 80px #0b302751}
+#road.menu10 .pillGrid{background:url(../assets/sprites/cave18/ui/shared/UI-04-main-scroll-panel.webp) center/100% 100%;padding:7% 4%;row-gap:1dvh}
+#road.menu10 article .pillGrid button[data-r]{display:flex;flex-direction:column;background:none;border:0;box-shadow:none;color:#392d1f;margin:0}
+#road.menu10 article .pillGrid button.on[data-r]{outline:1px solid #917242;background:#98b8a14d}
+#road .pin18{width:20px;vertical-align:middle}
+#road .kilnScene{height:clamp(210px,43dvh,438px)}
+#road .pot{width:min(53%,27dvh);aspect-ratio:1;top:45%}
+#road .pot .vessel{position:absolute;inset:0;width:100%}
+#road .pot .lid{position:absolute;top:-14%;width:76%;left:12%}
+#road.menu10 :is(.pillTitle,.ingredients,.pillTools,.pillButtons,.pillQueue,.kilnClock),#road.menu13 .riseNeeds{
+ background:#f8edd6f5;border:1px solid #ac8b58;padding:5px;color:#33291c
+}
+#road.menu10 .pillSide{background:url(../assets/sprites/cave18/rooms/dan-phong/recipe-card.webp) center/100% 100%;padding:5px}
+#road .pillQueue i{display:block;width:42px;height:42px;background:url(../assets/sprites/cave18/rooms/dan-phong/queue-slot.webp) center/contain}
+#road.menu10 article .pillButtons button.on[data-r],#road.menu13 article .pillButtons button[data-r]{
+ background:url(../assets/sprites/cave18/ui/shared/UI-07-btn-primary.webp) center/100% 100%;color:#fff;text-shadow:0 1px 2px #112e26;box-shadow:inset 0 0 0 80px #0b302751;padding:12px 25px;border:0
+}
+#road .risePanel{display:flex;flex-direction:column;align-items:center}
+#road .risePanel>strong{display:flex;align-items:center;justify-content:space-around;width:100%;color:#35291a}
+#road .risePanel>strong span{display:grid;place-items:center;box-sizing:border-box;width:min(32vw,138px);aspect-ratio:1;background:url(../assets/sprites/cave18/rooms/dot-pha/realm-seal-current.webp) center/contain no-repeat;padding:5%;font-size:13px}
+#road .risePanel>strong span:nth-child(3){background-image:url(../assets/sprites/cave18/rooms/dot-pha/realm-seal-next.webp)}
+#road .risePanel>strong img{width:15%}
+#road .riseRing{order:-1;width:min(48vw,25dvh);height:auto;aspect-ratio:1;position:relative;background:url(../assets/sprites/cave18/rooms/dot-pha/progress-ring-bg.webp) center/contain}
+#road .riseRing:before{content:"";position:absolute;inset:0;background:url(../assets/sprites/cave18/rooms/dot-pha/progress-ring-fill.webp) center/contain;mask:conic-gradient(black var(--fill),transparent 0);pointer-events:none}
+#road.menu13 article .riseRing button[data-r]{width:83%;height:83%;padding:0;border:none;background:#fdf6e7ed;color:#33291c;font-size:13px}
+#road .riseRing img{width:65%;max-height:14dvh;object-fit:contain}
+#road.menu13 article .pillButtons button[data-r=rise]{background-image:url(../assets/sprites/cave18/rooms/dot-pha/btn-breakthrough.webp)}
+#road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header{justify-content:center;margin-inline:0}
+#road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header button[data-r=close]:not(.on){position:absolute;left:4px;background:transparent url(../assets/sprites/cave18/ui/shared/UI-11-btn-back.webp) center/contain no-repeat;color:transparent;box-shadow:none}
+#road .check18{width:22px;vertical-align:middle}
+#road.menu13 .riseNeeds button[data-r^="formula"] .lsIcon{position:relative;isolation:isolate}
+#road.menu13 .riseNeeds button[data-r^="formula"] .lsIcon:before{content:"";position:absolute;inset:-3px;z-index:-1;pointer-events:none;background-image:url(../assets/sprites/cave18/rooms/dot-pha/pill-slot.webp);background-size:contain}
+#road.menu10 .ingredientSocket{display:grid;place-items:center;width:44px;height:44px;background:url(../assets/sprites/cave18/rooms/dan-phong/ingredient-socket.webp) center/contain no-repeat}
+#road.menu4 article:has(.puBody) header button[data-r=tab19]:not(.on){color:#352a1d;background:#f8edd6}
+#road canvas.outdoorAir{inset:0 0 auto;width:100%;height:min(30dvh,56vw);pointer-events:none}
+#road .caveMap canvas.outdoorAir{height:30%}
+#road:is(.menu1,.menu7) .orbit{display:none}
+#road.menu13 .risePanel{position:relative}
+
+/* Keep item quality on the frame so glyphs stay readable over parchment. */
+#road article .blade,#road .resonance{color:#32291d;text-shadow:none}
+#road button[data-r^="base:"] small{line-height:1.25;margin:3px 0;font-size:12px;color:inherit}
+#road:is(.menu1,.menu7) article .tiles button:is([data-r^="base:"],[data-r^="selectRelic:"]):not(.on),
+#road.menu7 article .ingredients button[data-r]{background:#fff6df;color:#33291c;border:1px solid #bfa77c;margin:1px;padding:4px;min-width:0}
+#road.menu7 article .ingredients button[data-r]{outline:none;text-shadow:none;border-radius:5px;display:grid;justify-items:center;gap:3px;font-size:13px}
+#road.menu7 .ingredients button b{color:#205446}
+#road.menu7 .ingredients button:not(.on) b{color:#912d22}
+#road .resonance{background:#fff6df;border-inline:2px solid #ad905e;padding:4px 6px;line-height:1.5}
+
+/* The workpiece floats above the painted bench. */
+#road:is(.menu1,.menu7) article .forgeTabs{margin:2px auto 0;max-width:360px}
+#road:is(.menu1,.menu7) article .forgeTabs button[data-r]{background:url(../assets/sprites/cave18/ui/shared/UI-03-tab-inactive.webp) center/100% 100%;color:#33271c;border:0;min-height:38px;font-size:15px}
+#road:is(.menu1,.menu7) article .forgeTabs button.on[data-r]{background-image:url(../assets/sprites/cave18/ui/shared/UI-02-tab-selected.webp);color:white;text-shadow:0 1px 3px #10352c;outline:none}
+#road .exhibit{color:#302616;position:relative;margin:6px auto}
+#road .exhibit h2{display:inline-block;margin:0;background:#213e35ee;color:#ffefc7;border:3px double #c9ad74;font:700 18px/1.25 var(--script);padding:4px 21px;letter-spacing:.5px}
+#road .showpiece{display:grid;grid-template-columns:64% 36%;align-items:center;min-height:clamp(155px,26dvh,278px);position:relative}
+#road .showpiece>div{display:grid;place-items:center;min-width:0}
+#road .forgeArt{display:block;position:static;width:100%;height:auto;aspect-ratio:1;pointer-events:none}
+#road .showpiece .forgeArt{max-width:min(33dvh,315px)}
+#road .forgeResult{width:clamp(75px,16dvh,148px);margin:0 auto}
+#road .showpiece aside{background:#fbefd8f5;border-block:3px double #987544;padding:3px 8px;box-shadow:0 3px 9px #37251124}
+#road .showpiece aside span{display:block;font-size:13px;line-height:1.3;padding:4px 0}
+#road .showpiece aside span+span{border-top:1px solid #ba9f6e88}
+#road .showpiece aside b{display:block;color:#164d40;font-size:16px}
+#road .inscription{font-size:14px;line-height:1.4;padding:6px 10px;background:linear-gradient(90deg,transparent,#fdf4dd 10% 90%,transparent);border-block:1px solid #a48251}
+#road .inscription strong{color:#753c22}
+#road .forgeShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:9px 0}
+#road .forgeShelf.blades{grid-template-columns:repeat(8,minmax(0,1fr))}
+#road article .forgeShelf button[data-r],#road article .bulk button[data-r^=massKind]{display:grid;position:relative;margin:0;padding:2px;min-width:0;min-height:44px;place-items:center;border:1px solid #ac905b;border-radius:4px;color:#423120;background:#fff5dc}
+#road article .forgeShelf button.on[data-r],#road article .bulk button.on[data-r^=massKind]{background:#264d43;outline:1px solid #e2c380;outline-offset:-4px;color:#fff2cd}
+#road .forgeShelf button i,#road .bulk button i{display:block;margin:auto;width:32px;height:32px}
+#road .forgeShelf button em{position:absolute;bottom:0;right:0;background:#493824eb;color:#fff5de;padding:1px 3px;font:11px/1.2 var(--script)}
+#road.menu7 .ingredients{margin:9px 0}
+#road.menu7 .ingredients .lsIcon{width:33px;height:33px}
+#road.menu1 details{margin:9px auto;color:#372d20;background:#fcf2dfdd;padding:5px}
+#road.menu8 .rack .tiles button:is([data-r=quickEquip],[data-r=massStart]){padding:9px 3px;font-size:15px}
+#road.menu8 .bulk small{margin:2px 0;line-height:1.4}
+#road.menu8 .bulk button[data-r=massConfirm]{background:#873928;color:white;padding:10px}
+@media(max-width:390px){#road .forgeShelf.blades{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Người vái quanh Lư hương: js/cung-bai.js */
+#road .station .shrineFolk{position:absolute;top:0;left:-16px;width:calc(100% + 32px);height:calc(100% + 16px);pointer-events:none}

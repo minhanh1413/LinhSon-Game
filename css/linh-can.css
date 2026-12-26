@@ -1,0 +1,37 @@
+/* Trắc linh căn */
+.tracLinh{position:absolute;inset:0;z-index:8900;overflow:hidden;background:#efe6cf;transition:opacity .45s;font-family:var(--script);color:#2b3a32}
+.tracLinh.leaving{opacity:0;pointer-events:none}
+.tracLinh canvas{position:absolute;left:50%;top:0;height:100%;aspect-ratio:9/16;min-width:100%;transform:translateX(-50%)}
+.tracLinh button{font-family:inherit;box-shadow:none;cursor:pointer}
+.tracLinh .tlLater{position:absolute;z-index:1;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;padding:0 16px;border:1px solid #b99a5c;border-radius:22px;background:#fdf6e2e0;color:#3b3322;font-size:16px}
+.tlPanel{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;top:42%;padding:12px max(14px,calc(50% - 210px)) calc(10px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(#f7eed700,#f7eed7 22px);display:flex;flex-direction:column}
+.tlPanel.hush{justify-content:center;text-align:center}
+.tlPanel.hush p{margin:0;font-size:20px;line-height:1.45;font-style:italic;text-wrap:balance}
+.tlDots{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;min-height:30px;flex:none}
+.tlDots i{width:8px;height:8px;border-radius:50%;background:#cdbd97}
+.tlDots i.on{background:#98402b}
+.tlPanel h2{margin:0 0 7px;font-size:clamp(18px,5.4vw,20px);line-height:1.25;text-align:center;color:#1d463b;text-wrap:balance}
+.tlList{display:flex;flex-direction:column;gap:5px}
+.tlList button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px;text-align:left;border:1px solid #c7b081;border-radius:9px;background:#fffaeb;color:#2b3a32;font-size:17px;line-height:1.25}
+.tlList button:active{background:#efe0b8}
+.tlList small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:#5e4e2e;line-height:1.3}
+.tlSeal{flex:none;box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--el,transparent);color:var(--el);font:700 13px/1 var(--script);background:#fffaeb}
+.tracLinh .tlBack{position:absolute;left:-8px;top:-7px;min-height:44px;padding:0 8px;border:0;background:none;color:#5b5440;font-size:16px}
+.tlPanel.tlResult{top:39%}
+.tlPanel.tlResult h2{font-size:27px;margin-bottom:4px}
+.tlEls{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.tlPerks{list-style:none;margin:0;padding:0;font-family:var(--script)}
+.tlPerks li{display:flex;align-items:center;gap:10px;padding:4px 2px;border-bottom:1px solid #d9c69b;font-size:15.5px;line-height:1.3;text-align:left}
+.tlPerks small{display:block;font-size:15px;color:#5e4e2e}
+.tlPlus span{flex:1;text-align:center;color:#98402b;font-weight:700}
+.tlEnd{position:sticky;bottom:calc(-10px - env(safe-area-inset-bottom));background:#f7eed7;padding-bottom:6px;display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.tlEnd button{flex:1;min-height:48px;border-radius:9px;border:1px solid #c7b081;background:#fffaeb;color:#3b3322;font-size:17px}
+.tlEnd button.on{flex:2;background:#23493d;color:#ffefc4;border-color:#c3a263;font-weight:700}
+.tlNote{margin:2px 0 0;text-align:center;font-size:14px;color:#6a5a3a}
+#road .rootCard h4{margin-bottom:2px}
+#road .rootCard>b{display:block;text-align:center;font:700 20px var(--script);color:#1d463b}
+#road .rootCard .tlSeal{display:grid;margin:0;line-height:1;text-align:center;align-content:center}
+#road .rootCard .tlPerks span{font-size:16px;font-weight:400;line-height:1.3;margin:0}
+#road .rootCard .tlPerks small{font-size:15px;margin:2px 0 0}
+#road .rootCard .tlPlus span{font-weight:700}
+.tlSeal.tlArt,#road .rootCard .tlSeal.tlArt{width:36px;height:36px;border:0;background-size:225px 45px;background-repeat:no-repeat}

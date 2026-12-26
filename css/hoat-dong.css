@@ -1,0 +1,113 @@
+/* Tiên môn: các lớp tranh chỉ được gọi khi đúng màn xuất hiện. */
+#realm #road .hdIcon,#realm #road .hdChest{display:inline-block;width:40px;height:40px;flex:none;vertical-align:middle;background:url(../assets/sprites/hoat-dong/hud.webp) 0 0/400% 400% no-repeat}
+#realm #road .hdChest{background-image:url(../assets/sprites/hoat-dong/chest.webp)}
+#realm #road .skHang2{top:calc(53px + var(--dinh));inset-inline:4px;justify-content:space-between;pointer-events:none;gap:1px}
+#realm #road .skHang2 button[data-r]{pointer-events:auto;min-width:44px;min-height:58px;flex:0 1 61px}
+#realm #road .skHang2 .skV,#realm #road .skGap .skV{position:relative;width:44px;height:44px;padding:0;background:none;border:none;box-shadow:none}
+#realm #road .skV .hdIcon{width:44px;height:44px}
+#realm #road :is(.skHang2,.skGap) small{display:inline-block;border:1px solid #cfaa6d9e;border-radius:4px;padding:1px 4px;background:#0c211ef5;color:#fff4d6;font:700 12px/14px var(--script);margin-top:-6px;position:relative}
+#realm #road .skHang2 .sk-kn{margin-left:auto}
+#realm #road .skHang2 button.skGon[data-r]{order:2;flex-basis:44px;margin:0;background:radial-gradient(ellipse 15px 20px,#153a32 85%,#cbab65 92%,transparent 100%)}
+#realm #road .skHang2 .skGon b{line-height:44px}
+#realm #road .skHang2 .skCham{top:2px;right:4px}
+#realm #road .skHang2 .sk-doi.co .skV:before,#realm #road .skMoc .duoc:before,#realm #road .skLich .duoc:before{
+ content:"";position:absolute;inset:-5px;background:url(../assets/sprites/hoat-dong/glow.webp) 0 0/400% 400%;pointer-events:none;animation:hdFrames 1.6s steps(1) infinite}
+#realm #road .skLich .duoc:before{inset:0;margin:auto;height:88px;width:88px}
+#realm #road .skMoc .duoc:before{height:55px}
+#realm #road .sk31 .skQuaLai button[data-r]{min-width:0;min-height:55px;color:#fff4d9;text-shadow:var(--vien);background:none;border:0;border-top:2px solid transparent}
+#realm #road .sk31 .skQuaLai button.on[data-r]{border-color:#f8cc78;background:linear-gradient(#a37c384d,transparent);color:#ffe192}
+#realm #road .skQuaLai .hdIcon{display:block;width:33px;height:33px;margin:auto}
+#realm #road .skQuaLai small{font:700 12px/15px var(--script);white-space:nowrap}
+#realm #road .sk31 .skDau button[data-r=close],#realm #road .sk31-kn .knHead button[data-r=close]{background:url(../assets/sprites/hud17/ui-10.webp) center/contain no-repeat;border:none;width:44px;height:44px;color:transparent;text-shadow:none}
+#realm #road article .sk31 .skDau{align-items:center;padding:5px 9px 5px 15px}
+#realm #road article .sk31 .skDau h2{font:700 23px/1.1 var(--script)}
+#realm #road .skDau p:empty{display:none}
+#realm #road article .sk31-hub .hdTop{background:var(--ngoc);text-align:center}
+#realm #road .hdTop>div{flex:1;padding-left:39px}
+#realm #road .hdMap{position:relative;isolation:isolate;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);background:#193e32 url(../assets/sprites/hoat-dong/hub.webp) center/100% 100% no-repeat}
+#realm #road .hdMap:after,#realm #road .knStage:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(../assets/sprites/hoat-dong/ambient.webp) 0 0/400% 400%;animation:hdFrames 3.2s steps(1) infinite;opacity:.78}
+#realm #road article .hdMap :is(button[data-r],.hdLock){position:relative;display:flex;justify-content:center;align-items:flex-end;padding:0 1px 5%;box-sizing:border-box;min-height:0;width:100%;height:100%;border:0;background:none;box-shadow:none;overflow:visible}
+#realm #road .hdMap span{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #f3ca7a;border-radius:6px;background:linear-gradient(#275446,#0c201a);box-shadow:0 2px 0 #261909,0 3px 6px #0008;color:#ffedba;text-shadow:var(--vien);font:700 16px/1.15 var(--script);white-space:nowrap;z-index:1}
+#realm #road .hdMap .hdLock span{background:#2f3132ed;border-color:#b0aea1;color:#e9e6dd;font-size:14px}
+#realm #road .hdMap span small{display:inline;color:#ffe5a3;font:600 12px/1.2 system-ui;margin:0}
+#realm #road .hdMap .hdLock small{color:#deddd8}
+#realm #road .hdMap button:active span{transform:translateY(2px)}
+#realm #road .hdMap .skCham{right:-5px;top:-4px}
+#realm #road .sk31 .skNv>div{flex:1;min-width:0;text-align:left}
+#realm #road .sk31 .skNv>.hdIcon{width:34px;height:34px}
+#realm #road .sk31 :is(.skNv,.skHop){gap:6px;padding:7px 6px}
+#realm #road .sk31 .skNv small{font:600 13px/1.2 var(--script)}
+#realm #road .sk31 .skQ{border-radius:6px;background:radial-gradient(#876c405c,#131b18);box-shadow:inset 0 0 0 1px #c19959a6}
+#realm #road .sk31 .skQs{gap:3px}
+#realm #road article .sk31 .skMoc button[data-r]{color:#fff2c8}
+#realm #road .sk31 .skMoc .xong .hdChest{background-position:100% 100%;opacity:.7}
+#realm #road .sk31 .skMoc .duoc .hdChest{background-position:66.667% 66.667%}
+#realm #road .sk31 .skMoc em{color:#a1ffd2;text-shadow:var(--vien)}
+#realm #road .sk31 .skMoc .hdChest{width:44px;height:44px}
+#realm #road .hdOpen{width:150px;height:150px;animation:hdFrames 1.25s steps(1) both}
+#realm #road .sk31 .skChan button[data-r="sk:all"]{height:44px;min-width:144px;background:var(--son);color:var(--kem);border:1px solid #ffc965}
+#realm #road .sk31 .skLich>div{min-height:98px;padding-top:9px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px}
+#realm #road .sk31 .skLich small{width:100%;font-size:15px}
+#realm #road .sk31 .skLich .lon{background:linear-gradient(90deg,#563321,#8d4d26,#563321);border-color:#fbcd74}
+#realm #road .sk31 .skLich .xong em{color:#fff3cd;transform:rotate(-14deg);border:2px solid #ca573e;background:#903120;border-radius:50%;padding:3px}
+#realm #road .sk31-khai .skDau.bia{min-height:78px}
+#realm #road .sk31-khai .skNgay{position:relative;flex:none;height:clamp(98px,18vh,175px);padding:0;isolation:isolate;background:linear-gradient(#0003,#0003),url(../assets/sprites/hoat-dong/path.webp) center 42%/cover}
+#realm #road .sk31-khai .skNgay:before{content:"";position:absolute;top:52%;left:6%;right:6%;height:2px;background:#ffdd91;transform:rotate(-10deg);box-shadow:0 0 4px #412d19}
+#realm #road article .sk31-khai .skNgay button[data-r]{position:absolute;left:calc(7% + var(--i)*14.25%);top:calc(75% - var(--i)*8%);transform:translate(-50%,-50%);width:44px;min-height:44px;border:0;background:radial-gradient(circle,#183930 50%,#ffe3a5 53%,#76501e 59%,transparent 61%);color:var(--kem);text-shadow:var(--vien)}
+#realm #road article .sk31-khai .skNgay button.on[data-r]{background:radial-gradient(circle,#982f1b 50%,#ffe096 54%,#c67d25 60%,transparent 66%)}
+#realm #road .sk31-khai .skNgay button.sau{opacity:1;color:#cbc4b5;background:radial-gradient(circle,#37332f 51%,#978b73 56%,transparent 59%)}
+#realm #road article .sk31 .skDau.hoi{min-height:98px;background-image:linear-gradient(90deg,#122721f5,transparent),url(../assets/sprites/hoat-dong/fair.webp);background-size:100% 100%,100% 300%;background-position:center,var(--hdPos,center)}
+.hdFair0{--hdPos:top}.hdFair2{--hdPos:bottom}
+#realm #road .sk31 .skLenh{border:1px solid #c5964c;background:linear-gradient(105deg,#45301de8,#1d1a15f5);gap:5px;padding:8px 5px}
+#realm #road .sk31 .skLenh.lam{border-color:#ffd594;box-shadow:inset 0 0 16px #ffba554a}
+#realm #road .sk31 .skLenh .skYeu{transform:scale(1.08);margin:0 4px}
+#realm #road .sk31 .skLenh h3{color:#ffda96;font-size:17px}
+#realm #road .sk31 .skLenh p{color:var(--kem);font-size:14px}
+#realm #road .sk31 .skSao{color:#ffd467}
+#realm #road .sk31 .skSao i{color:#74654f}
+#realm #road .skCuoc .hdIcon{width:32px;height:32px}
+#realm #road .sk31 .skLuoi .cua{animation:hdDoor 1.5s ease-in-out infinite alternate}
+@keyframes hdDoor{to{box-shadow:0 0 10px 2px #ffca6f,inset 0 0 8px #fffac0}}
+
+/* Sân đấu */
+#realm #road .knStage{position:relative;overflow:hidden;height:clamp(134px,26vh,254px);border:1px solid #bb995c;border-radius:12px;background:linear-gradient(90deg,#10251fe8,transparent 68%),url(../assets/sprites/hoat-dong/stages.webp) center top/100% 300%}
+#realm #road .stage1{background-position:center,center center}
+#realm #road .stage2{background-position:center,center bottom}
+#realm #road .knIdle{position:absolute;height:100%;aspect-ratio:1;right:-3%;bottom:0;max-width:65%}
+#realm #road :is(.knIdle,.knFaces) span{display:block;background-size:400% 400%;width:100%;height:100%}
+#realm #road .knIdle span{animation:hdFrames 1.8s steps(1) infinite;filter:drop-shadow(0 6px 5px #28160899)}
+#realm #road .knTitle{position:absolute;left:5%;top:39%;width:42%;font:700 clamp(22px,6.6vw,32px)/1.15 Georgia,serif;text-shadow:0 2px 4px #121612;color:#fff5ce;text-wrap:balance}
+#realm #road .knSeal{position:absolute;top:13%;left:5%;padding:3px 9px;background:#812e1c;color:#fff0bd;border:1px solid #efc583;font:600 13px system-ui}
+#realm #road .knFaces{display:flex;gap:6px;margin-top:6px}
+#realm #road article .sk31-kn .knFaces button[data-r]{flex:1;padding:0;border-radius:22px}
+#realm #road .knFaces span{width:40px;height:40px}
+#realm #road .knFaces small{font-size:14px;color:inherit}
+#realm #road .sk31-kn .hdIcon,#realm #road .knGems i{height:25px;width:25px}
+#realm #road .sk31-kn .knMeta{justify-content:flex-start;margin:7px 0}
+#realm #road .knGems{margin-left:auto;display:flex;gap:4px}
+#realm #road .knGems i:empty:not(.hdIcon){background:#041d1a;box-shadow:inset 0 0 0 1px #927e54;border-radius:50%}
+#realm #road .knTrack,#realm #road .knReport{margin-top:9px}
+#realm #road article .sk31-kn .knTrack button[data-r]{width:100%;gap:6px;padding:4px 6px;white-space:normal}
+#realm #road .knGauge{flex:1;font-size:14px}
+#realm #road .knGauge u,#realm #road .hdMeter i{display:block;height:6px;background:linear-gradient(90deg,var(--bar,#e8b44e) var(--fill),#061b1b var(--fill));border-radius:6px;margin-top:3px}
+#realm #road .knReport summary{color:#ffe1a1;cursor:pointer;padding:9px 0}
+#realm #road .knLoot{display:flex;align-items:center;gap:6px}
+#realm #road.dueling:not(.managing) .ra:has([data-r=knSpeed]){bottom:calc(94px + var(--day,0px))}
+#realm #road .hdFight{flex:1;min-width:0;padding:5px 7px;background:#071f1df2;border:1px solid #c3a062;border-radius:8px;color:#fff4cc;font:600 12px/1.4 system-ui;text-shadow:none}
+#realm #road .hdFight div{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#realm #road .hdMeter i{flex:1;min-width:25px}
+#realm #road .bar1{--bar:#81dafa}
+#realm #road .bar2{--bar:#ff7140}
+#realm #road.dueling .ra:has([data-r=knSpeed]) .hdFight b{background:none;padding:0;text-align:left}
+@media(max-width:360px){
+ #realm #road article .sk31-kn .knNav button[data-r]{padding:0;font-size:14px}
+ #realm #road article .sk31-kn .knActs button[data-r]{font-size:14px;padding:0 3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #realm #road :is(.knIdle span,.hdOpen,.hdMap:after,.knStage:after,.skV:before,.skV:after){animation:none}
+ #realm #road .hdChest.hdOpen{background-position:100% 100%}
+}
+@keyframes hdFrames{0%{background-position:0% 0%}6.25%{background-position:33.333333333333336% 0%}12.5%{background-position:66.66666666666667% 0%}18.75%{background-position:100% 0%}25%{background-position:0% 33.333333333333336%}31.25%{background-position:33.333333333333336% 33.333333333333336%}37.5%{background-position:66.66666666666667% 33.333333333333336%}43.75%{background-position:100% 33.333333333333336%}50%{background-position:0% 66.66666666666667%}56.25%{background-position:33.333333333333336% 66.66666666666667%}62.5%{background-position:66.66666666666667% 66.66666666666667%}68.75%{background-position:100% 66.66666666666667%}75%{background-position:0% 100%}81.25%{background-position:33.333333333333336% 100%}87.5%{background-position:66.66666666666667% 100%}93.75%{background-position:100% 100%}100%{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){
+ #realm #road .skHang2 .sk-doi.co .skV:before,#realm #road .skMoc .duoc:before,#realm #road .skLich .duoc:before{animation:none}
+}

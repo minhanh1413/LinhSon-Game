@@ -1,0 +1,10 @@
+/LinhSon-Deploy/
+/library-read-*
+*.zip
+*.bundle
+.DS_Store
+.env*
+*.pem
+*.key
+node_modules/
+__pycache__/

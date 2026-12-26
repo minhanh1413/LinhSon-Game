@@ -1,0 +1,23 @@
+#lsLoad{--w:112.6dvh;position:fixed;inset:0;z-index:2147483000;background:#f1ebdd;color:#1e3f36;font:500 14px/1.5 system-ui;isolation:isolate;overflow:hidden}
+#lsLoad[hidden],#lsLoad [hidden]{display:none!important}
+/* Two painted strips, mirrored so they repeat without a seam. Only the scenery travels; the runner is a sprite sheet. */
+#lsLoad .lsFar,#lsLoad .lsNear{position:absolute;left:0;width:calc(100% + var(--w));background-repeat:repeat-x;background-size:var(--w) 100%;will-change:transform}
+#lsLoad .lsFar{top:0;height:100%;background-image:url(../assets/loading/far.webp);animation:lsPan 24s linear infinite}
+#lsLoad .lsNear{top:49.64%;height:50.36%;background-image:url(../assets/loading/near.webp);animation:lsPan 3s linear infinite}
+@keyframes lsPan{to{transform:translateX(calc(var(--w)*-1))}}
+#lsLoad .lsRun{--s:clamp(128px,19dvh,176px);position:absolute;left:50%;top:63%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.93) 0 0 calc(var(--s)*-.5);overflow:hidden}
+#lsLoad .lsRun:before{content:"";position:absolute;left:24%;right:24%;bottom:4%;height:7%;border-radius:50%;background:radial-gradient(closest-side,#2b362f66,#2b362f00)}
+#lsLoad .lsRun i{position:absolute;inset:0 auto 0 0;width:800%;background:url(../assets/loading/hero-chay.webp) 0 0/100% 100%;animation:lsRun .72s steps(8) infinite;will-change:transform}
+@keyframes lsRun{to{transform:translateX(-100%)}}
+#lsLoad strong{position:absolute;top:13%;left:0;right:0;text-align:center;font:700 44px/1.3 Philosopher,Georgia,serif;letter-spacing:.06em;color:#17392f;text-shadow:0 0 18px #f8f3e6,0 0 6px #f8f3e6}
+#lsLoad .lsPanel{position:absolute;left:50%;bottom:max(7%,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(84vw,340px);box-sizing:border-box;padding:12px 18px;text-align:center;background:#fbf6e9e8;border:1px solid #a98d5c;border-radius:10px;box-shadow:0 3px 14px #2b362f2e}
+#lsLoad .lsRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lsLoad b{color:#8a5a1c;font-variant-numeric:tabular-nums}
+#lsLoad progress{display:block;appearance:none;width:100%;height:6px;border:0;background:#1e3f3624;border-radius:5px;overflow:hidden;margin:8px 0}
+#lsLoad progress::-webkit-progress-bar{background:transparent}
+#lsLoad progress::-webkit-progress-value{background:linear-gradient(90deg,#2f7560,#c79a4b)}
+#lsLoad progress::-moz-progress-bar{background:#2f7560}
+#lsLoad small{color:#4f6259;font-size:12px}
+#lsLoad button{display:block;width:auto;height:auto;margin:12px auto 2px;padding:11px 24px;background:#1e4d40;color:#fff6de;border-radius:7px;font:600 14px system-ui;border:0}
+@media(prefers-reduced-motion:reduce){#lsLoad .lsFar,#lsLoad .lsNear,#lsLoad .lsRun i{animation:none}}
+@media(max-height:480px){#lsLoad strong{top:4%;font-size:30px}#lsLoad .lsPanel{bottom:3%}}

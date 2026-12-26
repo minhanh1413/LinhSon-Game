@@ -1,0 +1,31 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hươu Đường Tăng · Linh Sơn</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#152d29;color:#faf0d9;font:15px system-ui}main{max-width:990px;margin:auto;padding:3vh 16px}header,section{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}small{color:#d4b77d;letter-spacing:3px}h1{font:32px Georgia;margin:8px 0 14px}canvas{width:100%;display:block;background:#ede1cc;border-radius:6px}button,select{font:inherit;padding:9px 13px;border:1px solid #9b906c;border-radius:6px;background:#213f37;color:inherit;cursor:pointer}button.on{color:#183229;background:#efdfba}input{width:100%;accent-color:#dab67b;margin:17px 0}nav{margin:18px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}p{color:#f7bf97;font-size:14px}output{font-variant-numeric:tabular-nums} @media(max-width:620px){nav{grid-template-columns:repeat(2,1fr)}button{font-size:13px}}</style>
+<main><header><div><small>LINH SƠN　 /　 BẢN DUYỆT 01</small><h1>Hươu Đường Tăng</h1></div><output>Đang tải…</output></header><canvas width=840 height=470></canvas>
+<input type=range min=0 value=0 step=1><section><div><button id=play>Tạm dừng</button> <button id=prev>‹</button> <button id=next>›</button> <select><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div><button id=fx>Hiệu ứng bật</button><button id=loop>Phát liên tục</button></section><nav></nav><p></p></main>
+<script>
+/*SCENE*/
+const src=/*DATA*/,pics={},$=s=>document.querySelector(s),g=$('canvas').getContext('2d'),bar=$('input')
+let i=0,t=0,last=0,playing=true,fx=true,loop=false,ready=false
+function paint(){
+ if(!ready)return
+ let [id,title,ms,ext=0]=acts[i],k=Math.min(15,Math.floor(t*16/ms))
+ g.drawImage(pics.bg,0,0)
+ for(let [n,f,x,y,w] of scene(i,t,fx)){let im=pics[n],s=im.width/(n==='hero'?8:4);g.drawImage(im,f%(n==='hero'?8:4)*s,Math.floor(f/(n==='hero'?8:4))*s,s,s,x,y,w,w)}
+ g.fillStyle='#763824';g.font='bold 24px Georgia';g.fillText(title,30,48)
+ $('output').value='Khung '+k+' / 15  ·  '+(t/1000).toFixed(2)+' s'
+ bar.max=ms+ext-1;bar.value=t
+ $('p').innerText=id==='phat'?'Bản nháp · Bụi ở mép trái và phải của chưởng bị cắt trong khung 11–14.':''
+ Array.from($('nav').children).forEach((el,j)=>el.classList.toggle('on',i===j))
+}
+function run(v){playing=v;$('#play').textContent=v?'Tạm dừng':'Phát'}
+function jump(v){run(false);t=Math.max(0,Math.min(+bar.max,v));paint()}
+acts.forEach((a,j)=>{let b=document.createElement('button');b.textContent=a[1];b.onclick=()=>{i=j;t=0;loop=true;$('#loop').textContent='Lặp một chiêu';run(true);paint()};$('nav').append(b)})
+$('#play').onclick=()=>run(!playing)
+$('#loop').onclick=e=>{loop=!loop;e.target.textContent=loop?'Lặp một chiêu':'Phát liên tục'}
+$('#fx').onclick=e=>{fx=!fx;e.target.textContent='Hiệu ứng '+(fx?'bật':'tắt');paint()}
+bar.oninput=()=>jump(+bar.value)
+$('#prev').onclick=()=>jump(t-acts[i][2]/16)
+$('#next').onclick=()=>jump(t+acts[i][2]/16)
+function tick(now){if(playing){t+=Math.min(70,now-last)*Number($('select').value);if(t>=acts[i][2]+(acts[i][3]||0)){t=0;if(!loop)i=(i+1)%acts.length}paint()}last=now;requestAnimationFrame(tick)}
+Promise.all(Object.entries(src).map(([k,v])=>{let im=pics[k]=new Image;im.src='data:image/webp;base64,'+v;return im.decode()})).then(()=>{ready=true;requestAnimationFrame(tick)}).catch(()=>$('output').value='Không tải được hình')
+</script></html>

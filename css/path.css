@@ -1,0 +1,538 @@
+#road{position:absolute;inset:0;z-index:500;background:#f6f4e7;color:#223c35;font:16px/1.5 var(--script);isolation:isolate}
+#road canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#road button,#roadBack{appearance:none;font:600 14px var(--script);color:#203e34;background:#faf8ebde;border:1px solid #445c4933;border-radius:5px;padding:9px;min-height:40px;cursor:pointer;touch-action:manipulation}
+#road button:active{transform:scale(.96)}
+#road button.on{color:#fff8de;background:#245b4c}
+#road i{display:inline-block;width:36px;height:36px;vertical-align:middle}
+#road .rh,#road .ra,#road footer,#road article,#road output{position:absolute;left:0;right:0;text-align:center}
+#road .rh{top:0;padding:calc(15px + env(safe-area-inset-top)) 6% 52px;background:linear-gradient(#fffdf3f5,transparent);display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#road progress{accent-color:#276253;width:100%;height:8px}
+#road .ra{bottom:16%;padding:24px 0 6px;background:linear-gradient(transparent,#fffcf1ae)}
+#road small{display:block;font:13px/1.7 var(--script);margin:6px 0}
+#road .ra small{font:bold 17px var(--script);text-shadow:0 0 4px white}
+#road footer{bottom:0;display:flex;background:#f9f7eced;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+#road footer button{flex:1;background:none;border:0;padding:0;font-size:clamp(10px,3.2cqw,14px)}
+#road footer i{display:block;margin:auto}
+#road article{bottom:0;max-height:84%;overflow:auto;background:linear-gradient(110deg,#faf9ef,#eeeddb);border-top:2px solid #5b7968;box-shadow:0 -10px 40px #14292140;padding:0 4% 28px;animation:rise7 .24s ease-out}
+#road article header{position:sticky;top:0;display:block;text-align:left;background:#f7f5e7;padding:12px 0;border-bottom:1px solid #32463833;z-index:2}
+#road article header button{float:right;font-size:20px;line-height:16px}
+#road article button{margin:3px}
+#road article h3,#road article p{margin:12px 0}
+#road .weapon{border-left:4px solid;padding:8px;background:#fff8;margin:9px 0;animation:rise7 .3s}
+#road .node{border-left:1px solid #34765e;margin-left:18%;text-align:left;padding-left:10%;animation:rise7 .4s}
+#road.prayer article{max-height:51%}
+#road output{bottom:75%;width:fit-content;max-width:88%;margin:auto;padding:7px 14px;background:#183b33e6;color:#fff8e9;pointer-events:none;z-index:4}
+#road output:empty{display:none}
+#roadBack{position:fixed;top:10%;left:50%;transform:translateX(-50%);z-index:9999}
+@keyframes rise7{from{opacity:.2;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#road *{animation:none!important}}
+#road .roadFX{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;background:radial-gradient(ellipse,#fbf7eae8,transparent 63%);animation:fade7 1.35s both}
+#road .roadFX>*{grid-area:1/1}
+#road .roadFX div{width:144px;height:144px;background:url(../assets/sprites/craft.webp) 0 0/400% 400%;animation:brew7 1s steps(1) both}
+#road .roadFX.forge div{background-position-y:100%;animation:smith7 .68s steps(4) both}
+#road .roadFX em{width:200px;height:200px;background:url(../assets/sprites/world_fx.webp) 0 100%/800% 600%;animation:sparks7 .75s .35s steps(8) both}
+#road .roadFX i{animation:item7 1.3s both}
+#road .roadFX.pull div,#road .roadFX.craft div{background:url(../assets/sprites/items.webp) 20% 0/600% 400%;animation:scroll7 1s both}
+#road .roadFX.rise div{background:url(../assets/sprites/meditate.webp) 0 66.666%/800% 400%;animation:sparks7 1s steps(8)}
+#road .roadFX.use div{background:url(../assets/sprites/tigers.webp) 0 0/600% 600%;animation:assemble7 1s steps(6)}
+@keyframes brew7{0%{background-position:0 0}15%{background-position:33.33% 0}30%{background-position:66.66% 0}40%{background-position:100% 0}50%{background-position:0 33.33%}60%{background-position:33.33% 33.33%}70%{background-position:66.66% 33.33%}80%{background-position:100% 33.33%}90%{background-position:0 66.66%}100%{background-position:33.33% 66.66%}}
+@keyframes smith7{to{background-position-x:-576px}}
+@keyframes sparks7{to{background-position-x:114.2857%}}
+@keyframes assemble7{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0);background-position-x:120%}}
+@keyframes scroll7{from{transform:translateY(55px) rotate(-20deg) scaleX(.1)}to{transform:translateY(-32px)}}
+@keyframes item7{0%,45%{transform:scale(0)}80%,100%{transform:translateY(-88px) scale(2.4)}}
+@keyframes fade7{0%,100%{opacity:0}15%,85%{opacity:1}}
+#realm.battle #fieldBar [data-do=minimize],#realm.battle #fieldLoop{display:none}
+/* V6 ink HUD */
+#road{--ink:#243f38;--seal:#983d2d;--paper:#fff9e9;--jade:#226958}
+#road .rh{padding:calc(12px + env(safe-area-inset-top)) 4% 28px;background:linear-gradient(#fcf8eb 10%,#faf6eacc 60%,transparent);text-align:left}
+#road .profile{display:flex;align-items:center;gap:8px}
+#road .profile i{background:url(../assets/frames/hero/01-01.webp) center 45%/132% no-repeat,#e6e4d4;border:2px solid #44695b;border-radius:50%;width:48px;height:48px;box-shadow:0 0 0 2px #fcf5e5,0 0 0 3px #768477}
+#road .profile small{font:12px var(--script);margin:1px 0}
+#road .profile progress{display:block;height:7px;width:26cqw}
+#road .rh button,#road .rail button,#road .ra button:not(.on){background:none;border:0;display:flex;align-items:center;gap:4px;padding:4px}
+#road .rh button{font-size:13px;line-height:1.4}
+#road .rh button b{color:var(--seal)}
+#road .summit{position:absolute;top:calc(12% + env(safe-area-inset-top));width:100%;text-align:center;text-shadow:0 1px 2px white;pointer-events:none}
+#road .summit b{font-size:clamp(17px,5.3cqw,24px);letter-spacing:1px}
+#road .summit div{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:7px}
+#road .summit span{position:relative;background:#faf7ef;color:#596e5d;border:1px solid #809180;border-radius:50%;width:21px;line-height:19px;font-size:12px}
+#road .summit span+span:before{content:'';position:absolute;left:-16px;top:9px;width:15px;border-top:1px solid #728179}
+#road .summit .done,#road .summit .here{background:var(--jade);color:white;text-shadow:none}
+#road .summit .here{background:var(--seal);border-color:var(--seal);outline:1px solid #ac7864;outline-offset:2px}
+#road .rail{position:absolute;top:27%;left:2%;display:grid;gap:3px}
+#road .rail button{flex-direction:column;font-size:12px;gap:0;text-shadow:0 1px 2px #fff;background:#fffbedb8;border-radius:23px;padding:3px 4px 6px;box-shadow:0 1px 4px #25322e22}
+#road .ra{bottom:calc(13% + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:6%;background:linear-gradient(transparent,#faf6e7da 42%,transparent);padding:18px 0}
+#road .ra button:not(.on){flex-direction:column;font-size:13px;text-shadow:0 1px white}
+#road .ra button.on,#road .ra button[data-r=abort]{color:#fff6df;font-size:17px;letter-spacing:1px;border-radius:45% 12% 40% 10%;padding:14px 24px;background:linear-gradient(165deg,#a94a35,#782c24);outline:1px solid #b99065;outline-offset:-4px;box-shadow:1px 4px 8px #47271a33}
+#road footer{background:linear-gradient(#fff9e9dd,#f7efdc),url(../assets/sprites/hud-paper.webp) center bottom/cover;border-top:1px solid #bba886;box-shadow:0 -2px 0 #fff6de,0 -3px 0 #8a997b}
+#road footer button+button{border-left:1px solid #86795930}
+#road footer i{transform:scale(1.12);margin-bottom:4px;filter:drop-shadow(0 2px 1px #473a2526)}
+#road article{background:linear-gradient(#fcf7eccc,#fff9eddd),url(../assets/sprites/hud-paper.webp) center/cover;border:1px solid #877555;outline:1px solid #af987b;outline-offset:-5px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+#road article header{background:#f8f3e7;border-bottom:1px solid #92806988;margin-bottom:13px;min-height:56px}
+#road article header b{font-size:20px;color:var(--jade)}
+#road article header button{color:var(--seal);margin:0;float:right;border-radius:50%;width:40px}
+#road article button{border-color:#68644666;box-shadow:inset 0 0 0 2px #bfa87033}
+#road article .on{outline:1px solid #c3b28b;outline-offset:-4px}
+#road .weapon{padding:12px;background:#fffdf5c9}
+#road.prayer :is(.rail,.summit,.ra,footer){display:none}
+#road output{bottom:auto;top:31%;z-index:9}
+#road:has(article:not([hidden])) output{top:10%}
+#road button:focus-visible{outline:2px solid #94473a}
+@media(max-height:660px){#road .rail{top:24%;transform:scale(.83);transform-origin:left top}#road .ra{bottom:12%;padding:8px 0}#road .summit{top:14%}#road .summit small{margin:0}}
+#road .roadFX em{background-size:800% 800%;background-position-y:71.42857%}
+#road.managing .ra,#road.managing footer,#road.managing .rail{visibility:hidden}
+#road .rail button{font-variant-numeric:tabular-nums}
+#road .rh button,#road footer button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#road .roadFX{display:none}}
+
+/* Inventory, cultivation and battle dock */
+#road{--dock:calc(76px + env(safe-area-inset-bottom));font:700 15px/1.4 var(--script)}
+#road button,#road small,#roadBack{font-family:var(--script);font-weight:700}
+#road footer{height:var(--dock);box-sizing:border-box;background:linear-gradient(#203e37ee,#112c29f7),var(--paper);border-color:#d1b87c}
+#road footer button{color:#f5e6bc;min-width:0;line-height:16px}
+#road footer i{border-radius:50%;background-color:#eee6ce;box-shadow:0 0 0 1px #233931,0 0 0 2px #bca374;transform:none;margin-bottom:6px;transition:transform .2s}
+#road.managing:not(.prayer) footer{visibility:visible}
+#road.menu0 [data-r=tab0] i,#road.menu1 [data-r=tab1] i,#road.menu2 [data-r=tab2] i,#road.menu3 [data-r=tab3] i,#road.menu4 [data-r=tab4] i{transform:translateY(-4px);box-shadow:0 0 0 3px #ffda83,0 0 13px #ffdc81}
+#road:not(.managing) .ra{bottom:max(12%,var(--dock))}
+#road.managing:not(.prayer) article{bottom:var(--dock);max-height:min(calc(90% - var(--dock)),calc(100% - var(--dock) - 62px - env(safe-area-inset-top)));box-sizing:border-box;padding-bottom:18px}
+#road article{border-radius:19px 19px 0 0;overscroll-behavior:contain}
+#road article header{display:flex;align-items:center;gap:8px;font-size:12px;justify-content:space-between;padding:6px 0;color:#655537}
+#road article header b{order:-1}
+#road article header button{order:2;background:#943e30;color:#fff3d5;padding:0;flex:none}
+#road article button{border-radius:10px;background:linear-gradient(#fffcee,#e9dcbf);box-shadow:inset 0 0 0 2px #fff9,0 2px 0 #75614355}
+#road article button.on{background:linear-gradient(#397564,#173f36);color:#fff4ce}
+#road .tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px;margin:10px 0}
+#road article .tiles>button{padding:4px 1px;margin:0;min-width:0;font-size:13px}
+#road .tiles>button i,#road .recipe i{display:block;margin:auto}
+#road article button.gem{position:relative;aspect-ratio:1;max-height:88px;padding:0 0 9px;border:2px solid var(--tone);background:radial-gradient(circle at 50% 35%,#fffbea 12%,#fff8 74%,transparent),var(--tone);box-shadow:inset 0 0 0 2px #fffc}
+#road .gem em{position:absolute;bottom:0;right:0;font:700 12px/16px var(--script);padding:0 5px;border-radius:7px 0;color:white;background:var(--tone)}
+#road article button.chosen{outline:2px solid #25584a;outline-offset:1px}
+#road .chosen:after{content:'✓';background:#205747;color:#fff5d2;position:absolute;top:-4px;left:-4px;width:18px;line-height:18px;border-radius:50%}
+#road .band{display:flex;align-items:center;gap:10px;color:#31554a;font-size:17px;margin:14px auto 8px}
+#road .band:before,#road .band:after{content:'';height:3px;flex:1;border-block:1px solid #ab956866}
+#road .blade,#road .recipe{padding:10px 5px;border:1px solid #a8966959;border-radius:12px;background:#fffaf085}
+#road .blade{border-left:4px solid var(--tone);color:var(--tone);margin:9px 0}
+#road .blade i{float:left;transform:scale(1.3);margin:5px}
+#road .stat{clear:both;display:flex;gap:8px;align-items:center;font-size:13px;margin:7px 0;color:#294a40}
+#road .stat progress{flex:1;min-width:12px;width:auto;accent-color:var(--tone,#38695c)}
+#road .stat b{min-width:37px}
+#road .recipe button{padding:5px;font-size:13px}
+#road .altar{display:grid;place-items:center;width:92px;height:92px;margin:12px auto;border:3px double #a78b57;border-radius:50%;background:radial-gradient(#fffce6 28%,#b6cdbd88 67%,transparent 68%);box-shadow:0 0 0 5px #9f875424}
+#road .altar i{transform:scale(2);filter:drop-shadow(0 3px 2px #26483b42)}
+@media(prefers-reduced-motion:no-preference){
+ #road .altar i{animation:levitate7 2.6s ease-in-out infinite alternate}
+ @keyframes levitate7{to{transform:translateY(-5px) scale(2)}}
+}
+
+/* Ink wash workshop */
+#road .music{position:absolute;right:5%;top:calc(13% + env(safe-area-inset-top));border-radius:50%;color:#fff3c8;background:#25463f;border:2px double #c3af80;width:40px;height:40px;padding:0;font-size:20px}
+#road .music[aria-pressed=false]:after{content:'';position:absolute;inset:48% 13%;background:#ffb49c;transform:rotate(-45deg)}
+#road.managing .music{display:none}
+#road article{background:linear-gradient(#f9f5e7d9,#f6efdbee),var(--paper)}
+#road article header{background:linear-gradient(100deg,#193c36,#2c5047 72%,#1f3934);padding:4px 12px;margin-inline:-4%;color:#f4dfb4;border-bottom:3px double #c4a974}
+#road article header b{color:#fff2ce;letter-spacing:2px}
+#road article button:not(.gem):not(.on){border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;background:none;color:#38261a;box-shadow:none;border-radius:0}
+#road article button[data-r=close]{border-radius:50%;background:#8d3c2d;color:ivory}
+#road article button.on{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-07.webp) 22 fill/9px;background:none;color:#fff4d2;text-shadow:var(--vien);box-shadow:none;border-radius:0;outline:0}
+#road article>button.on{padding:12px 24px;font-size:17px;min-width:38%;letter-spacing:1px}
+#road .sanctuary,.relicStage{height:clamp(154px,30dvh,258px);position:relative;isolation:isolate;display:grid;place-items:center;margin:-12px -4% 8px;background:linear-gradient(#f6f1df54,#f5efdc36 55%,#f6efdc 99%),url(../assets/sprites/retreat.jpg) center 57%/cover;overflow:hidden}
+#road .smith,.relicStage{background-image:linear-gradient(#f3e8c644,#efdfb830 50%,#f6efdc),url(../assets/sprites/home.jpg)}
+#road .puppet{background-image:linear-gradient(#f3ecd02b,#f8edd921 55%,#f6efdc),url(../assets/sprites/meadow.jpg)}
+#road .sanctuary strong,#road .sanctuary span{position:absolute;color:#1d372f;text-shadow:0 0 3px #fff9df,0 0 8px #fff9df}
+#road .sanctuary strong{top:7%;left:6%;writing-mode:vertical-rl;font-size:18px;background:#fbf3d8dc;border-top:5px solid #963e2c;padding:6px 2px}
+#road .sanctuary span{bottom:3%;font-size:14px}
+#road .orbit,.relicStage:before{content:'';position:absolute;height:70%;aspect-ratio:1;top:8%;border:4px double #bba064;border-radius:50%;background:radial-gradient(#fff9daec,#fff9df88 60%,#f7efc5c9);outline:1px dashed #fff0bd;outline-offset:4px;box-shadow:0 0 25px #fff4cc;z-index:-1}
+#road .orbit:before,#road .orbit:after{content:'';position:absolute;inset:13%;border:1px solid #75613765;transform:rotate(45deg)}
+#road .orbit:after{transform:none}
+#road .sanctuary i{position:relative;top:-6%;transform:scale(2.65);filter:drop-shadow(0 3px 2px #30251559)}
+#road .puppet i{transform:scale(3.45)}
+#road .sanctuary+.tiles{display:flex;justify-content:center;gap:12px}
+#road .sanctuary+.tiles .gem{width:min(20%,68px);border-radius:50%;background:radial-gradient(#fff9e3,#e3d6af);border:2px double #998256}
+#road .sanctuary+.tiles em{right:50%;transform:translateX(50%);border-radius:8px;white-space:nowrap;background:#24483f}
+#road .stat progress{appearance:none;border:none;background:#ddd0ac;border-radius:10px;overflow:hidden}
+#road .stat progress::-webkit-progress-bar{background:#ddd0ac}
+#road .stat progress::-webkit-progress-value{background:linear-gradient(90deg,#204a42,var(--tone,#629c81));border-radius:10px}
+#road .recipe{background:linear-gradient(90deg,#8c673c20,transparent 10%,transparent 90%,#8c673c20),var(--paper);border-block:4px double #806543;border-radius:0}
+#road .recipe>i{transform:scale(1.5);margin:12px auto}
+#road .recipe b{display:block}
+#road .phuIcon{display:inline-block;width:48px;height:48px;background-repeat:no-repeat;background-size:500% 200%}
+#road .recipe.shut{opacity:.55}
+#road .phuKind{margin:12px 0 6px}
+#road .roadFX.use div{display:none}
+#road .roadFX.use i,#road .roadFX.relic i{animation:item7 1.3s both}
+@media(prefers-reduced-motion:no-preference){
+ #road .orbit,.relicStage:before{animation:circleSeal 36s linear infinite}
+ #road .puppet i{animation:dollIdle 1s steps(6) infinite}
+ #road .sanctuary:not(.puppet) i,.relicStage .eqArt{animation:floatSeal 2.6s ease-in-out infinite alternate}
+ @keyframes circleSeal{to{transform:rotate(360deg)}}
+ @keyframes dollIdle{to{background-position-x:-216px}}
+ @keyframes floatSeal{to{translate:0 -7px}}
+}
+#realm #popup .foundry .eqGrid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:6px}
+#realm #popup .foundry .eqGrid button{flex:0 0 60px;scroll-snap-align:center}
+#realm #popup .foundry :is(.offer,.eqGrid) button{background:#f5ecd5;border:2px double #ad9468;border-radius:50%;aspect-ratio:1;box-shadow:inset 0 0 9px #84714755}
+#realm #popup .foundry :is(.offer,.eqGrid) button.chosen{background:#f8e9b7;border-color:#2a5649;outline:2px solid #2a5649;outline-offset:2px}
+#realm #popup .foundry .offer{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.relicStage{margin:0;height:180px}
+.relicStage b{position:absolute;bottom:0;color:#25423c}
+.relicStage .eqArt{margin-top:30px}
+#road .music.effects{right:auto;left:5%;font-size:12px}
+#road .music:not(.effects)[aria-pressed=false]:after{display:none}
+
+/* Battle loadout above the crafting dock */
+#road .loadout{position:absolute;inset:auto 0 var(--dock);padding:4px 4% 6px;background:linear-gradient(transparent,#fcf7e8ea 19%,#ede4c9)}
+#road.managing .loadout{display:none}
+#road .loadout>div{display:flex;justify-content:space-around}
+#road .loadout>div button{flex:1;position:relative;background:none;border:none;color:#234035;padding:4px 0 0;font-size:12px}
+#road .loadout i{display:block;margin:0 auto 3px;background-color:#eee6cf;box-shadow:0 0 0 1px #a18a61,inset 0 0 7px #90774566;border-radius:9px}
+#road .loadout button.on i{box-shadow:0 0 0 2px #39675b,inset 0 0 9px #5b937855}
+#road .loadout em{position:absolute;left:59%;top:1px;min-width:15px;border-radius:8px;background:#806b48;color:white;padding:1px 2px;font:700 11px var(--script)}
+#road .loadout .on em{background:#235548}
+#road .cultivate{display:flex;align-items:center;justify-content:space-between;width:100%;isolation:isolate;position:relative;overflow:hidden;padding:0 13px;background:#233d36;border:3px double #d6b77d;border-radius:19px;color:#fff6d9;text-shadow:0 1px 2px #17291d;min-height:34px;margin-bottom:5px}
+#road .cultivate progress{position:absolute;inset:0;height:100%;background:#253c35;appearance:none;z-index:-1}
+#road .cultivate progress::-webkit-progress-bar{background:#253c35}
+#road .cultivate progress::-webkit-progress-value{background:linear-gradient(#83be9b,#287960 42%,#235a50)}
+#road .cultivate strong{color:#ffde9f}
+#road:not(.managing) .ra{bottom:auto;top:28%;padding:0;gap:4%;left:17%;right:5%}
+#road .ra button.on{padding:12px 17px;font-size:16px}
+#road .rail{top:28%}
+#road .ra button:not(.on){font-size:12px}
+#road .ra i{height:36px}
+#road article .formation{position:relative;height:clamp(150px,26dvh,225px);margin:-12px -4% 0;background:linear-gradient(#f6f2dd30,#f6f2dd55 70%,#f6f2dd),url(../assets/sprites/retreat.jpg) center 57%/cover;isolation:isolate}
+#road .formation:before{content:'';position:absolute;inset:21% 12% 23%;border-radius:50%;border:3px double #947a45aa;outline:1px dashed #fff6dc;outline-offset:4px;background:radial-gradient(#fff6dc9e,transparent)}
+#road .formation small{position:absolute;bottom:0;width:100%;text-align:center;color:#233e34;text-shadow:0 0 5px white}
+#road .adept{position:absolute;left:50%;top:47%;width:100px;height:100px;transform:translate(-50%,-50%);background:url(../assets/sprites/idle-adept.webp) 0 -1400px/600px 1600px;animation:adeptIdle 1.45s steps(6) infinite}
+@keyframes adeptIdle{to{background-position-x:-600px}}
+#road.menu8 article .formation button.flying{position:absolute;left:0;top:0;offset-path:ellipse(37% 28% at 50% 48%);offset-rotate:0deg;animation:swordCircle 10s linear var(--phase) infinite;min-width:44px;min-height:44px;padding:0;margin:0;background:none;border:none;filter:drop-shadow(0 2px 2px #1e423f99);z-index:1}
+#road .flying i{transform:rotate(25deg) scale(1.35)}
+@keyframes swordCircle{to{offset-distance:100%}}
+#road.menu8 [data-r^="view:"]{touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none}
+#road.menu8 .bagScroll .inspect{outline:2px solid #b04c24;outline-offset:1px}
+#road .rack{padding:3px 0 14px;text-align:center}
+#road .rack .blade{margin:4px 0;padding:5px}
+#road .rack summary{font-size:13px;padding:7px;cursor:pointer}
+#road .swordGhost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.55);filter:drop-shadow(0 2px 3px #163e37)}
+#road.movingSword .formation .flying{animation-play-state:paused!important}
+#road.movingSword .rack,#road.overRing .formation{box-shadow:inset 0 0 0 2px #39705d,inset 0 0 20px #60957966}
+#road.overRing .rack{box-shadow:none}
+#road.menu10 footer [data-r=tab10] i,#road.menu7 footer [data-r=tab7] i{box-shadow:0 0 0 3px #ffda83}
+@media(max-height:700px){
+ #road{--dock:calc(62px + env(safe-area-inset-bottom))}
+ #road footer{padding-top:3px}
+ #road footer i{margin-bottom:1px}
+ #road .loadout{padding:0 3% 3px}
+ #road .cultivate{margin-bottom:1px;min-height:30px}
+ #road:not(.managing) .ra{top:30%;transform:scale(.9)}
+ #road .summit small{line-height:14px}
+}
+@media(prefers-reduced-motion:reduce){#road .adept{animation:none}#road.menu8 article .formation button.flying{animation-play-state:paused}}
+/* Keep the drop target in reach when the sword list scrolls. */
+#road.menu8 article{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#road.menu8 article header,#road.menu8 article .formation{flex:none}
+#road.menu8 .rack{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-inline:5px}
+#road.menu8 .rack>button{padding:6px 9px}
+#road.menu8 .rack .band{margin:5px auto}
+#road.menu8 .rack .tiles{margin:6px 0}
+#road.menu8 .formation .flying:focus-visible{outline:2px solid #245b4c}
+#road.menu8.movingSword article .formation button.flying{animation-play-state:paused}
+@media(max-height:710px){
+ #road.menu8 article .formation{height:130px}
+ #road.menu8 .adept{transform:translate(-50%,-50%) scale(.75)}
+ #road.menu8 .rack .blade small{margin:1px}
+ #road.menu8 .rack .stat{margin:3px 0}
+}
+/* Thanh Vân Sơn: keep progress visible above the fight. */
+#road .resources,#road .guide,#road .status{position:absolute;left:4%;right:4%;display:flex;justify-content:center;align-items:center}
+#road .resources{top:calc(67px + env(safe-area-inset-top));border-block:1px solid #98764466;background:linear-gradient(90deg,transparent,#fffaeae6 12% 88%,transparent)}
+#road .resources button,#road .guide button{min-height:32px;min-width:0;margin:0;padding:3px 5px;color:#23473e;font-size:12px;background:none;border:none;box-shadow:none;border-radius:0}
+#road .resources button{flex:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#road .resources b{color:#8b3824}
+#road .summit{top:calc(max(105px,13%) + env(safe-area-inset-top))}
+#road .guide{bottom:calc(var(--dock) + 110px);margin:auto;width:fit-content;max-width:95%;background:#fff9e9f2;border:1px solid #a58952;box-shadow:0 2px 6px #30433233;border-radius:20px;overflow:hidden}
+#road .guide:empty,#road.managing :is(.guide,.resources),#road .status:empty{display:none}
+#road .guide button{padding:5px 12px;font-size:13px}
+#road .guide button.on{background:#244c40;color:#fff1c6}
+#road .status{top:43%;z-index:12;background:#8d3526;color:white;padding:6px;text-align:center;pointer-events:none}
+#road footer button{position:relative}
+#road footer button.ready:after,#road .signal{content:"";display:inline-block;border-radius:50%;width:9px;height:9px;background:#bf3521;border:1px solid #ffecbb;box-shadow:0 0 0 1px #76312377}
+#road footer button.ready:after{position:absolute;top:5px;right:18%}
+#road .signal{margin-left:5px}
+#road article header{width:auto;align-self:stretch;margin-right:-4%;margin-left:-4%}
+#road article button[data-r=close]:not(.on){color:#28483d}
+#road article header button[data-r=close]:not(.on){background:#fff3ce;color:#633822;border-radius:50%;font-size:24px;height:38px;min-height:38px}
+#road .sanctuary strong{top:4%;left:auto;writing-mode:horizontal-tb;border:0;border-bottom:2px solid #974530;padding:3px 12px;font-size:16px}
+#road .sanctuary i{top:4%}
+#road.menu1 .sanctuary{height:clamp(130px,21dvh,210px)}
+#road.menu1 .sanctuary i{animation:none;transform:rotate(35deg) scale(2.15)}
+#road .gem .mineral{background:linear-gradient(65deg,#0003 35%,transparent 36%),linear-gradient(120deg,#fff9 30%,transparent 31%),linear-gradient(155deg,transparent 53%,#0003 54%),var(--tone);clip-path:polygon(49% 0,92% 30%,100% 71%,52% 100%,0 76%,15% 30%);width:26px;height:26px}
+#road .sanctuary+.tiles button.gem{border-color:var(--tone)}
+#road .delta,#road .welcome{background:#24493f;color:#fff6de;margin:10px auto;padding:12px;border-radius:10px}
+#road .delta b,#road .welcome small{color:#ffdd94}
+#road .welcome b{font-size:22px}
+#road .rewardRow{display:flex;justify-content:space-between;border-bottom:1px solid #bfac8355;margin:0 6%;padding:8px}
+#road .task button{width:90%;text-align:left}
+#road .compare{table-layout:fixed;width:100%;border-collapse:collapse;color:#243e33;font-size:13px}
+#road .compare td,#road .compare th{padding:5px 3px;border-bottom:1px solid #94775044}
+#road .compare th:first-child{text-align:left;width:27%}
+#road .compare thead{background:#eae1c6}
+#road .compare td:last-child{background:#dce8d680;color:#17503d;font-weight:700}
+#road .sanctuary strong{font-family:var(--script)}
+#road.menu14 article .band{margin:4px 0}
+#road.menu14 .delta{font-variant-numeric:tabular-nums}
+#road article button[data-r=recycle]{display:block;margin:5px auto}
+@media(max-height:650px){
+ #road .compare td,#road .compare th{font-size:12px;padding:2px}
+ #road.menu14 article header{margin-bottom:4px}
+ #road.menu14 article .tiles,#road.menu14 .delta{margin:4px auto}
+ #road.menu14 .delta{padding:7px}
+ #road.menu14 article>button.on{font-size:14px;padding:8px}
+}
+#road.menu14 article .tiles button{min-height:40px}
+@media(max-height:760px){
+ #road .rh{padding-top:calc(5px + env(safe-area-inset-top))}
+ #road .profile i{width:39px;height:39px}
+ #road .resources{top:calc(51px + env(safe-area-inset-top))}
+ #road .summit{top:calc(88px + env(safe-area-inset-top))}
+ #road .summit div{margin-top:3px}
+ #road .guide{bottom:calc(var(--dock) + 98px)}
+ #road .guide button{font-size:12px;padding-inline:8px}
+}
+@media(max-height:620px){
+ #road .summit small{display:none}
+ #road:not(.managing) .ra,#road .rail{top:26%}
+ #road .ra button.on{padding:10px;font-size:15px}
+ #road .guide{bottom:calc(var(--dock) + 93px)}
+}
+@media(max-width:360px){
+ #road .resources{left:1%;right:1%}
+ #road .resources button{padding-inline:2px;font-size:11px}
+ #road .guide button{padding-inline:7px;font-size:12px}
+}
+/* Thanh Vân Sơn · single dock, illustrated scene controls */
+#road{--dock:calc(72px + env(safe-area-inset-bottom));--top:env(safe-area-inset-top,0px);overflow:hidden}
+#road .rh{inset:var(--top) auto auto 3%;padding:6px 0 0;display:grid;background:none;justify-items:start}
+#road .rh button{padding:0;min-height:44px;text-align:left;gap:8px;font-size:15px}
+#road .portrait{background:url(../assets/frames/hero/01-01.webp) center 45%/132% no-repeat,#f6f0dd}
+#road .rh .portrait{width:44px;height:44px;border:2px solid #335444;box-shadow:0 0 0 1px #bd9b62;border-radius:50%}
+#road .rh small{display:block;font:700 12px var(--script);color:#8f402c;margin:0}
+#road .rh [data-r=preset]{font-size:12px;min-height:44px;padding-inline:10px;background:linear-gradient(transparent 16%,#f3ebd9 16% 82%,transparent 82%)}
+#road .resources{top:calc(6px + var(--top));left:auto;right:2%;width:auto;border:0;background:none}
+#road .resources button{display:grid;place-items:center;min-height:44px;font-size:12px;padding:1px 2px;color:#244536}
+#road .resources [data-r=tab20]{font-size:20px;width:44px;flex:none}
+#road .resources [data-r=goldInfo]{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:none;min-width:44px;padding-inline:6px}
+#road .resources [data-r=goldInfo] .lsIcon{width:24px;height:24px}
+#road .resources [data-r=goldInfo] b{font-size:16px;color:#244536}
+#road .summit{top:calc(11% + var(--top));left:0}
+#road .summit b{font-size:clamp(17px,5cqw,24px);letter-spacing:1px;color:#213c34}
+#road .summit small{display:block;margin-top:4px;font:700 13px var(--script)}
+#road .rail{top:23%;left:3%;transform:none}
+#road .rail button{min-height:55px;background:#fff9e6bd;padding:5px 8px;border:1px solid #aa8a595e}
+#road:not(.managing) .ra{inset:27% 3% auto auto;transform:none;background:none;padding:0}
+#road .ra [data-r=boss]:not(.on){padding:0;gap:0;border:none;min-width:78px;background:none}
+#road .ra .gate{display:block;background:url(../assets/sprites/van-dev.webp) 0 33.333%/400% 400% no-repeat;width:clamp(68px,23cqw,110px);height:clamp(68px,23cqw,110px);box-shadow:none;border-radius:0}
+#road .ra [data-r=boss] span{background:#883c2d;color:#fff2cb;text-shadow:none;letter-spacing:1px;margin-top:-9px;border:3px double #e2c597;padding:4px 12px;font:700 13px var(--script);border-radius:3px}
+#road .loadout{padding:0 5% 10px;background:none}
+#road .cultivate{min-height:36px;margin-bottom:0;border-radius:6px;box-shadow:0 2px 5px #1f352966}
+#road .guide{left:1%;right:auto;bottom:calc(var(--dock) + 53px);width:min(90%,370px);height:68px;padding:0 8%;border:none;border-radius:0;box-shadow:none;box-sizing:border-box;background:url(../assets/sprites/van-scroll.webp) 0 0/100% 400% no-repeat}
+#road .guide button{min-height:44px;font:700 13px var(--script);line-height:16px;padding:0 4px;color:#214539;flex:auto}
+#road .guide button:first-child{color:#8b3d2a;min-width:48px;max-width:74px;font-size:12px}
+#road .guide button i{display:none}
+#road .guide button+button{border-left:1px solid #ba9e6d;min-height:36px}
+#road footer{background:linear-gradient(#f7eed7ef,#eee1c2f9),url(../assets/sprites/hud-paper.webp) center/cover;border-top:3px double #806748;padding-top:3px}
+#road footer button{font:700 clamp(11px,3.2cqw,14px) var(--script);color:#223f36;white-space:nowrap}
+#road footer i{background-color:transparent;border-radius:0;box-shadow:none;margin:0 auto 3px}
+#road footer .portrait{border-radius:50%;border:1px solid #9f895c}
+#road .music{display:none}
+#road .audioSettings{display:flex;justify-content:center;gap:16px;margin:20px}
+#road .audioSettings button.music{display:block;position:relative;inset:auto;width:auto;min-width:100px;color:#244636}
+#road .audioSettings button.music:before{content:'Nhạc  ';font-size:14px}
+#road .audioSettings button.effects:before{content:'Hiệu ứng  '}
+#road .audioSettings .music[aria-pressed=false]{opacity:.62}
+#road .bench{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:0 0 10px}
+#road article .bench button{position:relative;min-width:0;min-height:44px;font-size:12px;padding:3px 1px;margin:0;border-radius:4px}
+#road .bench .signal{position:absolute;right:0;top:0;width:7px;height:7px}
+#road.menu18 .tiles button,#road.menu19 .tiles button{padding:9px 1px;min-height:52px}
+#road.menu18 em{font-style:normal;padding-left:4px;color:#99422b}
+#road.menu18 .on em{color:#ffe8b4}
+#road .sealClip{position:absolute;z-index:8;pointer-events:none;top:19%;left:calc(50% - 71px);width:142px;height:142px;background:url(../assets/sprites/van-rare.webp) 0 100%/400% 400%}
+#road .sealClip.lotus{background-image:url(../assets/sprites/van-fx.webp)}
+#road.managing .summit{display:none}
+#road.managing .rh [data-r=preset]{visibility:hidden}
+#road .rh button,#road .resources button{touch-action:manipulation}
+@media(max-height:700px){
+ #road{--dock:calc(62px + env(safe-area-inset-bottom))}
+ #road .summit{top:calc(16% + var(--top))}
+ #road .guide{height:56px;bottom:calc(var(--dock) + 44px)}
+ #road .loadout{padding-bottom:5px}
+ #road .rail{top:27%}
+ #road .ra .gate{width:66px;height:66px}
+ #road footer i{margin-bottom:0}
+ #road .summit small{font-size:12px}
+}
+@media(max-width:355px){
+ #road .rh button{font-size:13px;gap:4px}
+ #road .rh small{font-size:11px}
+ #road .resources button{font-size:11px}
+ #road .guide{width:98%}
+ #road .guide button{font-size:12px}
+}
+#road .rh button,#road .ra button,#road footer button{box-shadow:none}
+#road .ra button[data-r=boss] span,#road .rh small,#road .sanctuary strong,#road .guide button,#road .resources button,#road footer button{font-family:var(--script)}
+#road .rh small{font-size:13px}
+#road .rh [data-r=preset]{font-weight:700;color:#275347}
+#road .guide button:first-child{flex:0 0 30%;white-space:nowrap;padding-inline:0}
+#road .guide button+button{min-height:44px}
+#road .ra button[data-r=boss] span{letter-spacing:0;font-size:14px}
+#road .resources button{font-size:13px}
+#road article .bench button{font-family:var(--script);font-size:13px}
+#road footer button{font-size:clamp(12px,3.4cqw,14px)}
+#road .summit b,#road .summit small{text-shadow:0 0 6px #fff8df,0 1px 2px #fff8df}
+#road .summit b{font-family:var(--script);font-size:clamp(18px,5.5cqw,24px)}
+#road .guide{width:min(98%,390px)}
+#road .guide button{font-size:14px}
+#road .guide button:first-child{font-size:13px}
+#road .cultivate{min-height:40px}
+#road .rh [data-r=tab18]{text-decoration:none}
+#road .rh .portrait{flex-shrink:0}
+#road .resources [data-r=tab20]{font-family:var(--script)}
+#road .gate{filter:drop-shadow(0 2px 2px #fff4da)}
+#road .bench .signal{margin:0}
+#road .guide button:active,#road .ra button:active{transform:none}
+@media(max-width:355px){
+ #road .resources button:not([data-r=tab20]){font-size:12px}
+ #road .rh small{font-size:12px}
+ #road .guide button{font-size:13px}
+ #road .guide button:first-child{font-size:12px}
+}
+@media(max-height:700px){
+ #road .cultivate{min-height:34px}
+ #road .guide{bottom:calc(var(--dock) + 42px)}
+}
+#road.menu8 .adept{animation:none;background-size:400% 400%;background-position:0 0}
+#road .loadout>.rankChoice{gap:3px;padding:0 3px}
+#road .loadout>.rankChoice button{min-height:44px;background:#fff7de;border:1px solid #a99367;border-radius:9px;padding:0;font-weight:bold}
+#road .loadout>.rankChoice button.on{background:#22584b;color:#ffefbf;border-color:#dcb960}
+
+/* Pilot art. Preserve the native progress value for accessibility. */
+#road .cultivate.painted{background:none;border:0;box-shadow:none;padding-inline:8%;text-shadow:0 1px 3px #142220,1px 0 2px #142220}
+#road .cultivate.painted canvas{z-index:-1}
+#road .cultivate.painted progress{opacity:0}
+#road .framePart{display:none}
+.frames-ready #road article button.gem.waveFrame{background:none;border:0;box-shadow:none;isolation:isolate;outline:none;padding:0}
+.frames-ready :is(#road,#realm) .waveFrame .framePart{display:block;position:absolute;inset:0;background:var(--frame) no-repeat;background-size:400% 200%;pointer-events:none;z-index:1}
+.frames-ready :is(#road,#realm) .waveFrame .framePart.base{z-index:-1}
+.frames-ready #road .waveFrame.chosen:after{display:none}
+.frames-ready #road .waveFrame em{z-index:2;bottom:0;right:3%;padding:0 2px;font-size:11px;background:#173e59d9}
+.frames-ready #road .waveFrame:has(.count) em{background:none;text-shadow:0 1px 2px #142937;width:39%;padding:0;line-height:1.2;bottom:2%}
+.frames-ready #road.menu8 .bagScroll .waveFrame.inspect{outline:2px solid #a54925}
+.frames-ready #road .waveFrame:focus-visible{outline:2px solid #285b4d}
+
+
+.frames-ready #realm :is(#screen,#popup) .bagSlot.waveFrame{position:relative;isolation:isolate;background:none;border:none;box-shadow:none}
+.frames-ready #realm :is(#screen,#popup) .bagSlot.waveFrame.equipped:after{display:none}
+.frames-ready #realm .waveFrame b,.frames-ready #road .waveFrame em{z-index:4}
+:is(#road,#realm) .waveFrame canvas.gearFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;background:none}
+@media (prefers-reduced-motion:no-preference){
+ .frames-ready .waveFrame:active .framePart.corners::after{content:"";position:absolute;inset:0;background:url(../assets/sprites/design/sprites/item-shine.webp) no-repeat 0 0/1600% 100%;animation:gearLight 1400ms steps(16) 1}
+}
+@keyframes gearLight{to{background-position:-1600% 0}}
+:is(#road,#realm) .waveFrame[data-tier="0"]{--frame:url(../assets/sprites/design/sprites/item-r0.webp)}
+:is(#road,#realm) .waveFrame[data-tier="1"]{--frame:url(../assets/sprites/design/sprites/item-r1.webp)}
+:is(#road,#realm) .waveFrame[data-tier="2"]{--frame:url(../assets/sprites/design/sprites/item-r2.webp)}
+:is(#road,#realm) .waveFrame[data-tier="3"]{--frame:url(../assets/sprites/design/sprites/item-r3.webp)}
+:is(#road,#realm) .waveFrame[data-tier="4"]{--frame:url(../assets/sprites/design/sprites/item-r4.webp)}
+:is(#road,#realm) .waveFrame[data-tier="5"]{--frame:url(../assets/sprites/design/sprites/item-r5.webp)}
+:is(#road,#realm) .waveFrame[data-tier="6"]{--frame:url(../assets/sprites/design/sprites/item-r6.webp)}
+:is(#road,#realm) .waveFrame[data-tier="7"]{--frame:url(../assets/sprites/design/sprites/item-r7.webp)}
+#road canvas.lsAmbient{width:88px;height:88px;inset:50% auto auto 50%;transform:translate(-50%,-50%);opacity:.72;pointer-events:none}
+#road .swordGhost canvas.lsAmbient{height:55px;width:55px}
+#road article>canvas.lsAmbient{inset:64px 6% auto auto;width:58px;height:58px;transform:none}
+#road .rack:has(.lsAmbient){position:relative}
+#road .stat canvas.lsMeter{position:static;width:100%;height:12px}
+#road .smith canvas.lsMeter{width:60%;height:9px;inset:auto 20% 0}
+.frames-ready #road .signal{background:transparent url(../assets/sprites/design/sprites/hud-notice.webp) 0 0/400% 100%;border:none;box-shadow:none}
+.lsIcon{display:inline-block;flex:none;vertical-align:middle;pointer-events:none}
+#realm .engraved{position:relative}
+#realm :is(#screen,#popup) .engraved .inlay{position:absolute;width:23%!important;height:23%!important;inset:auto auto 5% 3%;filter:drop-shadow(0 1px 1px #241c15)}
+#realm :is(#screen,#popup) .engraved .secondary{width:16%!important;height:16%!important;inset:42% 3% auto auto}
+#gardenScene .bed:is(.phase1,.phase2) .lsIcon.crop{width:min(87%,var(--size));bottom:49%}
+#road .stat .lsIcon{width:18px;height:18px;margin-right:3px}
+.stock .stockArt,#bar .stockArt{width:6cqw;height:6cqw}
+#skills .branchArt,#cards .branchArt{width:9cqw;height:9cqw}
+.stock button:has(.stockArt)::before{content:none}
+#bar .branchArt,#branches .branchArt{display:block;width:8.7cqw;height:8.7cqw;margin:auto}
+
+/* Khôi lỗi */
+#road.managing:is(.menu4,.menu11) article:not([hidden]){display:flex;flex-direction:column;height:calc(90% - var(--dock));overflow:hidden;padding:0 3% 5px}
+#road .puBody{overflow:auto;flex:1;min-height:0;font-size:14px;line-height:1.42;overscroll-behavior:contain}
+#road :is(.puBody,.puNav) button{font-size:14px;padding:6px}
+#road article:has(.puBody) header{margin:0;flex:none;justify-content:space-between}
+#road article:has(.puBody) header :is([data-r=tab1],[data-r=workshop]):not(.on){order:-1;width:auto;padding:0 6px;background:none;color:#fff2ce;font-size:14px;border:0;box-shadow:none}
+#road .puNav{display:flex;border-top:1px solid #b7a075;padding-top:4px}
+#road .puNav button{flex:1;background:#26594f;color:ivory;margin:2px}
+#road .puNav button.on{background:#f3d595;color:#513712}
+#road .puScene,#road .puAltar{position:relative;isolation:isolate;height:clamp(132px,22vh,224px);background:linear-gradient(#f9f5df77,#f7f6e81a 65%,#f9f2df),url(../assets/sprites/design/puppets/pu-landscape.webp) center 53%/cover;overflow:hidden}
+#road .puScene strong,#road .puScene small{position:absolute;left:3%;top:7%;background:#fff9e8ef;border-left:4px solid var(--ink);color:var(--ink);padding:2px 8px;z-index:1}
+#road .puScene small{top:calc(7% + 28px);font-size:12px}
+#road .puScene button{position:absolute;right:2%;bottom:6%}
+#road .puModel{height:92%;aspect-ratio:1;margin:2% auto;background-size:800% 800%;animation:puIdle 1s steps(8) infinite;filter:drop-shadow(0 6px 3px #28392b50)}
+#road .puScene:before{content:"";position:absolute;inset:72% 30% 9%;background:url(../assets/sprites/design/puppets/pu-shadow.webp) center/contain no-repeat;z-index:-1}
+#road .puModel.broken{animation:none;background-position:100% 71.42857%}
+#road .puCare button i{vertical-align:middle;margin-right:3px}
+#road .puStats{background:#e9dfc9;border-radius:20px;padding:5px;font-weight:bold;font-size:13px}
+#road .puCare,#road .puReq,#road .puBanner{display:flex;align-items:center;text-align:left;gap:8px;padding:5px;border-bottom:1px solid #89795c47}
+#road .puCare button,#road .puReq b{margin-left:auto;flex:none}
+#road .puCare{font-size:13px}
+#road .puAltar{display:grid;place-content:center;justify-items:center;height:30vh;color:#214439;text-shadow:0 0 4px white}
+#road .puCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:12px 0;perspective:800px}
+#road .puCards.solo{grid-template-columns:minmax(110px,38%);justify-content:center}
+#road .puCards button{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;min-height:118px;padding:0 0 7px;margin:0;font-size:11px;line-height:1.15;border:none;color:var(--ink);background:url(../assets/sprites/design/puppets/pu-card-front.webp) var(--face) center/500% 100% no-repeat,#fff8e7;animation:puFall .72s var(--wait) both}
+#road .puCards button:after{content:"";position:absolute;inset:0;background:#f9f3dd url(../assets/sprites/design/puppets/pu-card-back.webp) center/100% 100%;animation:puFlip .72s var(--wait) both}
+#road .puCards .puArt{position:absolute;top:12%;width:72%;aspect-ratio:1}
+#road .puCards .puArt i{width:100%;height:100%;display:block}
+#road .puCards button b{position:absolute;bottom:36%;font-size:inherit;color:#302b21}
+#road .puCards.solo button{height:clamp(195px,27vh,260px);font-size:15px;padding-bottom:15px}
+#road .puCards.solo .puArt{max-width:100px}
+#road .puCards small{color:inherit;font-size:inherit}
+#road .puGlow{position:absolute;pointer-events:none;top:0;width:125%;aspect-ratio:1;background-size:800% 100%;visibility:hidden;animation:puReveal .5s steps(8) calc(var(--wait) + 446ms) forwards;z-index:1}
+@keyframes puReveal{0%{visibility:visible;background-position-x:0%}100%{visibility:hidden;background-position-x:114.285714%}}
+@keyframes puIdle{to{background-position-x:114.285714%}}
+@keyframes puFall{0%{opacity:0;transform:translateY(-90px) rotate(-10deg)}42%{opacity:1;transform:translateY(4px)}62%{transform:rotateY(90deg)}85%{box-shadow:0 0 14px var(--ink)}100%{transform:none}}
+@keyframes puFlip{0%,61%{opacity:1}62%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#road .puModel,#road .puCards button{animation:none}#road .puCards button:after,#road .puGlow{display:none}}
+
+#road .summit button[data-r="tab21"]{pointer-events:auto;display:inline-block;background:none;border:0;color:inherit;box-shadow:none;padding:2px 8px;width:auto;height:auto}
+#road .summit button[data-r="tab21"] small{display:block}
+#road:is(.menu21,.menu22,.menu23) article button small{display:block;font-size:11px;line-height:1.3}
+#road:is(.menu21,.menu22,.menu23) article{overflow-y:auto;overscroll-behavior:contain}
+#road article .duelFace{display:block;margin:6px auto;max-width:none}
+#road.dueling :is(.rh,.resources,.rail,.loadout,.guide,footer){visibility:hidden;pointer-events:none}
+#road.dueling .summit{top:12%;pointer-events:none}
+#road.dueling .ra [data-r=retreat]{min-height:44px;padding:6px 14px}
+
+#road article .duelFace{width:74px;height:74px;background:url(../assets/sprites/vandao/vd-portraits.webp) no-repeat;background-size:500% 200%}
+#road.menu22 .vdScene{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;margin:0 -4%;padding:9px 4% 13px;background:url(../assets/sprites/vandao/vd-route.webp) center/cover}
+#road.menu22 .vdScene .duelFace{width:clamp(92px,20cqh,146px);height:auto;aspect-ratio:1;margin:0 auto}
+#road.menu22 .vdScene strong{font:700 24px var(--script);color:#243a32;text-shadow:0 1px 5px #fff,0 0 12px #fff}
+#road.menu22 article .vdScene button:not(.on){font-size:32px;background:#fff9e2b8;color:#493a29;border:1px solid #ac9267;border-radius:50%;padding:0;min-height:40px;width:40px}
+#road article .vdGifts,#road article .vdActions{display:flex;justify-content:center;align-items:center;gap:14px;margin:16px 0}
+#road article .vdGifts button[data-r]{position:relative;display:grid;place-items:center;min-height:60px;width:60px;padding:0;border:3px double #ab8756;background:#fcf6e3;box-shadow:inset 0 0 8px #b28b5744;border-radius:9px}
+#road article .vdGifts button b{position:absolute;bottom:-6px;right:-4px;padding:1px 5px;border-radius:6px;background:#264d42;color:#fff5d8;font:700 14px var(--script)}
+#road article .vdGifts.claimed button:after{content:'✓';position:absolute;left:-6px;top:-6px;background:#30574b;color:white;border-radius:50%;width:20px;height:20px}
+#road.menu22 article .vdActions{margin:21px 0 0;gap:8px}
+#road.menu22 article .vdActions button{min-height:46px}
+#road.menu22 article .vdActions [data-r=fight]{width:58%;font-size:18px}
+#road.menu22 article .vdActions [data-r=editBoss]{padding:3px;width:48px}
+#road.menu22 article .vdActions i{display:block;width:36px;height:36px;margin:auto}
+#road.menu21 article .farmList>div,#road.menu21 article .farmDrops{display:flex;align-items:center;gap:4px;margin:4px 0}
+#road.menu21 article .farmList [data-r^="map:"]{flex:1;min-width:0;text-align:left;font-size:14px;min-height:44px;padding:5px 7px;white-space:normal}
+#road.menu21 article .farmDrops{justify-content:center;flex-wrap:wrap}
+#road.menu21 article button.lootPick:not(.on){display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-height:42px;margin:0;padding:0;border:1px solid #b79c6d;border-radius:7px;background:#faf2db}
+#road .lootDetails{text-align:center}
+#road .lootDetails strong{display:block;font:700 22px var(--script);color:#244a40}
+#road .lootDetails p{font-size:14px;line-height:1.4;margin:8px 0}
+#road .lootDetails>div:not(.band){display:flex;justify-content:space-between;gap:5px;padding:7px 0;border-bottom:1px solid #94774744;font-size:14px}
+#road .lootDetails>div b{color:#8e4427}
+
+#road.menu4 article .bench{flex:none;margin:3px 0}
