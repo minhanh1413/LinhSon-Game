@@ -1,0 +1,105 @@
+/* Linh Thú Viên: sân chiếm cả màn, bóng nút nổi trên đầu con đang chọn, việc chung ở đồ vật trong sân. */
+.thuIcon{display:inline-block;flex:none;width:24px;height:24px;background-size:400% 400%;background-repeat:no-repeat;vertical-align:middle}
+#road .thuNha{display:block;width:min(33cqw,18cqh);height:min(33cqw,18cqh);margin:auto;filter:drop-shadow(0 4px 3px #352e2266);background-size:800% 300%;background-position:14.2857% 100%}
+#road.managing.menu30 article:not([hidden]){inset:0 0 var(--dock);height:auto;max-height:none;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0;border:0;border-radius:0;outline:0;overflow:hidden;background:#efe6cd;color:#352a1d}
+#road.menu30 .tvDau{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;pointer-events:none}
+#road.menu30 article .tvDau header{position:relative;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;height:54px;margin:0;padding:0 8px;background:none;border:0;box-shadow:none;top:auto}
+#road.menu30 article .tvDau header b{order:1;color:#362c20;background:url(../assets/sprites/cave18/ui/shared/UI-06-title-banner.webp) center/100% 100%;padding:6px 9%;font-size:18px;white-space:nowrap}
+@media(max-width:374px){#road.menu30 article .tvDau header b{padding:6px 7%;font-size:16px;letter-spacing:0}}
+#road.menu30 .tvDau button{pointer-events:auto}
+#road.menu30 article .tvDau header button[data-r=close]{order:0;width:46px;height:46px;margin:0;background:url(../assets/sprites/cave18/ui/shared/UI-11-btn-back.webp) center/contain no-repeat;color:transparent;text-shadow:none;border:0;box-shadow:none}
+#road.menu30 article .tvDau header .tvThuc{order:2;flex:none;width:auto;white-space:nowrap;min-width:62px;min-height:40px;margin:0;padding:3px 8px;border:1px solid #b2935d;border-radius:20px;background:#fffaeae6;color:#352a1d;font-size:15px;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:3px}
+#road.menu30 .tvSan{position:relative;flex:1;min-height:0;overflow:hidden}
+#road.menu30 .tvSan>canvas{display:block;width:100%;height:100%;position:static;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#road.menu30 .tvTen{display:flex;align-items:center;gap:6px;font-size:16px}
+#road.menu30 .tvTen small{flex:1;margin:0;font-size:12px;color:#6d6047;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#road.menu30 .tvTen strong{font-size:16px;color:#a5391f}
+#road.menu30 .tvHe{padding:0 7px;border-radius:9px;color:#fffaea;font-size:12px;font-style:normal;line-height:18px}
+#road.menu30 .tvMau{display:flex;align-items:center;gap:7px;margin:3px 0;font-size:13px}
+#road.menu30 .tvMau i,#road.menu30 .tvAn{flex:1;height:8px;border-radius:4px;background:#ddcfae;overflow:hidden}
+#road.menu30 .tvMau u,#road.menu30 .tvAn u{display:block;height:100%;border-radius:4px}
+#road.menu30 .tvAn u{background:#6f8f4e}
+#road.menu30 .tvTen button[data-r]{flex:none;width:34px;min-height:32px;height:32px;padding:0;font-size:18px;border:0;background:none}
+#road.menu30 button:disabled{opacity:.45}
+#road.menu30 .tvDe:empty{display:none}
+#road.menu30 .tvDe{position:absolute;inset:0;display:flex;align-items:flex-end;background:#2a241844}
+#road.menu30 .tvTam{width:100%;max-height:calc(100% - 58px - env(safe-area-inset-top));display:flex;flex-direction:column;box-sizing:border-box;padding:4px 12px 10px;background:#fbf3df;border-top:2px solid #b2935d;border-radius:14px 14px 0 0;color:#352a1d}
+#road.menu30 .tvTam h3{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0;font-size:17px;color:#352a1d}
+#road.menu30 .tvTam h3 button[data-r]{width:44px;min-height:40px;margin:0;border:0;background:none;color:#352a1d;font-size:22px;box-shadow:none}
+#road.menu30 .tvTam>div{overflow:auto;min-height:0;overscroll-behavior:contain}
+#road.menu30 .tvTam p{margin:7px 0;font-size:13px;line-height:1.4;text-align:center}
+#road.menu30 .tvTam>div button{margin:0;border:1px solid #c9b184;border-radius:9px;background:#fffaea;color:#352a1d;box-shadow:none;text-shadow:none;font-size:13px;min-height:44px;padding:5px}
+#road.menu30 .tvTam>div button.on{border-color:#26594f;background:#dfeadb}
+#road.menu30 .tvTam .mo{opacity:.5}
+#road.menu30 .tvMat{position:static;display:block;width:100%;height:auto;max-width:72px;aspect-ratio:1;margin:0 auto -4px}
+#road.menu30 .tvMat.to{max-width:104px}
+#road.menu30 .tvLuoi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#road.menu30 .tvLuoi button{display:flex;flex-direction:column;align-items:center;min-width:0}
+#road.menu30 .tvTam small{margin:0;font-size:11.5px;color:#6d6047}
+#road.menu30 .tvTam small.xau{color:#a5391f}
+#road.menu30 .tvMua{display:flex;gap:7px}
+#road.menu30 .tvMua button{flex:1}
+#road.menu30 .tvDoi{display:flex;justify-content:center;gap:8px;text-align:center}
+#road.menu30 .tvDoi>*{flex:0 1 46%;min-height:116px}
+#road.menu30 .tvDoi b{display:block;font-size:13px}
+#road.menu30 .tvTrong{display:grid;place-items:center;width:74px;height:74px;margin:6px auto;border:2px dashed #b2935d;border-radius:50%;font-size:30px;color:#9a8052}
+#road.menu30 .tvXem{display:flex;justify-content:center;gap:4px;margin-top:6px;text-align:center;font-size:13px}
+#road.menu30 .tvXem>div{flex:0 1 72px}
+#road.menu30 .tvTam>div>button[data-r]{display:block;width:100%;background:#26594f;color:#fff6de;border-color:#26594f}
+#road.menu30 .tvGio{font-size:24px}
+#road.menu30 .tvLuc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:12px}
+#road.menu30 .tvLuc .tvMat{max-width:58px}
+#road.menu30 .tvQuy{display:flex;gap:6px;margin-top:8px;padding-top:6px;border-top:1px dashed #b2935d;text-align:center;font-size:12px}
+#road.menu30 .tvQuy>div{flex:1}
+#road.menu30 .tvQuy .mo{opacity:.65}
+#road.menu30 .tvXem .quy{border-radius:9px;background:#f3dfa6;color:#8a2f1c}
+#road.menu30 .tvQuy small{display:block}
+#road.menu30 .tvGen{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#road.menu30 .tvGen button b,#road.menu30 .tvGen button small{display:block}
+#road.menu30 .tvTron{display:flex;justify-content:center;gap:16px;margin:6px 0 10px;text-align:center}
+#road.menu30 .tvTron b,#road.menu30 .tvTron small{display:block}
+#road.menu30 .tvTron .thuIcon{width:42px;height:42px}
+#road.menu30 .tvTron .thieu b{color:#a5391f}
+#road.managing.menu30:has(article:not([hidden])) output{top:calc(176px + env(safe-area-inset-top))}
+#road.managing.menu30:has(.tvTam) output{top:calc(8px + env(safe-area-inset-top))}
+#road .hBar>.thuIcon{width:26px;height:26px;margin:0;border:0;border-radius:0;background-color:transparent;background-size:400% 400%;background-repeat:no-repeat}
+#road.menu30 .tvGoc{display:flex;align-items:flex-start;gap:6px;padding:0 8px}
+#road.menu30 article .tvGoc button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;width:auto;min-width:54px;min-height:54px;margin:0;padding:3px 5px;border:1px solid #b2935d;border-radius:14px;outline:0;background:#fffaeaeb;color:#352a1d;box-shadow:none;text-shadow:none;font-size:12px;line-height:1.1;white-space:nowrap}
+#road.menu30 article .tvGoc .tvO{flex-direction:row;gap:5px;margin-right:auto;padding:2px 11px 2px 4px;font-size:15px;font-weight:bold;text-align:left}
+#road.menu30 article .tvGoc .tvO.co{border-color:#a5391f;background:#fff3e0f2}
+#road.menu30 .tvGoc .tvO small{display:block;margin:1px 0 0;font-size:12px;font-weight:normal;color:#6d6047}
+#road.menu30 .tvGoc .tvMat{width:46px;margin:0}
+#road.menu30 .tvGoc .tvO .tvTrong{width:38px;height:38px;margin:3px;font-size:22px;font-style:normal;box-sizing:border-box;border-color:#a5391f;color:#a5391f}
+#road.menu30 .tvNoi{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#road.menu30 .tvBong{position:absolute;left:0;top:0;box-sizing:border-box;width:min(336px,calc(100% - 12px));padding:7px 9px 9px;border:1.5px solid #b2935d;border-radius:16px;background:#fffaeaf5;color:#352a1d;pointer-events:auto;filter:drop-shadow(0 3px 5px #352a1d40)}
+#road.menu30 .tvBong::after{content:'';position:absolute;left:var(--mui);bottom:-8px;width:13px;height:13px;margin-left:-7px;border:solid #b2935d;border-width:0 1.5px 1.5px 0;background:#fffaea;transform:rotate(45deg)}
+#road.menu30 .tvBong.lat::after{bottom:auto;top:-8px;border-width:1.5px 0 0 1.5px}
+#road.menu30 .tvLon{display:flex;align-items:center;gap:7px;margin:5px 0;font-size:13px;white-space:nowrap}
+#road.menu30 .tvLam{display:flex;gap:6px;margin-top:6px}
+#road.menu30 article .tvLam button{position:relative;display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:58px;margin:0;padding:4px 3px;border:1px solid #c9b184;border-radius:12px;outline:0;background:#fbf0d6;color:#352a1d;box-shadow:none;text-shadow:none;font-size:13px;line-height:1.15}
+#road.menu30 article .tvLam button.on{background:#dfeadb;border-color:#26594f}
+#road.menu30 article .tvLam .tvTran{flex:1.55 1 0;background:#a5391f;border-color:#8a2c17;color:#fff6de;font-size:15px;font-weight:bold}
+#road.menu30 .tvLam .tvTran .thuIcon{filter:brightness(0) invert(.95)}
+#road.menu30 article .tvLam .tvTran.on{background:#26594f;border-color:#26594f}
+#road.menu30 article .tvLam .tvTran.khoa{background:#d9cba8;border-color:#b9a679;color:#4d4330}
+#road.menu30 .tvLam .tvTran.khoa .thuIcon{filter:none;opacity:.6}
+#road.menu30 article .tvLam .tvTran small{display:block;margin:1px 0 0;color:inherit;font-size:12px;font-weight:normal}
+#road.menu30 .tvLam.luoi{display:grid;grid-template-columns:repeat(5,1fr)}
+#road.menu30 .tvLuoi .suc{color:#a5391f;font-size:16px}
+#road.menu30 .tvDuong{display:flex;align-items:flex-end;justify-content:space-between;text-align:center}
+#road.menu30 .tvDuong>div{flex:1 1 0;min-width:0;padding-bottom:3px;border-bottom:3px solid #ddcfae}
+#road.menu30 .tvDuong .qua{border-color:#6f8f4e}
+#road.menu30 .tvDuong .nay{border-color:#a5391f}
+#road.menu30 .tvDuong .nay small{color:#a5391f;font-weight:bold}
+#road.menu30 .tvDuong .mo{opacity:.4}
+#road.menu30 .tvDuong .c0{width:56%}#road.menu30 .tvDuong .c1{width:72%}#road.menu30 .tvDuong .c2{width:86%}
+#road.menu30 .tvTin{font-size:14px;line-height:1.5;text-align:left}
+#road.menu30 .tvTen small{text-align:left}
+#road.menu30 .tvTen .thuIcon{width:18px;height:18px}
+#road.menu30 .tvCan{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px;font-size:13px}
+#road.menu30 .tvCan span{padding:2px 8px;border:1px solid #c9b184;border-radius:9px}
+#road.menu30 .tvCan .du{border-color:#6f8f4e;color:#3d6428}
+#road.menu30 .tvCan button{margin-left:auto}
+#road.menu30 .tvDuoi{position:absolute;inset:calc(120px + env(safe-area-inset-top)) 8px auto;display:flex;justify-content:center;pointer-events:none}
+#road.menu30 .tvNhac{display:flex;align-items:center;gap:9px;padding:6px 14px;border-radius:18px;background:#352a1dd9;color:#fff6de;font-size:14px}
+#road.menu30 article .tvNhac button{pointer-events:auto;width:auto;min-height:40px;margin:0 -8px 0 0;padding:3px 16px;border:0;border-radius:14px;background:#fff6de;color:#352a1d;box-shadow:none;text-shadow:none;font-size:14px}

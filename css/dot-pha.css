@@ -1,0 +1,16 @@
+/* Màn đột phá đại cảnh giới */
+.dotPha{position:absolute;inset:0;z-index:8950;overflow:hidden;background:#1b2529;transition:opacity .45s;font-family:var(--script)}
+.dotPha.leaving{opacity:0;pointer-events:none}
+.dotPha canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dotPha [hidden]{display:none}
+.dotPha button{font-family:inherit;box-shadow:none;cursor:pointer}
+.dotPha .dpSkip{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;padding:0 16px;border:1px solid #d9c49688;border-radius:22px;background:#101c1ab0;color:#fbeecd;font-size:16px}
+.dotPha .dpPush{position:absolute;left:50%;bottom:calc(11% + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(80%,300px);min-height:54px;border:1px solid #e3c078;border-radius:10px;background:#7d2a1c;color:#fff1cd;font-size:20px;font-weight:700}
+.dpCard{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,360px);box-sizing:border-box;padding:8px 16px 12px;border:1px solid #c3a263;border-radius:12px;background:#fbf3dff2;color:#2b3a32;text-align:center;animation:dpCard .35s ease-out}
+@keyframes dpCard{from{opacity:0}}
+.dpCard table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+.dpCard th{text-align:left;font-weight:400;padding:2px 0}
+.dpCard td{text-align:right;color:#6a5a3a;padding:2px 0}
+.dpCard td.up{width:38%;font-weight:700;font-size:18px;color:#98402b}
+.dpCard p{margin:4px 0 8px;font-size:16px;line-height:1.3;color:#1d463b;text-wrap:balance}
+.dpCard button{width:100%;min-height:46px;border:1px solid #c3a263;border-radius:9px;background:#23493d;color:#ffefc4;font-size:18px;font-weight:700}

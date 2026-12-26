@@ -1,0 +1,293 @@
+/* Loaded last. Tester round 22/12/2026: larger text, clearer states, effects tied to their object. */
+
+/* Công pháp */
+#road .skillCard{background:#fff8e6;border:1px solid #b2935d;border-radius:8px;padding:10px 12px;margin:10px 0;color:#2f2a1c}
+#road .skillCard p{margin:0 0 8px;font-size:16px;line-height:1.4}
+#road .skillCard>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #b2935d66;padding-top:7px}
+#road .skillCard span{font-size:13px;color:#66583c}
+#road .skillCard b{display:block;font-size:16px;color:#1d5545}
+#road .warn{color:#a03421;font-size:14px;font-weight:700}
+#road article .hScroll>button[data-r^="skill:"]{text-align:left}
+#road article .hScroll>button[data-r^="skill:"] span+span{flex:1}
+#road article .hScroll>button[data-r^="skill:"] small{font-size:13px;line-height:1.35;margin:2px 0 0;color:#66583c}
+#road article .hScroll>button[data-r^="skill:"] b{flex:none}
+
+/* Thuộc tính, chiến pháp */
+#road .hPower{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #a98549;padding-bottom:4px}
+#road .hPower b{font-size:clamp(26px,8cqw,36px);line-height:1.1;color:#94402b}
+#road .hXp{text-align:left;margin:1.4cqh 0 0}
+#road .hXp>div{display:flex;justify-content:space-between}
+#road .hXp progress{appearance:none;height:15px;border:1px solid #6d5630;border-radius:8px;overflow:hidden;background:#d9caa3;margin:5px 0 2px}
+#road .hXp progress::-webkit-progress-bar{background:#d9caa3}
+#road .hXp progress::-webkit-progress-value{background:linear-gradient(#5fae88,#22604d)}
+#road .h17 .hXp small{font-size:13px;margin:0;color:#574a30}
+#road .hScroll h4{margin:1.6cqh 0 1cqh;padding-bottom:2px;border-bottom:1px solid #86634366;text-align:left;font-size:1em;color:#28594a}
+#road .hScroll .hStats{row-gap:1.5cqh;margin-bottom:0}
+#road .hScroll .hStats strong{font-size:1.4em;line-height:1.15}
+#road .hCards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#road article .hCards button.hCard[data-r]{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:left;padding:9px 20px 9px 8px;min-width:0;border:1px solid #a98549;border-radius:9px;background:#fffaeb;box-shadow:0 2px 4px #4a361b2b}
+#road .hCard .hCardArt{grid-row:1/4;display:grid;place-items:center;--hi:44px}
+#road .hCard .hCardArt i{width:50px;height:50px}
+#road .hCard small{margin:0;font-size:12px;line-height:1.25;color:#6b5b3c}
+#road .hCard strong{font-size:16px;line-height:1.2;color:#1f5546}
+#road .hCard em{font-style:normal;font-size:12px;line-height:1.3;color:#574a30}
+#road .hCard:after{content:'›';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:24px;color:#94402b}
+#road article .hCards button.hCard.empty[data-r]{background:#efe5cb;border-style:dashed}
+#road .hCard.empty strong{color:#7a6a4a}
+#road .hCard.empty .hCardArt{opacity:.55}
+
+/* Hành trang */
+#road .bagTabs{position:sticky;top:56px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-6px 0 10px;padding:6px 0;background:#f8f2e0}
+#road article .bagTabs button[data-r]{margin:0;padding:6px 2px;min-height:46px;font-size:15px;line-height:1.15;background:#efe3c4;border:1px solid #b2935d;border-radius:8px}
+#road article .bagTabs button.on[data-r]{background:#20493f;color:#fff2cd;outline:none}
+#road .bagTabs small{margin:0;font-size:12px;line-height:1.1;color:inherit}
+.frames-ready #road article button.gem.waveFrame{background:radial-gradient(circle at 50% 42%,#fffdf3 20%,#efe3c4 78%);border-radius:7px}
+.frames-ready #road article .waveFrame .framePart.base{opacity:.1}
+#road article button.gem{max-height:96px}
+#road article .gem>i.lsIcon{width:70%;height:70%;position:absolute;left:15%;top:9%;filter:drop-shadow(0 1px 1px #1d2b25b0)}
+#road article .gem em,.frames-ready #road article .waveFrame em,.frames-ready #road article .waveFrame:has(.count) em{right:5%;bottom:5%;width:auto;padding:0 6px;border-radius:6px;font:700 14px/18px var(--script);color:#fff;background:#1c3f36ee;text-shadow:none}
+#road article button.gem.chosen{outline:3px solid #b04c24!important;outline-offset:0}
+#road .bagFilter{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 0}
+#road article .bagFilter button[data-r]{display:grid;place-items:center;margin:0;padding:0;min-width:0;min-height:40px;font-size:12px;border:1px solid #b2935d;border-radius:6px;background:#fff6df}
+#road article .bagFilter button.on[data-r]{background:#20493f;color:#fff2cd;outline:none}
+#road .bagFilter i{width:28px;height:28px}
+#road .itemCard{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:62px 1fr;gap:2px 10px;align-items:center;text-align:left;margin-top:12px;padding:12px;background:#fffaea;border:2px solid #a98549;border-radius:12px;box-shadow:0 -4px 14px #2a3b3040;color:#2f2a1c}
+#road .itemCard strong{display:block;font-size:18px;color:#1f5546}
+#road .itemCard span{font-size:15px}
+#road .itemCard span b{font-size:18px;color:#94402b}
+#road article .itemCard p{grid-column:1/-1;margin:2px 0;font-size:15px;line-height:1.4}
+#road article .itemCard p.from{font-size:13px;color:#66583c}
+#road article .itemCard button[data-r]{grid-column:1/-1;margin:6px 0 0;padding:11px;font-size:16px}
+
+/* Phi kiếm */
+#road .tag{position:absolute;z-index:5;font:700 11px/16px var(--script);padding:0 5px;border-radius:5px;pointer-events:none;color:#fff}
+#road .tag.worn{top:2px;left:2px;background:#1f6b52}
+#road .tag.locked{top:2px;left:2px;background:#8b3b2a}
+#road .tag.grade{left:4%;bottom:5%;background:var(--tone);line-height:19px}
+#road article .waveFrame[data-r^="view:"] .framePart:is(.equipped,.lock){display:none}
+#road article .gem[data-r^="view:"]>i.lsIcon{width:78%;height:78%;left:11%;top:4%;filter:drop-shadow(0 0 1px #14211c) drop-shadow(0 1px 1px #14211c88) contrast(1.15)}
+#road .scrapRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px;padding:6px 10px;border:1px dashed #a5402c;border-radius:8px;background:#fbeee2;text-align:left;font-size:14px;line-height:1.3;color:#5b3022}
+#road article .scrapRow button[data-r]:not(.on){margin:0;flex:none;padding:7px 14px;border:1px solid #a5402c;border-radius:7px;background:#fff6ee;color:#a5301c}
+#road.menu8 .rack .blade b{font-size:18px}
+#road.menu8 .rack .blade small,#road .resonance{font-size:14px;line-height:1.5}
+#road.menu8 .rack .stat{font-size:15px}
+#road.menu8 .rack .stat b{min-width:44px}
+#road.menu8 .rack>button{font-size:16px;padding:9px 14px}
+
+/* Túi hạt */
+#realm #popup .gardenSeeds button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:15px;line-height:1.2}
+#realm #popup .gardenSeeds small{font-size:13px;line-height:1.3;margin:0}
+#realm #popup .gardenSeeds .botanical{margin:0 auto}
+#gardenScene .gardenTools .seedPouch{font-size:16px}
+#gardenScene .gardenTools .seedPouch small,#gardenScene .bed>span{font-size:13px}
+#gardenScene .gardenTools .gardenAction,#gardenScene .gardenHead button{font-size:14px}
+
+/* Khôi lỗi */
+#road .puBody{font-size:16px}
+#road .puStats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:9px;border:1px solid #a98549;background:#fffaea;color:#574a30;font-size:13px;font-weight:400}
+#road .puStats b{display:block;font-size:18px;color:#1f5546}
+#road .puWorth{margin:7px 0;padding:8px 10px;border-radius:9px;background:#20493f;color:#fff6de;text-align:left}
+#road .puWorth b{display:block;font-size:17px;color:#ffdf9d}
+#road .puWorth span{font-size:15px}
+#road article .puWorth small{margin:3px 0 0;font-size:13px;line-height:1.35;color:#e6ddc3}
+#road .puCare,#road .puReq,#road .puBanner{font-size:15px;line-height:1.4;background:#fffaea;color:#2f2a1c;padding:8px 10px;margin:4px 0;border:1px solid #b2935d77;border-radius:8px}
+#road article .puBody>p,#road article .puBody>small{background:#fffaeae8;color:#2f2a1c;border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.45}
+#road .puScene strong{font-size:17px}
+#road .puScene small{top:calc(7% + 34px);font-size:14px;margin:0}
+#road article .puNav button[data-r]{background:#26594f;border:0;border-radius:7px;font-size:15px;min-height:44px}
+#road article .puNav button.on[data-r]{background:#f3d595;color:#513712}
+#road .puModel.leveled{animation:puIdle 1s steps(8) infinite,puLevel 1.1s ease-out}
+@keyframes puLevel{0%{filter:brightness(1)}25%{filter:brightness(1.9) drop-shadow(0 0 16px #ffd977)}100%{filter:brightness(1) drop-shadow(0 6px 3px #28392b50)}}
+#road .puUp{position:absolute;z-index:3;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;border-radius:10px;border:2px solid #e0b65f;background:#1d443bf2;color:#fff6de;text-align:center;animation:gainIn 2.6s ease-out both}
+#road .puUp b{display:block;font-size:22px;line-height:1.2;color:#ffdf9d}
+#road .puUp span{font-size:15px}
+@keyframes gainIn{0%{opacity:0;translate:0 26px}14%,82%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -10px}}
+#road .puCards{padding:14px 8px;border-radius:12px;background:radial-gradient(ellipse,#35594d,#14291f)}
+#road .puCards button{min-height:132px;font-size:12px;line-height:1.2;box-shadow:0 3px 10px #0008}
+#road .puCards button b{position:static;font-size:12px}
+#road .puCards.solo button b{font-size:18px}
+#road .puTotals{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:9px 0;padding:10px;border-radius:10px;background:#fffaea;border:2px solid #a98549;font-size:16px;animation:gainHold .5s 1.2s both}
+#road .puTotals b{flex-basis:100%;color:#94402b}
+#road .puTotals span{padding:3px 10px;border-radius:14px;background:#e4dcc2;color:#2f2a1c;font-weight:700}
+#road .puTotals .new{background:#1f6b52;color:#fff}
+@keyframes gainHold{from{opacity:0;translate:0 12px}}
+
+/* Vấn Đạo */
+#road .duelHud{display:none}
+#road.dueling .duelHud{display:block;position:absolute;z-index:3;left:5%;right:5%;bottom:calc(78px + env(safe-area-inset-bottom))}
+#road .duelHud>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:9px 13px;border:2px solid #b99a62;border-radius:11px;background:#1b3c34f0;color:#fff3d3;font-size:15px}
+#road .duelHud b{font-size:18px}
+#road .duelHud progress{appearance:none;flex-basis:100%;height:17px;margin-top:5px;border:1px solid #e0c78f;border-radius:9px;overflow:hidden;background:#0d211b}
+#road .duelHud progress::-webkit-progress-bar{background:#0d211b}
+#road .duelHud progress::-webkit-progress-value{background:linear-gradient(#7fd3a5,#2c8562)}
+#road .duelHud .danger{border-color:#ff8b6b;background:#5d1f16f2;animation:dangerPulse .7s ease-in-out infinite alternate}
+#road .duelHud .danger progress::-webkit-progress-value{background:linear-gradient(#ff9d7c,#c93a23)}
+@keyframes dangerPulse{to{box-shadow:0 0 18px 3px #e2482c}}
+#road.dueling .ra,#road.dueling:not(.managing) .ra{inset:auto 0 calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0;background:none}
+#road.dueling .ra button[data-r=retreat]{min-width:170px;min-height:48px;padding:8px 22px;border:2px solid #b99a62;border-radius:10px;background:#fff8e4;color:#7d2c1d;font-size:17px;text-shadow:none}
+#road.dueling .ra button.on[data-r=retreat]{background:#8d3526;color:#fff6df;outline:none}
+#road.dueling .summit{top:calc(8% + env(safe-area-inset-top))}
+#road.dueling .summit b{display:inline-block;padding:2px 16px;border-radius:9px;background:#fff9e8d9;font-size:24px}
+#road.dueling .summit .duelInfo{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;text-shadow:none}
+#road .duelInfo em{font:700 15px/1.3 var(--script);padding:4px 11px;border-radius:8px;background:#fff9e8;color:#3b4a3f;border:1px solid #b2935d}
+#road .duelInfo em.active{background:#8d3526;color:#fff2cb;border-color:#e0c78f}
+#road .duelInfo .clock{background:#20493f;color:#ffe7ad}
+#road .duelInfo strong{font-size:17px;color:#7d2c1d;text-shadow:0 0 5px #fff9e8,0 0 5px #fff9e8}
+#road .hWhy{margin:6px 0;padding:8px 11px;border-left:4px solid #a5402c;background:#fff8e6;text-align:left;font-size:14px;line-height:1.4}
+#road article .hWhy p{margin:0}
+#road article .hWhy p+p{margin-top:5px}
+
+/* Thí kiếm */
+#road .partial{padding:4px 10px 12px;margin-bottom:10px;border:2px solid #a98549;border-radius:12px;background:#fffaea;text-align:center}
+#road .partial h3{font-size:26px;color:#94402b}
+#road .partial h3 small{font-size:14px;color:#574a30}
+
+/* Âm thanh */
+#road .audioSettings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#road article .audioSettings button.music[aria-pressed]{display:flex;align-items:center;justify-content:space-between;margin:0;min-height:58px;padding:8px 14px;border:2px solid #8d8063;border-radius:11px;background:#e9e0c8;color:#4b4433;opacity:1;font-size:0}
+#road .audioSettings button.music.music:before{content:'Nhạc nền';font-size:17px}
+#road .audioSettings button.effects.effects:before{content:'Hiệu ứng'}
+#road .audioSettings button.music.music:after{content:'TẮT'!important;display:block!important;position:static;transform:none;padding:4px 11px;border-radius:14px;background:#8d8063;color:#fff;font:700 15px/1.3 var(--script)}
+#road article .audioSettings button.music[aria-pressed=true]{border-color:#1f6b52;background:#dcebdd;color:#1b4b3c}
+#road .audioSettings button.music.music[aria-pressed=true]:after{content:'BẬT'!important;background:#1f6b52}
+
+/* Rèn kiếm: scene at the furnace before the result */
+#road .smithing{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;color:#fff0c9;background:radial-gradient(ellipse at 50% 45%,#7a3a1870,#160d08f0 72%),url(../assets/sprites/cave18/rooms/luyen-khi/bg.webp) center/cover;animation:smithIn .18s}
+#road .smithStage{width:min(74%,46dvh);aspect-ratio:1}
+#road .smithStage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 26px #ff8a3cb0)}
+#road .smithStage.struck img{animation:smithHit .32s ease-out}
+#road .smithing strong{font-size:22px}
+#road .smithing small{font-size:15px;color:#e9d3a4}
+@keyframes smithIn{from{opacity:0}}
+@keyframes smithHit{0%{filter:brightness(1.7) drop-shadow(0 0 40px #ffb35c)}}
+
+/* Luyện đan: the kiln itself works while the clock runs */
+#road .brewing .pot .vessel{animation:kilnGlow 1.3s ease-in-out infinite alternate}
+#road .pot canvas.lsAmbient{inset:auto auto -9% 50%;width:74%;height:auto;aspect-ratio:1;transform:translateX(-50%);opacity:.95}
+#road .steam{position:absolute;left:44%;top:-6%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffdf2d0,#fffdf200 68%);animation:steamUp 2.1s ease-out infinite;pointer-events:none}
+#road .steam:nth-of-type(2){left:26%;animation-delay:-.7s}
+#road .steam:nth-of-type(3){left:58%;animation-delay:-1.4s}
+@keyframes kilnGlow{to{filter:brightness(1.16) drop-shadow(0 0 20px #ff9a45)}}
+@keyframes steamUp{0%{opacity:0;transform:translateY(12px) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:translateY(-78px) scale(1.7)}}
+
+/* Vẽ phù: brush, seal and count land on the desk */
+#road .h17 .hScroll .f3{display:none} /* half-size scroll drawn across the text */
+#road .station.writing img{animation:deskWrite 1.2s ease-in-out}
+@keyframes deskWrite{0%,100%{filter:none}18%,62%{filter:brightness(1.22) drop-shadow(0 0 16px #ffcf6b)}}
+#road .gain{position:absolute;z-index:4;top:74%;padding:6px 20px;border:2px solid #e0b65f;border-radius:11px;background:#1d443bf2;color:#ffdf9d;font-size:22px;animation:gainIn 2.2s .5s ease-out both}
+
+/* Ô trang bị còn trống */
+#road .gt:not(.atlas){color:#4a3d26;text-shadow:0 0 3px #fffaea,0 0 3px #fffaea}
+#road .gt>.hIcon{position:absolute;left:14%;top:2%;width:72%;opacity:.5;z-index:-1}
+#road .gt>.hIcon+span{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-weight:700;line-height:1}
+@media(max-width:380px){
+ #road .tag{font-size:10px}
+ #road .tag.grade{font-size:9.5px;padding:0 3px;left:2%}
+ #road article .gem em,.frames-ready #road article .waveFrame em,.frames-ready #road article .waveFrame:has(.count) em{font-size:12px;padding:0 4px;right:3%}
+ #road .puCards button b{font-size:11px}
+ #road article .puCards button[data-r]{font-size:10.5px}
+ #road article .hCards button.hCard[data-r]{grid-template-columns:40px 1fr;padding-right:14px}
+ #road .hCard .hCardArt{--hi:36px}
+ #road .hCard .hCardArt i{width:40px;height:40px}
+ #road .hCard strong{font-size:14px}
+ #road article .bagTabs button[data-r]{font-size:13px}
+}
+@media(max-height:700px){
+ #road.dueling .duelHud{bottom:calc(64px + env(safe-area-inset-bottom))}
+ #road.dueling .ra,#road.dueling:not(.managing) .ra{bottom:calc(9px + env(safe-area-inset-bottom));transform:none}
+}
+#road .hCard :is(small,strong,em){margin:0;padding:0;text-align:left;justify-self:start}
+#road.menu8 .bagScroll .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* The painted card front was lost to the shared panel button style. */
+#road article .puCards button[data-r]{background:url(../assets/sprites/design/puppets/pu-card-front.webp) var(--face) center/500% 100% no-repeat,#fff8e7;color:var(--ink);font-weight:700;border-radius:6px}
+#road article .puCards.solo button[data-r]{font-size:16px}
+#road.dueling .ra button[data-r=retreat]{justify-content:center}
+/* Artwork still to come, see js/art-slots.js */
+#road .pot .new-dp-fire{top:auto;bottom:-9%;width:74%;transform:translateX(-50%)}
+#road .pot .new-dp-steam{top:auto;bottom:106%;width:46%;transform:translateX(-50%)}
+/* Gói 1 · Động phủ, 22/12/2026 */
+#road .caveBurst.onHero:has(.newArt){inset:55.6% auto auto 19.4%;width:64%;aspect-ratio:1;transform:translate(-50%,-56%);overflow:visible;z-index:4}
+#road .puScene>.puStand{position:absolute;z-index:-1;left:50%;bottom:-10%;width:auto;height:58%;transform:translateX(-50%)}
+#road .puScene:has(.puStand):before{inset:64% 36% 22%}
+#road.menu5 .station:has(.new-kv-smoke){margin-top:44px;position:relative}
+#road .station .new-kv-smoke{top:auto;bottom:86%;width:34%;transform:translateX(-50%)}
+#road .caveBurst:has(.new-talisman-scene) .gain{animation-delay:1.1s}
+#road .puUp{animation-delay:.6s}
+#road .newArt.new-rise-break{-webkit-mask:linear-gradient(transparent 2%,#000 26%);mask:linear-gradient(transparent 2%,#000 26%)}
+#road .station .new-kv-smoke{filter:brightness(.5) contrast(1.3)}
+#road .risePanel>strong span{padding:0 11%;font-size:12px;line-height:1.2;text-align:center}
+#road .atStation .newArt{width:auto;height:100%}
+#road .atStation .gain{left:50%;translate:-50% 0;white-space:nowrap;animation-name:gainFade}
+@keyframes gainFade{0%{opacity:0;transform:translateY(22px)}14%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+#road :is(.atStation,.atPot){overflow:visible}
+#road .atPot .new-dp-open{top:-58%;transform:translateX(-50%)}
+#road .atPot .new-dp-absorb{top:-38%;transform:translateX(-50%)}
+#road .smithStage{position:relative}
+#road .puAltar:has([src*="kl-altar"]){align-content:end;padding-bottom:10px;box-sizing:border-box}
+#road .puAltar img[src*="kl-altar"]{width:min(66cqw,280px);height:auto}
+#road .puAltar b{margin-top:6px;padding:3px 14px;border-radius:8px;background:#fffaeae0;font-size:17px}
+/* The slot picture was painted over the pill it should hold. */
+#road.menu13 .riseNeeds button[data-r^="formula"] .lsIcon:before{display:none}
+#road.menu13 .riseNeeds button[data-r^="formula"] .lsIcon{background-color:#f3e8cc;border-radius:8px;box-shadow:0 0 0 3px #b99a62}
+#road .depth{text-shadow:0 0 5px #fbf6e6,0 0 9px #fbf6e6}
+#road .landIcon{display:inline-block;width:20px;height:20px;margin-right:4px;vertical-align:-5px;background-size:800% 100%;background-repeat:no-repeat}
+#road .tileBurst{position:absolute;z-index:60;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+/* Opening of the frame: x 217–895, y 46–81 of 1024 × 128; portrait oval x 57–177. */
+#road .hpArt{position:relative;flex-basis:100%;aspect-ratio:8;margin-top:3px}
+#road .hpArt img{position:absolute;inset:0;width:100%;height:100%}
+#road .hpArt:before{content:"";position:absolute;left:20.5%;top:34%;width:67.5%;height:31%;background:#0d211b}
+#road .hpArt u{position:absolute;left:21.2%;top:34%;height:31%;background-size:auto 100%;transition:width .2s}
+#road .hpArt .portrait{position:absolute;left:5.6%;top:22%;width:11.7%;height:60%;margin:0;border:0;border-radius:50%}
+#road .duelHud .danger .hpArt u{filter:hue-rotate(195deg) saturate(1.9)}
+/* Result seals burst behind the words, never over them. */
+#road .hBanner{isolation:isolate}
+#road .hBanner .newArt{width:72%;z-index:-1}
+#road .lost .hBanner{text-shadow:0 0 3px #fbf6e6,0 0 6px #fbf6e6}
+#road .stateIcon{display:inline-block;width:22px;height:22px;margin-right:5px;vertical-align:-6px;background-size:800% 200%;background-repeat:no-repeat}
+#road .status:not(:empty):before{content:"";flex:none;width:24px;height:24px;margin-right:6px;background-size:800% 200%;background-position:100% 100%}
+/* The square frame fills 200 of its 256 px cell. */
+#road .hItems .newArt{width:128%}
+#road .hRecord{isolation:isolate}
+#road .hRecord .newArt{width:44%;z-index:-1}
+#road .summit .depth .landIcon{width:20px;height:20px;margin:0 -3px 0 0;border:0;border-radius:0;background-color:transparent;background-size:800% 100%}
+/* iPhone 13 mini: nothing under 12px, nothing under 40px to tap, nothing under the notch */
+#road article p{font-size:13px}
+#road .gSeal{font-size:12px;line-height:17px}
+#road .gResults small{font-size:12px}
+#road .gt em,#road .gt u{font-size:11px}
+#road.menu13 .riseRing b{font-size:12px}
+#road .gStrip .hIcon+span{display:none} /* eight names never fit; the outline says which slot */
+#road .gStrip .gt>.hIcon{top:14%;opacity:.6}
+#road .cultivate{min-height:40px}
+#road.managing:has(article:not([hidden])) output{top:calc(env(safe-area-inset-top) + 8px)}
+#road.menu11 article:has(.puBody) header button[data-r=tab4]{order:1}
+#road.menu2 article .band:not(:last-child){width:fit-content;margin-inline:auto;padding:3px 16px;border-radius:8px;background:#fffaeae8;color:#244c40}
+#road.menu2 article .band:before,#road.menu2 article .band:after{display:none}
+#road article button:is([data-r^=craft],[data-r^=spell],[data-r^=use],[data-r^=pselect]){min-width:84px}
+#road article .hTabs button[data-r]{line-height:1.15;gap:1px}
+#road.menu18 article .h17 button[data-r=root]{min-height:44px;padding:4px 16px}
+#road.menu23 article .h17 button[data-r=tab27]{min-height:40px}
+#road .hReport .vdGifts button b{font-size:12px}
+#road .guide button:first-child{padding-left:9px}
+#gardenScene .gardenHead button,#gardenScene .gardenHead button span{font-size:13px}
+#gardenScene .extend{min-height:40px;font-size:13px}
+@media(max-height:700px){
+ #road .hTabs{height:52px;--hi:22px}
+ #road article .hTabs button[data-r]{--hi:22px}
+ #road .cultivate{min-height:38px}
+ #road .rail button{min-height:50px;padding:3px 7px}
+ #road .rail .gPouch{width:32px;height:30px}
+}
+@media(max-width:380px){
+ #road article .hCards button.hCard[data-r]{padding-right:20px;column-gap:6px}
+ #road .hCard strong{font-size:13px}
+ #road .hCard:after{right:5px;font-size:20px}
+}
+#road .hScroll>strong{width:fit-content;margin-inline:auto;padding:2px 14px;border-radius:7px;background:#f8edd2e6}
+#road.dueling .ra button[data-r=retreat]{flex-direction:row;gap:8px}
+@media(max-height:700px){
+ #road.dueling .duelHud{bottom:calc(66px + env(safe-area-inset-bottom))}
+ #road.menu10 .pillGrid{padding:4% 4%;row-gap:0;margin:2px 0}
+ #road.menu10 .pillGrid .lsIcon{zoom:.82}
+}
+@media(max-width:380px){#road .docChu>p{padding-inline:6px}}

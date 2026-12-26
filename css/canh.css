@@ -1,0 +1,600 @@
+/* Bảng dựng thành cảnh (.canh, chiếm trọn màn), bảng dạng hộp (.hop, giữa màn), HUD trận và popup Nhận được.
+   Lớp gắn ở js/canh.js. Dùng biến màu của css/khung.css. Luật: docs/Giao-dien.md */
+
+/* Cảnh: nền tranh tối, biển tên, nút X, chữ kem */
+#realm #road.canh.managing article{--nen:url(../assets/sprites/hud17/or-01.webp);--phu:linear-gradient(#0c1f1aa6,#0c1f1ad4);position:absolute;inset:0 0 calc(70px + var(--day));z-index:30;box-sizing:border-box;display:block;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0 12px 20px;overflow:hidden auto;border:0;outline:0;border-radius:0;box-shadow:none;background:var(--phu),var(--nen) center/cover;color:var(--kem);text-shadow:var(--vien);animation:none}
+#realm #road.canh.managing>footer{z-index:31}
+#realm #road.canh.managing article>header{position:sticky;top:0;z-index:6;display:block;height:calc(60px + var(--dinh));min-height:0;margin:0 -12px 6px;padding:0;border:0;background:linear-gradient(#0c1f1af2 60%,#0c1f1a00);box-shadow:none;text-align:center}
+#realm #road:is(.canh,.hop) article>header:is(:before,:after){display:none}
+#realm #road.canh article>header b{position:absolute;left:50%;top:calc(6px + var(--dinh));width:230px;height:48px;margin-left:-115px;background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100%;color:#3a2413;font-size:20px;line-height:48px;text-align:center;text-shadow:0 1px 0 #fff8}
+#realm #road.canh article>header button[data-r=close]{position:absolute;right:10px;top:calc(8px + var(--dinh));margin:0}
+#realm #road.canh.menu26 article{--nen:url(../assets/sprites/moi/tc-nen-xa.webp);--phu:linear-gradient(#0c1f1a40,#0c1f1a90)}
+/* bốn nền riêng: neo theo bề ngang màn (cqw) để đồ vật nằm đúng mặt bàn, mặt đài */
+#realm #road.canh:is(.menu2,.menu9).managing article{padding-top:0;background:linear-gradient(#0c1f1a00 30%,#120c07b0 75%),url(../assets/sprites/moi/nen-ban-phu.webp) 50% calc(124px + var(--dinh) - 126.4cqw)/130% auto no-repeat #17100a}
+#realm #road.canh:is(.menu2,.menu9) .cPhu{padding-top:52px}
+#realm #road.canh.menu8.managing article{background:url(../assets/sprites/moi/nen-dai-kiem.webp) 50% calc(54px + 18vh + var(--dinh) - 81.6cqw)/100% auto no-repeat #1c1a24}
+#realm #road.canh.menu12 article{--nen:url(../assets/sprites/moi/ht-nen-xa.webp)}
+#realm #road.canh.menu3 article{--nen:url(../assets/sprites/moi/nen-tang-kinh.webp);--phu:linear-gradient(#0c0a0680,#120c07d9 60%)}
+#realm #road.canh.menu28 article{--nen:url(../assets/sprites/moi/nen-thu-phong.webp);--phu:linear-gradient(#0d0906e0,#0d0906e0)}
+#realm #road.canh.menu0 article{--nen:url(../assets/sprites/hud17/cp-01.webp);--phu:linear-gradient(#0c1f1ac0,#0c1f1ae0)}
+
+/* Hộp: tấm sẫm viền vàng giữa màn, phía sau tối lại */
+#realm #road.hop.managing:before{content:"";position:absolute;inset:0 0 calc(70px + var(--day));z-index:29;background:#06120fc4}
+#realm #road.hop.managing article{position:absolute;left:12px;right:12px;top:50%;bottom:auto;z-index:30;box-sizing:border-box;display:block;width:auto;height:auto;max-width:460px;max-height:calc(100% - 98px - var(--day) - var(--dinh));margin:0 auto;padding:0 12px 14px;transform:translateY(calc(-50% - 32px));overflow:hidden auto;border:2px solid var(--dong);outline:0;border-radius:12px;background:linear-gradient(#1b3d34,#0e221d 70%);box-shadow:0 0 0 2px #0a1512,0 10px 30px #000b;color:var(--kem);text-shadow:var(--vien);animation:hopRa .2s ease-out}
+#realm #road.hop.managing>footer{z-index:31}
+@keyframes hopRa{from{opacity:0;transform:translateY(calc(-50% - 32px)) scale(.94)}}
+#realm #road.hop.managing article>header{position:sticky;top:0;z-index:6;display:block;height:52px;min-height:0;margin:0 -12px 8px;padding:0;border:0;border-bottom:1.5px solid #c49b5599;background:linear-gradient(#245045,#18382f);box-shadow:none;text-align:center}
+#realm #road.hop article>header b{display:block;color:var(--vang);font-size:20px;line-height:52px;text-shadow:var(--vien)}
+#realm #road.hop article>header button[data-r=close]{position:absolute;right:6px;top:5px;margin:0}
+
+/* Màu chữ trong hai loại bảng: ngoài nút và tấm giấy đều là chữ kem */
+#realm #road:is(.canh,.hop) article :not(header *,button,button *,.doc,.doc *){color:var(--kem)}
+#realm #road.hop article .doc{color:#2f2a1c;text-shadow:none}
+#realm #road:is(.canh,.hop) article :is(h3,strong,.band):not(button *,.doc *){color:var(--vang)}
+#realm #road:is(.canh,.hop) article :is(.up,.good,.better):not(header *,button *,.doc *,.a .b){color:#7df0b8}
+#realm #road:is(.canh,.hop) article :is(.down,.bad,.worse,.lack b):not(header *,.a .b){color:#ffad93}
+#realm #road:is(.canh,.hop) article button:not(.on){text-shadow:none}
+#realm #road:is(.canh,.hop) article .band{margin:14px 0 8px;padding:0;border:0;background:none;font-size:15px;line-height:22px;text-align:center}
+#realm #road:is(.canh,.hop) article progress{-webkit-appearance:none;appearance:none;height:12px;box-sizing:border-box;border:1.5px solid var(--dong);border-radius:7px;background:#0c1916;overflow:hidden}
+#realm #road:is(.canh,.hop) article progress::-webkit-progress-bar{background:#0c1916}
+#realm #road:is(.canh,.hop) article progress::-webkit-progress-value{border-radius:5px;background:linear-gradient(#ffe39a,#e08a2e)}
+#realm #road:is(.canh,.hop) article progress::-moz-progress-bar{background:linear-gradient(#ffe39a,#e08a2e)}
+
+/* Thanh đo chung */
+#realm #road .cBar{position:relative;height:14px;box-sizing:border-box;border:1.5px solid var(--dong);border-radius:8px;background:#0c1916;overflow:hidden}
+#realm #road .cBar u{position:absolute;left:0;top:0;bottom:0;margin:0;border-radius:6px;background:linear-gradient(#ffe39a,#e08a2e);transition:width .2s linear}
+#realm #road .cBar span{position:absolute;inset:0;width:auto;border:0;border-radius:0;background:none;font-size:14px;line-height:19px;color:#fff;text-align:center;text-shadow:var(--vien);letter-spacing:0;z-index:1}
+#realm #road .cBar span:before{display:none}
+
+/* HUD trận Vấn Đạo */
+#realm #road.dueling .summit{top:0;left:0;right:0;width:auto;margin:0;padding:0;transform:none;background:none;border:0;box-shadow:none;text-shadow:var(--vien)}
+#realm #road .cBoss{position:relative;height:calc(116px + var(--dinh));box-sizing:border-box;padding-top:var(--dinh);background:linear-gradient(#0c1d19f5 55%,#0c1d1900);color:var(--kem);text-align:left}
+#realm #road .cBoss>*{position:absolute;margin:0}
+#realm #road .cMat{left:8px;top:calc(12px + var(--dinh));width:80px;height:80px}
+#realm #road .cMat>*{position:absolute!important;inset:9px!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:50%;overflow:hidden;background-color:#e9e2cc}
+#realm #road .cMat .duelFace{background-image:url(../assets/sprites/vandao/vd-portraits.webp);background-size:500% 200%;background-repeat:no-repeat}
+#realm #road .cMat:after{content:"";position:absolute;inset:-4px;background:url(../assets/sprites/hud17/br-05.webp) center/100%}
+#realm #road .cBoss>b{left:98px;right:76px;top:calc(10px + var(--dinh));font-size:20px;line-height:25px;padding:0;border-radius:0;background:none;letter-spacing:0;color:var(--vang);text-shadow:var(--vien);white-space:nowrap}
+#realm #road .cBoss>small{left:98px;top:calc(36px + var(--dinh));font-size:13px;line-height:18px;color:#ffb35a;text-shadow:var(--vien)}
+#realm #road .cBoss>.cBar{left:94px;right:76px;top:calc(57px + var(--dinh));height:22px;border-radius:4px}
+#realm #road .cBoss>.cBar u{border-radius:2px;background:linear-gradient(#ff8a66,#b8291a 60%,#7c1610)}
+#realm #road .cChieu{left:98px;right:76px;top:calc(84px + var(--dinh));display:flex;align-items:center;gap:8px}
+#realm #road .cChieu em{flex:none;font:inherit;font-size:13px;line-height:18px;color:#ffd27c}
+#realm #road .cChieu .cBar{flex:1;height:10px}
+#realm #road .cChieu .cBar u{background:linear-gradient(#e3bdff,#7a3bc4)}
+#realm #road .cChieu.gap em{color:#ff9d86}
+#realm #road .cChieu.gap .cBar u{background:linear-gradient(#ffb08a,#d0341c)}
+#realm #road .cBoss>strong{right:8px;top:calc(22px + var(--dinh));width:60px;height:60px;background:url(../assets/sprites/hud17/br-03.webp) center/100%;color:#fff;font-size:20px;line-height:58px;text-align:center}
+#realm #road .cBoss>strong.gap{color:#ffb09c}
+#realm #road.dueling .duelHud{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;margin:0;padding:0;transform:none;background:none;border:0;box-shadow:none;z-index:9}
+#realm #road .cMinh{position:relative;height:calc(92px + var(--day));border-top:2px solid var(--dong);background:var(--ngoc);color:var(--kem);text-shadow:var(--vien)}
+#realm #road .cMinh>*{position:absolute;margin:0}
+#realm #road .cMinh .cMat{top:0}
+#realm #road .cMinh>b{left:100px;top:14px;font-size:16px;line-height:20px;color:var(--vang)}
+#realm #road .cMinh>small{right:104px;top:16px;font-size:13px;line-height:18px;color:var(--kem)}
+#realm #road .cMinh>.cBar{left:96px;right:100px;top:40px;height:24px;border-radius:4px}
+#realm #road .cMinh>.cBar span{font-size:15px;line-height:21px}
+#realm #road .cMinh>.cBar u{border-radius:2px;background:linear-gradient(#8ff0c2,#1f8a62 60%,#125a40)}
+#realm #road .cMinh.gap>.cBar u{background:linear-gradient(#ff9a7a,#b52a1b)}
+#realm #road.dueling:not(.managing) .ra{left:auto;right:4px;top:auto;transform:none;padding:0;bottom:calc(20px + var(--day));width:92px;z-index:10}
+#realm #road.dueling .ra button[data-r]{width:92px;min-width:0;min-height:46px;margin:0;padding:0;border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;background:none;box-shadow:none;color:#38261a;font-size:14px;line-height:16px;text-shadow:none}
+#realm #road.dueling .ra button.on[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2}
+
+/* Thông báo nhanh: một kiểu, dưới tên ải */
+#realm #road output{left:50%;right:auto;top:calc(196px + var(--dinh));bottom:auto;width:max-content;max-width:min(320px,86%);box-sizing:border-box;margin:0;padding:8px 30px;transform:translateX(-50%);border:solid transparent;border-width:1.5px 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1;border-radius:0;background:linear-gradient(90deg,transparent,#0f2a23f5 14% 86%,transparent);box-shadow:none;color:var(--kem);font:600 15px/20px var(--script);text-align:center;text-shadow:var(--vien);z-index:60;pointer-events:none}
+#realm #road output:empty{display:none}
+#realm #road.managing output{top:calc(62px + var(--dinh))}
+
+/* Popup Nhận được */
+#realm #road .cNhan{position:absolute;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#6b4a18d9,#06120fe6 62%);animation:cMo .15s ease-out;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#realm #road .cNhanVo{width:100%;margin-bottom:24px}
+#realm #road .cNhan h2{width:290px;height:100px;margin:0 auto -6px;color:#7c2116;font:700 25px/100px var(--script);text-shadow:0 1px 0 #fff8}
+#realm #road .cQua{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-height:46vh;overflow:auto;padding:20px 26px 14px;border:solid transparent;border-width:2px 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1;background:linear-gradient(90deg,transparent,#18352ef5 12% 88%,transparent)}
+#realm #road .cQua>div{width:92px;animation:cNay .28s calc(.5s + var(--i)*60ms) cubic-bezier(.2,.9,.3,1.2) both}
+#realm #road .cQua>div>span{position:relative;display:flex;align-items:center;justify-content:center;width:80px;height:80px;margin:0 auto;box-sizing:border-box;border:2px solid #ffe0a0;border-radius:12px;background:radial-gradient(circle,#fff6dc,var(--tone));overflow:hidden}
+#realm #road .cQua>div>span>:not(b){max-width:64px;max-height:68px;margin:0;z-index:2}
+#realm #road .cQua>div>span b{position:absolute;right:4px;bottom:0;color:#fff;font-size:17px;line-height:22px}
+#realm #road .cQua small{display:block;margin-top:5px;color:var(--vang);font-size:14px;line-height:17px}
+#realm #road .cQua.day>div{width:70px}
+#realm #road .cQua.day>div>span{width:62px;height:62px}
+#realm #road .cNhan p{margin:12px 0 0;font-size:14px}
+#realm #road .cNhan .cNut{display:flex;justify-content:center;gap:10px;margin-top:16px}
+#realm #road .cNhan .cNut button[data-r]{min-width:140px;min-height:50px;margin:0;border:11px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 26 fill/11px;background:none;box-shadow:none;color:#38261a;font:600 17px/24px var(--script);text-shadow:none}
+#realm #road .cNhan .cNut button.on[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+@keyframes cMo{from{opacity:0}}
+@keyframes cNay{from{opacity:0;transform:scale(.5)}}
+
+/* Thần thức */
+#realm #road .cVong{position:relative;height:calc(100vh - 160px - var(--day) - var(--dinh));height:calc(100dvh - 160px - var(--day) - var(--dinh));min-height:380px;max-height:620px;margin:0;padding:0;background:none;border:0}
+#realm #road .cDai{position:absolute;left:50%;top:39%;width:200px;height:142px;margin-left:-100px;background:url(../assets/sprites/hud17/cp-02.webp) center/100% 100%}
+#realm #road .cNguoi{position:absolute;left:50%;top:15%;width:180px;height:180px;margin-left:-90px;background-size:800% 200%;background-position:0 0}
+#realm #road.ao0 .cNguoi{background-image:url(../assets/sprites/moi/hero-rest-r0.webp)}
+#realm #road.ao1 .cNguoi{background-image:url(../assets/sprites/moi/hero-rest-r1.webp)}
+#realm #road.ao2 .cNguoi{background-image:url(../assets/sprites/moi/hero-rest-r2.webp)}
+#realm #road.ao3 .cNguoi{background-image:url(../assets/sprites/moi/hero-rest-r3.webp)}
+#realm #road.ao4 .cNguoi{background-image:url(../assets/sprites/moi/hero-rest-r4.webp)}
+#realm #road article .cMon[data-r]{position:absolute;display:block;width:120px;min-height:0;margin:0 0 0 -60px;padding:0;border:0;border-image:none;background:none;box-shadow:none;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#realm #road .cMon.m0{left:17%;top:2%}#realm #road .cMon.m1{left:83%;top:2%}#realm #road .cMon.m2{left:17%;top:40%}#realm #road .cMon.m3{left:83%;top:40%}#realm #road .cMon.m4{left:50%;top:calc(100% - 184px)}
+#realm #road .cO{position:relative;display:block;width:78px;height:78px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#ffe7a0,#d9963a 30%,#1b4236 70%,#0c1d19)}
+#realm #road .cO:after{content:"";position:absolute;inset:-14px;background:url(../assets/sprites/hud17/br-05.webp) center/100%}
+#realm #road .cO .hIcon{position:absolute;left:12px;top:12px;--hi:54px;width:54px;height:54px;margin:0}
+#realm #road .cMon b{display:block;margin-top:7px;font-size:16px;line-height:20px;color:var(--vang)}
+#realm #road .cMon small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;line-height:15px;color:var(--kem)}
+#realm #road .cMon em{position:absolute;z-index:2;left:88px;top:-6px;min-width:26px;box-sizing:border-box;padding:0 5px;border:1.5px solid #ffe0a0;border-radius:13px;background:linear-gradient(#3fae83,#14523d);color:#fff;font:700 14px/22px var(--script)}
+#realm #road .cMon.trong em{background:linear-gradient(#f0583b,#a81f13)}
+#realm #road .cMon.trong .cO{background:#0c1d19cc}
+#realm #road .cMon.trong .cO .hIcon{opacity:.5}
+#realm #road .cSuc{position:absolute;left:14px;right:14px;bottom:0;font-size:15px}
+#realm #road .cSuc .cBar{margin-top:5px}
+
+/* Lịch luyện */
+#realm #road .cNoi{position:relative;height:88px;margin:0 0 7px;box-sizing:border-box;border:2px solid #7d6a45;border-radius:10px;background:#1b3d34 50% 34%/cover;overflow:hidden;box-shadow:0 3px 6px #0009;text-align:left}
+#realm #road .cNoi:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1f1af2,#0c1f1ab0 52%,#0c1f1a10)}
+#realm #road .cNoi>*{position:absolute}
+#realm #road .cNoi>b{left:12px;top:6px;font-size:18px;line-height:23px;color:var(--vang)}
+#realm #road .cNoi>small{left:12px;top:29px;max-width:calc(100% - 104px);margin:0;overflow:hidden;font-size:13px;line-height:18px;color:var(--kem);white-space:nowrap;text-overflow:ellipsis}
+#realm #road .cNoi .cRoi{left:9px;top:47px;display:flex;gap:5px;margin:0}
+#realm #road article .cNoi .lootPick[data-r]{position:relative;width:34px;height:34px;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:1px;border:1px solid #c49b55;border-image:none;border-radius:6px;background:#f6ecd0;box-shadow:none}
+#realm #road article .cNoi .lootPick:after{content:"";position:absolute;inset:-4px -3px}
+#realm #road article .cDi[data-r]{right:8px;top:18px;min-width:78px;min-height:46px;margin:0;font-size:16px}
+#realm #road .cNoi.nay{border-color:#ffd27c;box-shadow:0 0 0 2px #7c4a12,0 0 16px #ffc85c}
+#realm #road .cNoi.shut{filter:grayscale(.75)}
+#realm #road .cKhoa{right:10px;top:20px;width:110px;font-size:13px;line-height:17px;text-align:right;color:var(--kem)}
+#realm #road.canh .farmDrops button[data-r],#realm #road.hop .farmDrops button[data-r]{border:1px solid #c49b55;border-image:none;border-radius:6px;background:#f6ecd0}
+
+/* Bàn phù */
+#realm #road .cPhu .phuIcon{display:block;width:44px;height:44px;margin:0 auto}
+#realm #road .cBan{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#realm #road .cHang{margin-bottom:9px;padding:0 8px 9px;border:1.5px solid var(--dong);border-radius:10px;background:#1a0f07b8}
+#realm #road article .cHang h3{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 5px;font-size:16px;line-height:30px;color:var(--vang)}
+#realm #road .cHang h3 small{margin:0;font-size:13px;font-weight:600}
+#realm #road article .cLa.deo[data-r]{border-color:#5fe0ac}
+#realm #road article .cLa[data-r]{position:relative;height:66px;min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:3px 0 0;border:2px solid #a98247;border-image:none;border-radius:6px;background:linear-gradient(#fbeecb,#e2c88d);box-shadow:0 3px 3px #0007;color:#3a2413;text-shadow:none}
+#realm #road article .cLa.on[data-r]{border-color:#fff0b8;box-shadow:0 0 0 2px #d9963a,0 0 12px #ffc85c}
+#realm #road .cLa em{display:block;color:#3a2413;font:700 13px/16px var(--script)}
+#realm #road .cLa s{position:absolute;left:-3px;top:-5px;padding:0 5px;border-radius:4px;background:linear-gradient(#3fae83,#14523d);color:#fff;font-size:12px;line-height:17px;text-decoration:none}
+#realm #road .cLa.shut{filter:grayscale(1) brightness(.62)}
+#realm #road .cTam{margin:10px 0;padding:10px 12px;border:1.5px solid var(--dong);border-radius:10px;background:var(--ngoc);text-align:left;display:grid;grid-template-columns:64px 1fr;gap:4px 10px;align-items:center}
+#realm #road .cTam>.phuIcon{width:64px;height:64px}
+#realm #road .cTam b{font-size:18px;color:var(--vang)}
+#realm #road .cTam small{display:block;margin:0;font-size:13px;line-height:18px}
+#realm #road .cTam p{margin:3px 0 0;font-size:14px;line-height:19px}
+#realm #road .cTam>.cGia,#realm #road .cTam>.cNut{grid-column:1/-1}
+#realm #road .cTam .cNut,#realm #road .cChinh,#realm #road .cChe{display:flex;flex-wrap:wrap;gap:8px}
+#realm #road article :is(.cTam .cNut,.cChinh,.cChe) button[data-r]{flex:1 1 40%;min-height:44px;margin:0;font-size:15px}
+#realm #road .cKho{display:flex;justify-content:space-around;margin:4px 0 10px;font-size:14px}
+#realm #road .cKho span{display:flex;align-items:center;gap:5px}
+#realm #road .cChe{margin-top:8px}
+#realm #road .cChe small{flex:1 1 100%;font-size:13px}
+
+/* Thanh thần thức nhỏ cạnh tiêu đề đã có ở bảng Thần thức, trong cảnh thì cất đi */
+#realm #road.canh article>header>:not(b,button){display:none}
+
+/* Khối từng là giấy sáng, nay là tấm sẫm */
+#realm #road:is(.canh,.hop) article :is(.itemCard,.cpDraw,.blade,.scrapRow,.showpiece aside,.inscription,.questCard,.gCompare,.studyFuse,.hReport,.reportCard){border:1.5px solid #c49b5599;border-radius:10px;background:var(--ngoc);box-shadow:none}
+#realm #road:is(.canh,.hop) article :is(.resonance,.bLines span,.vdScene,.bagTabs,.gBar,.compare thead,.compare td,.compare th,.delta){background:none;box-shadow:none}
+#realm #road:is(.canh,.hop) article .resonance{padding:6px;border:1px solid #c49b5566;border-radius:8px;background:#0c1916b0}
+#realm #road:is(.canh,.hop) article .compare td:last-child{background:#2b5f4f66}
+#realm #road:is(.canh,.hop) article .bName input{border:1.5px solid var(--dong);border-radius:6px;background:#0c1916;color:var(--vang)}
+#realm #road:is(.canh,.hop) article .cpSlot.shut{background:#0c1916b0;border-color:#8b7b62}
+
+/* Phi kiếm: kiếm trận giữa trời, chạm một thanh xem ngay chỉ số */
+#realm #road.canh.menu8.managing article{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#realm #road.menu8 article .formation{flex:none;height:36vh;margin:-8px -12px 0;background:none}
+#realm #road.menu8 .formation:before{display:none}
+#realm #road.menu8 .adept{top:48%;transform:translate(-50%,-50%) scale(1.15)}
+#realm #road.menu8 .formation small{bottom:4px;font-size:13px;color:var(--kem);text-shadow:var(--vien)}
+/* Kiếm đứng dọc, mũi xuống, bay vòng quanh người: phía sau nhỏ và khuất sau lưng, phía trước to và che người. */
+#realm #road.menu8 .adept{z-index:2}
+#realm #road.menu8 .formation small{z-index:4}
+#realm #road.menu8 article .formation button.flying{offset-path:ellipse(38% 22% at 50% 42%);animation:swordCircle 10s linear var(--phase) infinite,kiemXa 10s ease-in-out var(--phase) infinite;filter:none}
+#realm #road.menu8 .flying i{position:relative;z-index:1;transform:rotate(134deg) scale(1.85)}
+#realm #road.menu8 .flying:after{content:'';position:absolute;left:50%;top:calc(50% + 40px);width:26px;height:8px;margin-left:-13px;border-radius:50%;background:radial-gradient(closest-side,#120c07b0,transparent)}
+@media(prefers-reduced-motion:reduce){#realm #road.menu8 article .formation button.flying{animation-play-state:paused}}
+@keyframes kiemXa{0%{scale:.9;z-index:3}25%{scale:1.08;z-index:3}49.9%{scale:.9;z-index:3}50%{scale:.9;z-index:1}75%{scale:.74;z-index:1}99.9%{scale:.9;z-index:1}to{scale:.9;z-index:3}}
+#realm #road.menu8 .rack{flex:1;margin:0 -12px;padding:8px 12px 16px;border-top:2px solid var(--dong);background:linear-gradient(#18352ef2,#0b1a17f5)}
+#realm #road.menu8 article .rack .tiles{gap:6px}
+#realm #road.menu8 article .rack>button[data-r],#realm #road.menu8 article .rack>.tiles>button:not(.gem){min-height:46px;margin:0;padding:0 14px}
+#realm #road.menu8 article .rack>button[data-r]{min-width:46%;margin:6px 1%}
+
+/* Công pháp: kệ gỗ */
+#realm #road article .cpShelf{gap:7px 0;margin:12px -4px 12px;padding:4px 6px 2px;border:2px solid #3a2412;border-width:4px 2px;border-radius:4px;background:url(../assets/sprites/moi/nen-tang-kinh.webp) 50% calc(23px - 132cqw)/118% auto;box-shadow:0 6px 10px #000a}
+#realm #road article .cpShelf button[data-r]{min-height:84px;border:0;border-image:none;border-radius:6px 6px 0 0;background:none;color:var(--kem);text-shadow:var(--vien)}
+#realm #road article .cpShelf button.on[data-r]{background:radial-gradient(circle at 50% 42%,#ffd27cb0,transparent 68%);color:#ffe9b4}
+#realm #road article .cpShelf .cover{filter:drop-shadow(0 3px 3px #000)}
+#realm #road article button.cpSlot[data-r]{background:#f6ecd0}
+#realm #road article .cpDraw{margin-top:10px}
+
+/* Nghiên cứu: án thư, mỗi đường một món */
+#realm #road .cAn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:2px;height:58cqw;margin:-66px -12px 10px;padding:0 14px 2px;border-bottom:2px solid var(--dong);background:url(../assets/sprites/moi/nen-thu-phong.webp) 50% calc(58cqw - 118cqw + 0px)/100% auto no-repeat}
+#realm #road article .cAn button[data-r]{position:relative;min-width:0;min-height:100px;margin:0;padding:0;border:0;border-image:none;border-radius:10px;background:none;box-shadow:none;--hi:54px;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#realm #road .cAn button>:first-child{display:block;width:54px;height:54px;margin:0 auto 4px;filter:drop-shadow(0 4px 3px #000)}
+#realm #road article .cAn button.on[data-r]{background:radial-gradient(circle at 50% 30%,#ffd27cc0,transparent 62%)}
+#realm #road .cAn b{display:block;font-size:14px;line-height:18px;color:var(--vang)}
+#realm #road .cAn small{display:block;margin:0;font-size:12px;line-height:15px;color:var(--kem)}
+#realm #road .cAn .signal{position:absolute;right:6px;top:0}
+#realm #road.canh .study{padding:12px 12px 16px;border:1.5px solid var(--dong);border-radius:10px;background:linear-gradient(#18352ef0,#0b1a17f0)}
+
+#realm #road:is(.canh,.hop) article>header{font-size:0}
+#realm #road:is(.canh,.hop) article .gCompare section{border:0;background:none}
+#realm #road:is(.canh,.hop) article .gBar{border:0;margin:8px 0 0;padding:0}
+/* Hành trang: lưới đầy màn, chi tiết là tấm nổi ở đáy */
+#realm #road.canh article .bagTabs{top:calc(58px + var(--dinh));margin:0 -4px 8px;padding:4px 0;background:none}
+#realm #road.canh article .bagTabs button[data-r]{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;background:none;border-radius:0;padding:0;min-height:48px}
+#realm #road.canh article .bagTabs button.on[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+#realm #road.canh article .itemCard{bottom:-10px;grid-template-columns:62px 1fr;box-shadow:0 -6px 14px #0009;padding:10px 12px}
+#realm #road.canh article .itemCard p{font-size:14px;line-height:19px}
+#realm #road:is(.canh,.hop) article .bandless{display:none}
+/* Bàn phù: án thư là nền, không cần bàn rời */
+#realm #road.canh:is(.menu2,.menu9) article .station{display:none}
+
+/* Quà sự kiện dùng chung mặt với popup Nhận được */
+#realm #road .skNho{top:32%;padding:8px 34px;border:solid transparent;border-width:2px 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1;border-radius:0;background:linear-gradient(90deg,transparent,#18352ef7 14% 86%,transparent);box-shadow:none}
+#realm #road .skNho b{color:#fff;text-shadow:var(--vien)}
+#realm #road .skTrao{z-index:65;background:radial-gradient(circle at 50% 38%,#6b4a18d9,#06120fe6 62%);text-shadow:var(--vien)}
+#realm #road .skTrao h2{width:290px;height:100px;margin:0 auto -14px;color:#7c2116;font:700 22px/100px var(--script);text-shadow:0 1px 0 #fff8;white-space:nowrap}
+#realm #road .skTrao p{color:var(--kem)}
+#realm #road .skQuaLon{width:calc(100% + 40px);gap:12px 10px;padding:18px 26px 12px;box-sizing:border-box;border:solid transparent;border-width:2px 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1;background:linear-gradient(90deg,transparent,#18352ef5 12% 88%,transparent)}
+#realm #road .skQuaLon>div{position:relative}
+#realm #road .skQuaLon>div>:first-child{width:76px!important;height:76px!important;--s:76px!important;box-shadow:0 0 0 2px #ffe0a0;border-radius:12px;background-color:#f6e6bd}
+#realm #road .skQuaLon>div>b{position:absolute;right:12px;top:50px;color:#fff;font-size:17px;text-shadow:var(--vien)}
+#realm #road .skQuaLon small{margin-top:5px;color:var(--vang);font-size:14px;line-height:17px}
+#realm #road .skNutLon button[data-r]{min-height:50px;margin:0;border:11px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 26 fill/11px;background:none;box-shadow:none;color:#38261a;font:600 17px/24px var(--script);text-shadow:none}
+#realm #road .skNutLon button:is(.on,:only-child)[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+
+/* Bốn tấm nổi của Linh Thú Viên */
+#realm #road.menu30 .tvDe:not(:empty){background:#06120fb0}
+#realm #road.menu30 .tvTam{border:2px solid var(--dong);border-width:2px 0 0;background:linear-gradient(#1b3d34,#0e221d 70%);color:var(--kem);text-shadow:var(--vien)}
+#realm #road.menu30 .tvTam h3{margin:-4px -12px 8px;padding:0 6px 0 48px;height:50px;border-bottom:1.5px solid #c49b5599;background:linear-gradient(#245045,#18382f);color:var(--vang);font-size:19px;justify-content:center;text-align:center;border-radius:12px 12px 0 0}
+#realm #road.menu30 .tvTam h3 button[data-r]{margin-left:auto;width:42px;height:42px;min-height:42px;padding:0;border:0;border-image:none;background:url(../assets/sprites/hud17/ui-10.webp) center/100% 100% no-repeat;color:transparent;font-size:0}
+#realm #road.menu30 .tvTam :is(small,p,b):not(button *){color:var(--kem)}
+#realm #road.menu30 .tvTam small{font-size:12px}
+#realm #road.menu30 .tvTam :is(small.xau,.thieu b):not(button *){color:#ffad93}
+#realm #road.menu30 .tvTrong{border-color:var(--dong);background:#0c1916;color:var(--dong)}
+#realm #road.menu30 .tvXem .quy{background:#7c4a1299;color:var(--vang)}
+#realm #road.menu30 .tvTam>div button[data-r]{border:1px solid #c49b55;border-image:none;background:#f6ecd0;color:#352a1d}
+#realm #road.menu30 .tvTam>div button.on[data-r]{border-color:#ffe0a0;background:#cfe6cf;box-shadow:0 0 0 2px #2f8a68}
+#realm #road.menu30 .tvTam>div>button[data-r]{min-height:48px;margin-top:8px;border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-07.webp) 22 fill/9px;background:none;color:#fff4d2;font-size:16px;text-shadow:var(--vien)}
+
+#realm #road.hop article .questCard button.on[data-r]{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-07.webp) 22 fill/9px;background:none;color:#fff4d2;text-shadow:var(--vien)}
+
+/* Rèn kiếm, Luyện bảo, Khôi lỗi, trang phụ Nhân vật, sự kiện, kết quả trận: giữ bố cục, giấy sáng thành tấm sẫm */
+#realm #road.toi article{color:var(--kem);text-shadow:var(--vien)}
+#realm #road.toi article button:not(.on){text-shadow:none}
+#realm #road.managing:is(.menu1,.menu4,.menu7,.menu11) article:not([hidden]){background-color:#10251f;background-image:linear-gradient(#0c1f1a99,#0c1f1ae0 46%),url(../assets/sprites/moi/khoi-nen.webp);background-size:100% 100%,cover;background-position:center}
+#realm #road:is(.menu1,.menu4,.menu7,.menu11) article :not(header,header *,button,button *,.forgeTabs *){color:var(--kem)}
+#realm #road:is(.menu1,.menu7) article .showpiece aside,#realm #road:is(.menu1,.menu7) article :is(.inscription,.bLines span,details){border:1px solid #c49b5599;border-image:none;border-radius:8px;background:#0e221de6;box-shadow:none}
+#realm #road:is(.menu1,.menu7) article :is(aside b,aside strong,.inscription>:first-child,summary){color:var(--vang)}
+#realm #road article .mainAct{background:linear-gradient(transparent,#0c1f1a 30%)}
+#realm #road article .bName input{border:1.5px solid var(--dong);background:#0c1916;color:var(--vang)}
+#realm #road:is(.menu1,.menu7,.menu13) article progress{-webkit-appearance:none;appearance:none;height:12px;box-sizing:border-box;border:1.5px solid var(--dong);border-radius:7px;background:#0c1916;overflow:hidden}
+#realm #road:is(.menu1,.menu7,.menu13) article progress::-webkit-progress-bar{background:#0c1916}
+#realm #road:is(.menu1,.menu7,.menu13) article progress::-webkit-progress-value{border-radius:5px;background:linear-gradient(#ffe39a,#e08a2e)}
+#realm #road:is(.menu4,.menu11) article :is(.puLine,.puSure,.puSets>div){border:1.5px solid #c49b5599;background:var(--ngoc)}
+#realm #road:is(.menu4,.menu11) article .puLine.ve{border:0;background-color:transparent}
+#realm #road:is(.menu4,.menu11) article .puLine.ve,#realm #road:is(.menu4,.menu11) article .puLine.ve *{color:#1f5546;text-shadow:none}
+#realm #road .puSets>div.co{border-color:#ffd27c;background:linear-gradient(#2b5f4f,#123028)}
+#realm #road article .puSets b,#realm #road article .puTraits p b{color:var(--vang)}
+#realm #road article .puSets div>span.co{color:#7df0b8}
+#realm #road article .puSets div>span u{background:#0c1916;color:var(--kem)}
+#realm #road article .puSets div>span.co u{background:#2f8a68;color:#fff}
+#realm #road article .puSets>div>.puIc{border-radius:8px;background-color:#f6ecd0}
+#realm #road article :is(.puStage strong,.puStage small){border:1px solid #c49b5599;background-color:#0e221de6;color:var(--kem)}
+#realm #road article .puBody button[data-r].puDo{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-07.webp) 22 fill/9px;border-radius:0;background:none;padding:0;color:#fff4d2;text-shadow:var(--vien)}
+#realm #road article .puBody button[data-r].puDo.chinh{border:2px solid #f0c878;border-image:none;border-radius:8px;background:var(--son)}
+#realm #road article .puBody button[data-r].puDo.mo{border-image-source:url(../assets/sprites/hud17/ui-08.webp);color:#6d5a3c;text-shadow:none;filter:brightness(.8)}
+#realm #road article .puChip{background:#fffaea;color:#21644c;text-shadow:none}
+#realm #road article .puChip *{color:inherit}
+#realm #road article .puChip.no{color:#a33721}
+
+/* Trang phụ Nhân vật */
+#realm #road.menu18 article:has(.hScroll){background:linear-gradient(#0c1f1aa6,#0c1f1ad9),url(../assets/sprites/hud17/cp-01.webp) center/cover}
+#realm #road .hScroll{margin:0 auto;padding:0 2px 10px;background:none;text-align:center}
+#realm #road .hScroll>strong{width:250px;height:52px;margin:0 auto 10px;padding:0;border-radius:0;background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100%;color:#3a2413;font-size:19px;line-height:52px;text-shadow:0 1px 0 #fff8}
+#realm #road .hScroll :is(span,small,b,h4,p,strong,em):not(.hScroll>strong,button *,[style*="--tone"]){color:var(--kem)}
+#realm #road .hScroll h4:not(button *){color:var(--vang);border-color:#c49b5599}
+#realm #road .hScroll .hPower b{color:#ffb35a!important}
+#realm #road .hScroll :is(.hPower,.hXp,.hStats,.gLine){box-sizing:border-box}
+#realm #road .hScroll .hStats>div{padding:5px 8px;border:1px solid #c49b5566;border-radius:8px;background:#0e221dd9}
+#realm #road .hScroll progress{-webkit-appearance:none;appearance:none;height:14px;box-sizing:border-box;border:1.5px solid var(--dong);border-radius:8px;background:#0c1916;overflow:hidden}
+#realm #road .hScroll progress::-webkit-progress-bar{background:#0c1916}
+#realm #road .hScroll progress::-webkit-progress-value{border-radius:6px;background:linear-gradient(#ffe39a,#e08a2e)}
+#realm #road article .hCards button.hCard[data-r]{border:1.5px solid var(--dong);border-radius:10px;background:var(--ngoc);color:var(--kem);text-shadow:var(--vien);padding:9px 18px 9px 8px}
+#realm #road article .hCards button.hCard.empty[data-r]{background:#0c1916b0}
+#realm #road .hCard .hCardArt{border-radius:8px;background:radial-gradient(circle,#ffe7a0aa,#d9963a55 45%,transparent 70%)}
+#realm #road .hCard strong{color:var(--vang)}
+#realm #road .hCard.empty strong{color:#c9b98e}
+#realm #road .hCard :is(small,em){color:var(--kem)}
+#realm #road .hCard:after{color:var(--dong)}
+
+/* Sự kiện */
+#realm #road.managing.menu31 article:not([hidden]){background:linear-gradient(#0c1f1ab8,#0c1f1ae6),url(../assets/sprites/moi/tc-nen-xa.webp) center/cover;color:var(--kem);text-shadow:var(--vien)}
+#realm #road article .skDau{border-bottom:1.5px solid #c49b5599;background-color:#14302900}
+#realm #road article .skDau:not(.bia){background:linear-gradient(#245045,#18382f)}
+#realm #road article .skDau.bia{background:linear-gradient(90deg,#0c1f1af2 24%,#0c1f1a00 72%),var(--nen,url(../assets/sprites/moi/tc-nen-xa.webp)) right 58%/cover}
+#realm #road .skDau h2,#realm #road .skThan .skTenNgay{color:var(--vang)}
+#realm #road .skDau p,#realm #road .skTin{color:var(--kem)}
+#realm #road .skThan h3,#realm #road .skDiem{color:#ffd27c}
+#realm #road :is(.skNv,.skHop,.skLich>div,.skLenh){border:1.5px solid #c49b5580;background:var(--ngoc)}
+#realm #road :is(.skNv,.skHop,.skLich>div,.skLenh):is(.duoc,.lam){border-color:#ffd27c;background:linear-gradient(#4a3a1c,#2a1f0e)}
+#realm #road :is(.skNv,.skHop) b,#realm #road .skLich small{color:var(--kem)}
+#realm #road :is(.skNv small,.skLenh small,.skXong,.skKhoa){color:#d9c79b}
+#realm #road .skXong{color:#7df0b8}
+#realm #road :is(.skNv,.skHop,.skLenh) u{height:8px;border:1px solid var(--dong);border-radius:5px;background:#0c1916}
+#realm #road :is(.skNv,.skHop,.skLenh) u i{width:auto;margin:0;background:linear-gradient(#ffe39a,#e08a2e)}
+#realm #road .skThan .skQ>b,#realm #road .skMoc .skQ>b{color:#fff;text-shadow:var(--vien)}
+#realm #road .skLenh h3{color:#ff9d86}
+#realm #road .skLenh p{color:var(--kem)}
+#realm #road .skChan{border-top:1.5px solid #c49b5599;background:linear-gradient(#18352e,#0b1a17)}
+#realm #road .skChan>b{color:var(--vang)}
+#realm #road .skMoc:before{height:7px;background:linear-gradient(90deg,#e08a2e var(--den),#0c1916 var(--den));box-shadow:0 0 0 1px var(--dong)}
+#realm #road article .skMoc button[data-r]{border:0;border-image:none;background:none;color:var(--kem);text-shadow:var(--vien)}
+#realm #road .skMoc .duoc .skQ{border-color:#ffd27c;box-shadow:0 0 0 3px #d9963a99}
+#realm #road article .skTab button[data-r]{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;border-radius:0;background:none;color:#38261a}
+#realm #road article .skTab button.on[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+#realm #road article .skNgay button.on[data-r]{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-07.webp) 22 fill/9px;border-radius:0;background:none}
+#realm #road article .skNgay button[data-r]{padding:0}
+#realm #road .skQuaLai{border-top:1.5px solid #c49b5599;background:#0b1a17}
+#realm #road article .sk31 :is(.skNv,.skHop) button[data-r]{border:7px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/7px;border-radius:0;background:none;color:#38261a;width:56px;min-height:42px}
+#realm #road article .sk31 :is(.skNv,.skHop) button.on[data-r]{border:2px solid #f0c878;border-image:none;border-radius:6px;background:var(--son);color:#fff2cb;text-shadow:var(--vien)}
+
+/* Kết quả trận: dải thắng bại, lý do, ai gây sát thương, hai nút luôn thấy */
+#realm #road.menu23 article{background:radial-gradient(circle at 50% 24%,#7a5520b0,transparent 46%),linear-gradient(#0c1f1ab8,#06120ff2),url(../assets/sprites/hud17/cp-01.webp) center/cover}
+#realm #road.menu23 article:has(.lost){background:radial-gradient(circle at 50% 24%,#6b2018b0,transparent 46%),linear-gradient(#0c1f1ac8,#06120ff2),url(../assets/sprites/hud17/cp-01.webp) center/cover}
+#realm #road .hResult{overflow:hidden;gap:6px}
+#realm #road .hResult .hBanner{margin-top:6px;padding:20px 0;font-size:30px;line-height:40px;text-shadow:0 1px 0 #fff8;color:#7c2116}
+#realm #road .hResult .hBoss{width:104px;margin-top:-12px}
+#realm #road .hResult .hReport{flex:0 1 auto;min-height:0;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;overflow:auto;border:1.5px solid var(--dong);border-radius:12px;background:linear-gradient(#18352ef2,#0b1a17f5);color:var(--kem)}
+#realm #road .hReport>strong{display:block;color:var(--vang);font-size:18px;line-height:24px}
+#realm #road .hReport :is(small,p,b,div,span):not(button *){color:var(--kem)}
+#realm #road .hReport .hWhy{margin:8px 0;padding:8px 10px;border:0;border-left:4px solid #e0563b;border-radius:0 8px 8px 0;background:#4a1a12b0;font-size:15px;line-height:20px}
+#realm #road .hReport .hBar{margin:6px 0;font-size:14px}
+#realm #road .hBar span>i{width:auto;margin:0;height:12px;box-sizing:border-box;border:1px solid var(--dong);border-radius:7px;background:#0c1916;overflow:hidden}
+#realm #road .hBar span>i u{height:100%;margin:0;border-radius:6px;background:linear-gradient(#ffe39a,#e08a2e)}
+#realm #road .hReport .hRecord{color:#ffd27c}
+#realm #road article .hReport button[data-r=tab27]{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;color:#38261a;padding:0 10px}
+#realm #road .hResult .hActions{flex:none;margin:4px 0 0}
+#realm #road article .hResult .hActions button[data-r]{min-height:52px;font-size:17px;color:#38261a;text-shadow:none}
+#realm #road article .hResult .hActions button.on[data-r]{color:#fff4d2;text-shadow:var(--vien)}
+#realm #road .hScroll>strong.hTen,#realm #road article .hScroll>strong:not(button *){color:#3a2413;text-shadow:0 1px 0 #fff8}
+#realm #road article .puBody button[data-r].puDo.mo{border:9px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/9px;border-radius:0;background:none;color:#4d3d25}
+#realm #road article .skThan>button.on[data-r],#realm #road article .skCuoc button.on[data-r]{border:2px solid #f0c878;background:var(--son);color:#fff2cb;text-shadow:var(--vien);box-shadow:0 0 0 2px #3d120b}
+/* Một biển tên cho mọi phòng trong động phủ */
+#realm #road.managing:is(.menu1,.menu4,.menu5,.menu7,.menu11,.menu13,.menu19) article header{background:none;box-shadow:none;border:0}
+#realm #road.managing:is(.menu1,.menu4,.menu5,.menu7,.menu11,.menu13,.menu19) article header b{width:216px;height:46px;box-sizing:border-box;margin:0 auto;padding:0;background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100%;color:#3a2413;font-size:19px;line-height:46px;text-align:center;text-shadow:0 1px 0 #fff8}
+#realm #road.managing.menu30 article header b{width:206px;height:44px;box-sizing:border-box;padding:0;background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100%;color:#3a2413;font-size:18px;line-height:44px;text-align:center;text-shadow:0 1px 0 #fff8}
+#realm #road.menu30 .tvTam h3{position:relative;padding:0 48px}
+#realm #road.menu30 .tvTam h3 button[data-r]{position:absolute;right:5px;top:4px}
+#realm #road.menu30 .tvLuc>*{padding:3px 0;border:1px solid #c49b5566;border-radius:8px;background:#f6ecd0;color:#352a1d}
+#realm #road.menu30 .tvLuc>* :is(b,small),#realm #road.menu30 .tvLuc>*{color:#352a1d;text-shadow:none}
+#realm #road.menu30 .tvTam .tvLuc :is(b,small,p):not(button *){color:#352a1d}
+#realm #road.menu30 .tvQuy>div{border:1px solid #c49b5566;border-radius:8px;background:#f6ecd0;text-shadow:none}
+#realm #road.menu30 .tvTam .tvQuy :is(b,small):not(button *),#realm #road.menu30 .tvQuy>div{color:#352a1d}
+#realm #road .skSao i{display:inline;width:auto;height:auto;margin:0;background:none}
+#realm #road article .sk31 .skLenh button[data-r]{border:7px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/7px;border-radius:0;background:none;color:#38261a}
+#realm #road article .sk31 .skLenh button.on[data-r]{border:2px solid #f0c878;border-image:none;border-radius:6px;background:var(--son);color:#fff2cb;text-shadow:var(--vien)}
+#realm #road.menu22 article .vdScene :is(strong,small){text-shadow:var(--vien);background:none}
+#realm #road.canh.managing article>header b{padding:0;margin-top:0;display:block}
+#realm #road.menu5 article{overflow-x:hidden}
+@media(max-width:350px){
+ #realm #road .cMinh>b{font-size:14px}#realm #road .cMinh>small{font-size:12px}
+ #realm #road .cAn b{font-size:12px;letter-spacing:-.3px;white-space:nowrap}
+ #realm #road .cNoi>small{font-size:12px;letter-spacing:-.3px}
+ }
+/* Thí kiếm */
+#realm #road.dangThi .summit{top:calc(56px + var(--dinh));padding:6px 0 8px;background:linear-gradient(90deg,transparent,#0f2a23f0 16% 84%,transparent);border:solid transparent;border-width:1.5px 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1;text-shadow:var(--vien)}
+#realm #road.dangThi .summit b{color:var(--vang);font-size:18px;text-shadow:var(--vien)}
+#realm #road.dangThi .summit small{color:var(--kem);font-size:13px;text-shadow:var(--vien)}
+#realm #road.dangThi .ra button[data-r=abort]{display:flex;align-items:center;justify-content:center;height:46px;min-height:46px;padding:0 12px;border:2px solid #f0c878;border-radius:6px;background:var(--son);box-shadow:0 0 0 2px #3d120b,0 3px 5px #0008;color:#fff2cb;font-size:16px;text-shadow:var(--vien)}
+#realm #road .skTangs small{color:var(--vang)}
+#realm #road .skTangs .skQ>b{color:#fff!important;text-shadow:var(--vien)}
+#realm #road .rankChoice button[data-r]{border:8px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 22 fill/8px;border-radius:0;background:none;box-shadow:none;color:#38261a;text-shadow:none}
+#realm #road .rankChoice button.on[data-r]{border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+#realm.roadOnly #gardenScene .gardenHead strong{flex:none;width:clamp(150px,46cqw,200px);height:44px;box-sizing:border-box;padding:0;background:url(../assets/sprites/hud17/cp-03.webp) center/100% 100%;color:#3a2413;font-size:19px;line-height:44px;text-align:center}
+/* Trang đầu Nhân vật và trang Công pháp vẫn là chữ sẫm trên cảnh sáng */
+#realm #road.toi.menu18 article{color:#392e1d;text-shadow:none}
+#realm #road.toi.menu18 .hScroll{color:var(--kem);text-shadow:var(--vien)}
+#realm #road .hBar>span:has(>i){flex:1;min-width:0;text-align:left}
+
+/* Lịch luyện trở về: quà lúc vắng mặt */
+#realm #road.menu15 article{padding:0;background:#0c1f1a;overflow:hidden}
+#realm #road.menu15 article>.h17{padding:0;color:var(--kem);height:100%}
+#realm #road .cVe{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));position:relative;background:center top/100% auto no-repeat;text-align:center;text-shadow:var(--vien)}
+#realm #road .cVe:before{content:'';position:absolute;inset:0;background:linear-gradient(#0c1f1a20,#0c1f1a50 20%,#0a1a15e8 36%,#06120f 60%)}
+#realm #road .cVe>*{position:relative}
+#realm #road .cVeDau{position:relative;flex:none;height:clamp(134px,24.5cqh,230px)}
+#realm #road .cVeDau h2{position:relative;z-index:1;width:270px;height:76px;margin:0 auto;color:#7c2116;font:700 23px/76px var(--script);text-shadow:0 1px 0 #fff8;}
+#realm #road .cVeDau .cNguoi{top:auto;bottom:-14px;width:clamp(96px,17cqh,132px);height:auto;aspect-ratio:1;margin-left:0;transform:translateX(-50%)}
+#realm #road .cVeSo{flex:none;display:flex;padding:8px 0 6px;border:solid transparent;border-width:2px 0 0;border-image:linear-gradient(90deg,transparent,#d2a95c 20% 80%,transparent) 1}
+#realm #road .cVeSo>div{flex:1;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:6px}
+#realm #road .cVeSo img{grid-row:1/3;width:36px;height:36px}
+#realm #road .cVeSo b{margin:0;color:#fff;font-size:18px;line-height:21px;text-align:left}
+#realm #road .cVeSo small{margin:0;color:var(--vang);font-size:13px;line-height:16px;text-align:left}
+#realm #road .cVeGio{flex:none;padding:0 6px 8px}
+#realm #road .cVeGio .cBar{height:20px}
+#realm #road .cVeQua{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:8px;padding:4px 0 14px;-webkit-mask:linear-gradient(#000 calc(100% - 16px),transparent);mask:linear-gradient(#000 calc(100% - 16px),transparent)}
+#realm #road .cQuy,#realm #road .cThuong{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:8px}
+#realm #road.menu15 article .cVeQua button[data-r]{animation:cNay .28s calc(.8s + var(--i)*50ms) cubic-bezier(.2,.9,.3,1.2) both;color:var(--vang);text-shadow:var(--vien)}
+#realm #road.menu15 article .cQuy button[data-r]{width:78px}
+#realm #road.menu15 article .cThuong button[data-r]{width:58px}
+#realm #road .cVeQua button>span{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:56px;height:56px;margin:0 auto;border:1.5px solid #c9a565;border-radius:10px;background:radial-gradient(circle,#fff6dc,var(--tone));overflow:hidden}
+#realm #road .cQuy button>span{width:72px;height:72px;border:2px solid #ffe0a0;border-radius:12px;box-shadow:0 0 14px #ffcf6a80}
+#realm #road .cVeQua button>span>:not(b){max-width:46px;max-height:46px;margin:0}
+#realm #road .cQuy button>span>:not(b){max-width:60px;max-height:60px}
+#realm #road .cQuy button>span>i{transform:scale(1.3)}
+#realm #road .cVeQua button>span>img{width:58px;height:58px;object-fit:contain}
+#realm #road.menu15 article .h17 button[data-r=close]{display:none}
+#realm #road .cVeQua button>span b{position:absolute;right:3px;bottom:0;color:#fff;font-size:15px;line-height:19px}
+#realm #road .cQuy button>span b{font-size:17px;line-height:22px}
+#realm #road .cVeQua button small{margin-top:3px;color:var(--vang);font-size:14px;line-height:16px}
+#realm #road .cThuong button small{display:none}
+#realm #road .cTon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px}
+#realm #road .cTon>span{color:#e7b9a2;font-size:14px}
+#realm #road.menu15 article .cTon button[data-r]{display:flex;align-items:center;min-height:40px;min-width:40px;gap:3px;animation:none}
+#realm #road .cTon button>:not(b){max-width:28px;max-height:28px;margin:0}
+#realm #road .cTon b{color:#ffb39a;font-size:14px}
+#realm #road .cVe .hTip{flex:none;margin:4px 0 8px;color:var(--kem);font-size:14px;line-height:18px;min-height:18px}
+#realm #road .cVe .hActions{flex:none;display:flex;justify-content:center;gap:10px}
+#realm #road.menu15 article .cVe .hActions button[data-r]{flex:0 1 auto;width:auto;min-width:0;min-height:52px;padding:0 10px;white-space:nowrap;margin:0;border:11px solid transparent;border-image:url(../assets/sprites/hud17/ui-08.webp) 26 fill/11px;background:none;color:#38261a;font:600 18px/26px var(--script);text-shadow:none}
+#realm #road.menu15 article .cVe .hActions button.on[data-r]{flex:1 1 auto;max-width:220px;border-image-source:url(../assets/sprites/hud17/ui-07.webp);color:#fff4d2;text-shadow:var(--vien)}
+@media(max-height:680px){#realm #road .cThuong{gap:6px}#realm #road.menu15 article .cThuong button[data-r]{width:50px}#realm #road .cThuong button>span{width:50px;height:50px}#realm #road .cVe .hTip{margin:0 0 6px}}
+@media(max-width:350px){#realm #road .cThuong{gap:5px}#realm #road .cVe{padding-left:8px;padding-right:8px}#realm #road.menu15 article .cQuy button[data-r]{width:70px}#realm #road .cQuy button>span{width:62px;height:62px}#realm #road .cVeQua .cQuy button small{font-size:13px}#realm #road.menu15 article .cThuong button[data-r]{width:46px}#realm #road .cThuong button>span{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){#realm #road.menu15 article .cVeQua button[data-r]{animation:none}}
+
+/* Băng rôn: hai đầu cuộn chạy từ giữa ra, thân lộ dần theo, trải xong mới viết chữ.
+   Dựng bằng Canh.bang(chữ). Hai đầu là hai lát của cùng một hình, trải hết thì ẩn, chỉ còn hình nguyên. */
+#realm #road .cBang{position:relative;isolation:isolate;background:none}
+#realm #road .cBang:before,#realm #road .cBang>s{content:'';position:absolute;inset:0;z-index:-1;margin:0;background:url(../assets/sprites/hud17/br-01.webp) center/100% 100% no-repeat}
+#realm #road .lost .cBang:before,#realm #road .lost .cBang>s{background-image:url(../assets/sprites/hud17/br-02.webp)}
+#realm #road .cBang:before{animation:cBangThan .8s cubic-bezier(.4,0,.3,1) both}
+#realm #road .cBang>s{visibility:hidden;clip-path:inset(0 69% 0 0);animation:cBangDau .8s cubic-bezier(.4,0,.3,1) both;--x:19%;--y:-15%}
+#realm #road .cBang>s+s{clip-path:inset(0 0 0 69%);--x:-19%;--y:15%}
+#realm #road .cBang>span{display:block;animation:cBangChu .45s .7s ease-out both}
+@keyframes cBangThan{from{clip-path:inset(0 49.5% 0 49.5%)}99%{clip-path:inset(0 30.6% 0 30.6%)}to{clip-path:inset(0)}}
+@keyframes cBangDau{from{visibility:visible;transform:translate(var(--x),var(--y))}99%{visibility:visible;transform:none}to{visibility:hidden}}
+@keyframes cBangChu{from{opacity:0;clip-path:inset(-20% 100% -20% 0)}to{opacity:1;clip-path:inset(-20% -5% -20% 0)}}
+
+/* Ô quà: vệt sáng chạy quanh khung. Chỉ xoay một lớp nằm dưới nên không phải vẽ lại ô. */
+#realm #road :is(.cQua>div,.cVeQua button)>span{isolation:isolate;border:0;background:#8a6a35}
+#realm #road :is(.cQua>div,.cVeQua button)>span:before{content:'';position:absolute;z-index:0;left:50%;top:50%;width:150%;max-width:none;max-height:none;aspect-ratio:1;margin:-75% 0 0 -75%;background:conic-gradient(#fff3c400 0 55%,#ffd873 78%,#fffdf0 92%,#fff3c400 97%);animation:cVien 2.6s calc(var(--i)*-.37s) linear infinite}
+#realm #road :is(.cQua>div,.cVeQua button)>span:after{content:'';position:absolute;z-index:1;inset:2px;max-width:none;max-height:none;border-radius:8px;background:radial-gradient(circle,#fff6dc,var(--tone))}
+#realm #road :is(.cQua>div,.cVeQua button)>span>*{z-index:2}
+#realm #road :is(.cQua>div,.cQuy button)>span:after{inset:3px;border-radius:10px}
+@keyframes cVien{to{transform:rotate(1turn)}}
+
+/* Nhân vật thở, lấy hàng đứng thở của tờ hero-rest. */
+#realm #road .cNguoi{animation:cTho 1.28s steps(8) infinite}
+@keyframes cTho{to{background-position-x:114.2857%}}
+@media(prefers-reduced-motion:reduce){#realm #road .cBang:before,#realm #road .cBang>*,#realm #road :is(.cQua>div,.cVeQua button)>span:before,#realm #road .cNguoi{animation:none}}
+#realm #road .cBang.xong:before,#realm #road .cBang.xong>*{animation:none}
+
+/* Đan phòng: lò ở giữa phòng, nguyên liệu hai bên, hàng đan và nút luyện trên quầy dưới */
+#realm #road.canh.menu10.managing article{padding:0;overflow:hidden;background:linear-gradient(#0c0a0699,#0c0a0640 30%,#0c0a0680 62%,#0c0a06),url(../assets/sprites/cave18/rooms/dan-phong/bg.webp) 50% calc(100% + 88cqw - 285px)/130% auto no-repeat #0c0a06}
+#realm #road.canh.menu10 article>header{position:absolute;left:0;right:0;margin:0;pointer-events:none}
+#realm #road.canh.menu10 article>header button{pointer-events:auto}
+#realm #road.canh.menu10 article>header b{border:0}
+#realm #road .cLo{height:100%;display:flex;flex-direction:column}
+#realm #road .cLoCanh{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding-top:calc(62px + var(--dinh))}
+#realm #road .cLoCanh .ingredients{flex:1;min-height:0;display:grid;grid-template-columns:90px 1fr 90px;gap:0;margin:0;padding:0 8px;border:0;background:none}
+#realm #road .cBen{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-height:0}
+#realm #road.menu10 article .cVi[data-r]{display:block;width:90px;margin:0;padding:0;border:0;border-image:none;border-radius:0;background:none;box-shadow:none;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#realm #road .cVi>span,#realm #road .cBay{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:58px;height:58px;margin:0 auto;border:2px solid #7df0b8;border-radius:50%;background:radial-gradient(circle,#fff6dc,#c9a565);box-shadow:0 0 0 3px #14261fcc,0 0 14px #4fd19a80}
+#realm #road .cVi.thieu>span{border-color:#d2a95c;background:radial-gradient(circle,#b9ad92,#5f5138);box-shadow:0 0 0 3px #14261fcc}
+#realm #road .cVi>span>*,#realm #road .cBay>*{max-width:44px;max-height:44px;margin:0}
+#realm #road.menu10 article .cVi[data-r] b{display:block;width:max-content;min-width:50px;box-sizing:border-box;margin:-9px auto 0;position:relative;padding:0 7px;border-radius:9px;background:#14523d;color:#fff;font-size:13px;line-height:18px;text-shadow:none}
+#realm #road.menu10 article .cVi.thieu[data-r] b{background:#9c2c1c;color:#fff}
+#realm #road .cVi small{display:block;margin-top:2px;color:var(--kem);font-size:12px;line-height:14px}
+#realm #road .cBay{position:absolute;z-index:70;pointer-events:none}
+#realm #road .cLoGiua{position:relative;min-width:0;container-type:size}
+#realm #road .cLoGiua:before{content:'';position:absolute;left:50%;bottom:-2%;width:210px;height:44px;margin-left:-105px;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000)}
+#realm #road .cLoGiua:after{content:'';position:absolute;z-index:-1;inset:0 -40px;background:radial-gradient(closest-side,#ffb45a38,#ffb45a00)}
+#realm #road .brewing .cLoGiua:after{background:radial-gradient(closest-side,#ff9a3c90,#ff9a3c00);animation:cLoHong 1.3s ease-in-out infinite alternate}
+@keyframes cLoHong{from{opacity:.55}}
+#realm #road .cLoGiua .pot{position:absolute;left:50%;top:auto;bottom:4%;width:min(196px,100cqw,80cqh);margin:0;transform:translateX(-50%)}
+#realm #road .pot .new-dp-fire{z-index:1;bottom:-5%;width:60%}
+#realm #road .cLoMe{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 8px}
+#realm #road.menu10 article .cLoMe .cMe{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-height:0;margin:0;padding:0;border:1.5px solid #c9a56599;border-image:none;border-radius:10px;background:#0c1f1ac0;box-shadow:none}
+#realm #road.menu10 article .cLoMe .cMe.nay{border:2px solid #ffcf6a;background:radial-gradient(circle,#ffb45a80,#3a1c0ac0)}
+#realm #road.menu10 article .cLoMe .cMe{position:relative}
+#realm #road .cLoMe .cMe b{position:absolute;right:3px;bottom:0;color:#fff;font-size:13px;line-height:16px;text-shadow:var(--vien)}
+#realm #road .cLoMe .kilnClock{flex:1;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:0;padding:0;border:0;background:none;text-shadow:var(--vien)}
+#realm #road .cLoMe .kilnClock progress{grid-column:1/3;width:100%}
+#realm #road .cLoMe small{font-size:14px;line-height:17px;color:var(--kem);text-shadow:var(--vien)}
+#realm #road .cLoMe .kilnClock b{grid-row:1;grid-column:2;color:var(--vang);font-size:16px;line-height:18px}
+#realm #road .cLoCanh .pillTools{position:absolute;z-index:8;left:12px;right:12px;bottom:6px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:2px solid var(--dong);border-radius:12px;background:linear-gradient(#1b3d34,#0f2821)}
+#realm #road.menu10 article .pillTools button[data-r]{min-height:46px;margin:0;font-size:14px;line-height:17px}
+#realm #road .cLoBan{flex:none;padding:8px 0 12px;border:solid transparent;border-width:2px 0 0;border-image:linear-gradient(90deg,#d2a95c00,#d2a95c 20% 80%,#d2a95c00) 1;background:linear-gradient(#17372ff5,#0b1c17)}
+#realm #road .cDan{position:relative;display:flex;align-items:flex-start;gap:8px;overflow:auto hidden;padding:4px 12px;scrollbar-width:none}
+#realm #road .cDan::-webkit-scrollbar{display:none}
+#realm #road.menu10 article .cDan button[data-r]{position:relative;flex:none;display:block;width:68px;margin:0;padding:0;border:0;border-image:none;border-radius:0;background:none;box-shadow:none;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#realm #road .cDan button>span{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:54px;height:54px;margin:0 auto;border:1.5px solid #c9a565;border-radius:11px;background:radial-gradient(circle,#fff6dc,#c9a565)}
+#realm #road .cDan .signal{position:absolute;right:1px;top:-3px;margin:0}
+#realm #road .cDan button.on>span{border:2px solid #fff0b8;box-shadow:0 0 0 2px #d08a2e,0 0 14px #ffcf6a}
+#realm #road .cDan .chua>span{background:radial-gradient(circle,#8d9a8c,#31463d)}
+#realm #road .cDan .chua>span>:not(b){filter:grayscale(1);opacity:.6}
+#realm #road.menu10 article .cDan button[data-r] b{position:absolute;right:3px;bottom:0;color:#fff;font-size:14px;line-height:17px;text-shadow:var(--vien)}
+#realm #road.menu10 article .cDan button[data-r] small{display:block;margin-top:4px;color:var(--kem);font-size:12px;line-height:15px;white-space:nowrap}
+#realm #road.menu10 article .cDan button.on[data-r] small{color:var(--vang)}
+#realm #road .cDanTa{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 14px}
+#realm #road .cDanTa>div{flex:1;min-width:0;text-align:left}
+#realm #road .cDanTa>div b{display:block;color:var(--vang);font-size:18px;line-height:22px}
+#realm #road .cDanTa>div small{display:block;color:var(--kem);font-size:14px;line-height:17px}
+#realm #road.menu10 article .cDanTa button[data-r]{flex:none;min-width:44px;min-height:42px;margin:0;padding:0 8px;font-size:15px}
+#realm #road.menu10 article .cDanTa button[data-r^=track]{padding:0;border:0;border-image:none;background:#0c1916;border-radius:50%;box-shadow:0 0 0 1.5px var(--dong)}
+#realm #road .cLoNut{display:flex;gap:10px;padding:4px 14px 0}
+#realm #road.menu10 article .cLoNut button[data-r]{flex:none;min-width:64px;min-height:54px;margin:0;padding:0 4px;font-size:15px;line-height:19px;white-space:nowrap}
+#realm #road.menu10 article .cLoNut>button[data-r]:last-child{flex:1;font-size:18px}
+#realm #road .cSo{flex:none;display:flex;align-items:center;box-sizing:border-box;height:54px;border:1.5px solid var(--dong);border-radius:10px;background:#0c1916}
+#realm #road .cSo b{width:30px;color:#fff;font-size:18px;text-align:center}
+#realm #road.menu10 article .cSo button[data-r]{min-width:40px;width:40px;min-height:50px;padding:0;border:0;border-image:none;background:none;box-shadow:none;color:var(--vang);font-size:24px}
+#realm #road.menu10 article .cSo button[data-r]:disabled{opacity:.35}
+#realm #road.menu10 article .cLoThem[data-r]{position:absolute;z-index:9;right:10px;top:calc(12px + var(--dinh));min-width:64px;min-height:40px;margin:0;padding:0 4px;font-size:14px}
+#realm #road.menu10 article .cLoNut small{display:block;margin:0;font-size:13px;line-height:16px;color:inherit}
+/* Từ năm vị trở lên: mỗi vị nằm ngang để ba hàng vẫn vừa máy thấp */
+#realm #road .cLoCanh .ingredients.nhieu{grid-template-columns:120px 1fr 120px;padding:0 4px}
+#realm #road.menu10 article .nhieu .cVi[data-r]{display:grid;grid-template-columns:40px 1fr;column-gap:4px;align-items:center;width:120px;text-align:left}
+#realm #road .nhieu .cVi>span{grid-row:1/3;width:40px;height:40px;margin:0}
+#realm #road .nhieu .cVi>span>*{max-width:32px;max-height:32px}
+#realm #road.menu10 article .nhieu .cVi[data-r] b{align-self:end;margin:0;min-width:0;padding:0 5px;font-size:12px;line-height:16px}
+#realm #road .nhieu .cVi small{align-self:start;margin-top:1px;line-height:13px}
+#realm #road .nhieu .cVi br{display:none}
+@media(max-width:350px){#realm #road .cLoCanh .ingredients.nhieu{grid-template-columns:112px 1fr 112px}#realm #road.menu10 article .nhieu .cVi[data-r]{width:112px}}
+@media(prefers-reduced-motion:reduce){#realm #road .brewing .cLoGiua:after{animation:none}}
+@media(max-height:600px){#realm #road .cVi>span{width:44px;height:44px}#realm #road .cDanTa{min-height:46px;padding-block:0}#realm #road .cLoBan{padding:4px 0 8px}}
+
+/* Lực chiến tăng: dải mực viền vàng giữa màn, không chặn ngón tay */
+#realm #road .cLuc{position:absolute;left:0;right:0;top:38%;z-index:75;pointer-events:none;text-align:center;animation:cLucRa 2.7s ease-out both}
+#realm #road .cLucDai{position:relative;padding:10px 0 12px;border:solid transparent;border-width:2px 0;border-image:linear-gradient(90deg,#ffd98000,#ffd980 22% 78%,#ffd98000) 1;background:radial-gradient(ellipse 46% 90% at 50% 50%,#a3661edd,#a3661e00),linear-gradient(90deg,#0a1a1500,#0a1a15f0 16% 84%,#0a1a1500);animation:cLucMo .28s cubic-bezier(.2,.9,.3,1) both}
+#realm #road .cLuc.tiep .cLucDai{animation:none}
+#realm #road .cLuc small{display:block;margin:0;color:var(--vang);font:600 16px/20px var(--script);letter-spacing:2px;text-shadow:var(--vien)}
+#realm #road .cLuc small img{display:block;height:34px;margin:0 auto -2px}
+#realm #road .cLuc strong{display:flex;justify-content:center;font-size:var(--co);line-height:1;margin:14px 0 5px;filter:drop-shadow(0 0 9px #ffb34799)}
+#realm #road .cTuSo{flex:none;display:block;width:.707em;height:1em;background:url(../assets/sprites/moi/so-tien.webp) calc(var(--o)*-.707em) 0/9.897em 1em no-repeat;text-decoration:none;transform-origin:50% 100%}
+#realm #road .cTuSo10{width:.32em;background-position-x:-7.263em}
+#realm #road .cLuc.xong strong{animation:cLucNay .38s ease-out}
+#realm #road .cLuc em{display:flex;justify-content:center;font-size:25px;line-height:1;filter:hue-rotate(92deg) saturate(1.1) brightness(1.15);animation:cLucThem .35s .3s ease-out both}
+#realm #road .cLuc.tiep em{animation:none}
+#realm #road .cLuc .newArt{position:absolute;left:50%;top:auto;bottom:40%;width:230px;height:230px;margin-left:-115px;transform:none}
+@keyframes cLucRa{0%{opacity:0}6%,84%{opacity:1}to{opacity:0}}
+@keyframes cLucMo{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+@keyframes cLucNay{35%{transform:scale(1.2)}70%{transform:scale(.97)}}
+@keyframes cLucThem{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){#realm #road .cLuc :is(.cLucDai,strong,em){animation:none}}
+@media(max-width:350px){#realm #road .cDanTa>.lsIcon{display:none}#realm #road .cDanTa{gap:8px;padding-inline:10px}#realm #road .cDanTa>div small{font-size:13px;line-height:16px}}
+
+/* Công pháp: ba thẻ ở đáy, màn tham ngộ riêng dựng như màn chiêu mộ khôi lỗi. */
+#realm #road.managing.canh.menu3 article:not([hidden]):has(.puNav){display:flex;flex-direction:column;overflow:hidden;padding-bottom:5px}
+#road.managing.menu3 article:has(.puNav) header{justify-content:center}
+#road.menu3 .puBody{padding:0 4px}
+#realm #road article .cpShelf{grid-template-columns:repeat(var(--k,5),minmax(0,1fr))}
+#realm #road.menu3 article :is(.puSure,.puRates,.puHave){border:1.5px solid #c49b5599;background:var(--ngoc);color:var(--kem);text-shadow:var(--vien)}
+#realm #road.menu3 article .puRates p{color:var(--kem)}
+#realm #road.menu3 article :is(.puSure b,.puRates span){color:color-mix(in srgb,var(--ink) 45%,#fff6de)}
+#road .veIc{display:inline-grid;place-items:center;width:26px;height:26px}
+#road .veIc>*{width:26px;height:26px;margin:0}
+#road .saDai{display:grid;justify-items:center;gap:4px;padding:4px 0 2px;color:var(--kem);text-align:center;text-shadow:var(--vien)}
+#road .saDai strong{color:var(--vang);font-size:20px;line-height:1.2}
+#road .saDai p{max-width:310px;margin:0;font-size:14px;line-height:1.4;text-wrap:balance}
+#road .saVong{display:grid;place-items:center;width:clamp(150px,27vh,210px);aspect-ratio:1;background:center/100% 100% no-repeat}
+#road .saVong .cover{width:62%}
+#realm #road.menu3 article .saDai button[data-r]{min-height:38px;margin:0;padding:2px 12px;border:0;border-image:none;background:none;color:var(--vang);font-size:14px;text-shadow:var(--vien)}
+#road .cpGacha .puCards .puArt{top:9%;width:64%}
+#road .cpGacha .puCards .puArt .cover{width:100%;margin:0}
+#road .cpGacha .puCards button b{min-height:2.4em;margin-bottom:9px;display:grid;align-items:end}
+#road .cpGacha .puCards.solo button b{margin-bottom:16px}
+#road .puDo>span>i.veIc{zoom:.9}
+#realm #road article .cpGift{border-color:#c49b5599;background:var(--ngoc);color:var(--kem);text-shadow:var(--vien)}
+#road .voChu{margin-bottom:18px}
+#road .saNut{position:sticky;z-index:2;bottom:0;margin:0 -4px;padding:2px 4px 1px;background:linear-gradient(transparent,#150e09f2 14px)}
+#realm #road.menu3 article .puNav button[data-r]{position:relative;min-width:0;min-height:44px;padding:0;font-size:14px;white-space:nowrap}
+#road.menu3 .puNav .signal{position:absolute;top:0;right:0;margin:0}
+/* Màn thấp: hình một bên, chữ một bên, để kệ sách còn chỗ. */
+@media(max-height:760px){
+ #road .cpGacha .puCards button{min-height:112px}#road .cpGacha .puCards.solo button{height:176px}
+ #road .saDai{box-sizing:border-box;width:100%;grid-template-columns:104px 1fr;column-gap:10px;justify-items:start;text-align:left}
+ #road .saDai .saVong{grid-row:1/4;width:104px;align-self:center}
+ #road .saDai strong{align-self:end}
+ #road .saDai p{font-size:13px;text-wrap:wrap}
+ #realm #road.menu3 article .saDai button[data-r]{padding:2px 0}
+ #road .cpGacha .band{margin:2px 0}#road .cpGacha .cpShelf{margin:4px -4px}
+}

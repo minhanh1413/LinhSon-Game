@@ -1,0 +1,36 @@
+/* Nhiệm vụ chính tuyến: bảng Hành trình, dòng báo xong trên HUD, lời dẫn chương */
+#road .questHead{text-align:center;color:#2c3d34;padding:2px 14px 0}
+#road .questHead small{font-size:14px;color:#8b3d2a;letter-spacing:1px}
+#road .questHead strong{display:block;font:700 24px/1.25 var(--script);color:#1f4a3e}
+#road .questHead p{margin:5px 0 0;font:italic 15px/1.45 var(--script);color:#5d533d}
+#road .questSeals{display:flex;justify-content:center;gap:5px;margin:14px 0}
+#road .questSeals i{display:grid;place-items:center;width:28px;height:28px;border-radius:5px;border:1px solid #b39a68;background:none;color:#7d6d4c;font:700 14px/1 var(--script);box-shadow:none;margin:0}
+#road .questSeals .done{background:#a33e2b;border-color:#8a2f1f;color:#fff1d6}
+#road .questSeals .here{background:#20493f;border-color:#20493f;color:#ffe9b4;outline:2px solid #c9a55c;outline-offset:1px}
+#road .questCard{background:#fffaeab8;border:1px solid #b2935d;border-radius:10px;padding:12px}
+#road .questCard h3{margin:0 0 8px;text-align:center;font:700 20px/1.25 var(--script);color:#1f4a3e}
+#road article .questCard>button[data-r]{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;width:100%;min-height:50px;margin:0 0 8px;padding:8px 12px;text-align:left;font-size:16px;line-height:1.3;background:#f7ecd0;color:#2b3f36;border:1px solid #b2935d;border-radius:8px}
+#road article .questCard>button.on[data-r]{background:#dfe9d6;color:#2d5a45;border-color:#8fae8c}
+#road .questCard>button b{font-size:16px;color:#99422b;white-space:nowrap}
+#road .questCard>button.on b{color:#2d5a45}
+#road .questCard>button progress{grid-column:1/-1;width:100%;height:6px;margin:0}
+#road .questGifts{display:flex;justify-content:center;gap:16px}
+#road .questGifts>span{display:flex;flex-direction:column;align-items:center;font-size:13px;color:#4c4533}
+#road .questGifts .lsIcon{width:42px;height:42px;margin:0}
+#road .questGifts .cover{width:42px}
+#road .questGifts small{font-size:13px}
+#road .questGifts b{color:#1f6b52;font-size:15px}
+#road .guide .questDone[data-r]{max-width:none;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;color:#1f5a45;font-size:15px}
+#road .guide .questDone .questGifts{gap:8px}
+#road .guide .questDone .questGifts>span{flex-direction:row}
+#road .guide .questDone .lsIcon{display:inline-block;width:26px;height:26px}
+#road .guide .questDone small{display:none}
+#road .chapterScroll{position:absolute;inset:0;z-index:45;display:grid;place-items:center;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,#f8efd9 0 30%,#f3e6c7e6 55%,#2a352fcc);animation:chapterIn .7s ease-out}
+#road .chapterScroll>div{width:min(78%,320px);text-align:center;color:#2b3a32}
+#road .chapterScroll small{display:block;font-size:18px;letter-spacing:4px;color:#98402b}
+#road .chapterScroll strong{display:block;margin:6px 0 16px;font:700 33px/1.2 var(--script);color:#1d463b}
+#road .chapterScroll p{margin:0;font:italic 18px/1.6 var(--script)}
+#road .chapterScroll em{display:block;margin-top:26px;font-style:normal;font-size:14px;color:#6d6249}
+@keyframes chapterIn{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#road .chapterScroll{animation:none}}
+#road .questHint{margin:-2px 4px 10px;font-size:14px;line-height:1.4;color:#5e4e2e}

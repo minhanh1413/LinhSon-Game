@@ -1,0 +1,28 @@
+/* Nhận tính năng mới khi lên tầng Luyện Khí */
+:is(#road.no-tab0 footer [data-r=tab0],#road.no-tab26 footer [data-r=tab26],#road.no-tab3 footer [data-r=tab3],#road.no-tab19 footer [data-r=tab19]){display:none}
+#road .stepUp{position:absolute;inset:0;z-index:44;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,#f9f0da 0 34%,#f4e8cbf0 52%,#26312acc);animation:chapterIn .35s ease-out}
+#road .stepUp>div{width:min(82%,330px);text-align:center;color:#2b3a32}
+#road .stepUp>div>small{display:block;font-size:17px;letter-spacing:2px;color:#98402b}
+#road .stepUp .stepArt{position:relative;width:180px;height:180px;margin:4px auto 0;display:grid;place-items:center}
+#road .stepUp .stepArt .lsIcon{margin:0;position:relative}
+#road .stepUp strong{display:block;margin:0 0 6px;font:700 31px/1.2 var(--script);color:#1d463b}
+#road .stepUp p{margin:0 0 14px;font:18px/1.45 var(--script)}
+#road .stepUp .questGifts{margin:0 0 16px;flex-wrap:wrap}
+#road .stepUp button{display:block;width:100%;min-height:48px;margin:0 auto 6px;font:700 18px var(--script)}
+#road .stepUp button.on{background:#23493d;color:#ffefc4;border:1px solid #c3a263;border-radius:9px}
+#road .stepUp button.later{background:none;border:0;box-shadow:none;color:#5b5440;font-weight:400;font-size:16px;min-height:44px}
+#road .stepUp em{display:block;margin-top:14px;font-style:normal;font-size:15px;color:#6d6249}
+/* Bốn hàng đòn của hero-strike, mỗi hàng 8 khung */
+#road .stepUp .heroPose{width:176px;height:176px;background-size:800% 400%;background-position:0 var(--row);animation:heroPose 1.1s steps(1) infinite}
+@keyframes heroPose{0%{background-position:0 var(--row)}10%{background-position:14.2857% var(--row)}20%{background-position:28.5714% var(--row)}30%{background-position:42.8571% var(--row)}42%{background-position:57.1429% var(--row)}58%{background-position:71.4286% var(--row)}66%{background-position:85.7143% var(--row)}74%,100%{background-position:100% var(--row)}}
+@media(max-height:600px){#road .stepUp .stepArt{width:130px;height:130px}#road .stepUp .heroPose{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){#road .stepUp,#road .stepUp .heroPose{animation:none}#road .stepUp .heroPose{background-position:42.8571% var(--row)}}
+#road .guide button[data-r=hunt]:only-child{flex:1;max-width:none;color:#214539;font-size:15px}
+/* Trận mở đầu Hóa Thần */
+/* Màn mở đầu Hóa Thần */
+.moDau{position:absolute;inset:0;z-index:9000;background:#0d1817;overflow:hidden;transition:opacity .45s}
+.moDau.leaving{opacity:0;pointer-events:none}
+.moDau canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moDau button{position:absolute;font-family:var(--script)}
+.moDau [hidden]{display:none}
+.moDau .mdSkip{top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;padding:0 16px;border:1px solid #d9c49688;border-radius:22px;background:#101c1ab0;color:#fbeecd;font-size:16px;box-shadow:none}

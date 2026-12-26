@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Linh Sơn, xem thử chiêu</title>
+<meta name="claude:search" content="Trang xem thử hoạt ảnh chiêu thức của game Linh Sơn. Chọn pháp bảo, tầng, đối thủ và bản đồ rồi xem chiêu chạy lại bằng chính code và hình của game, có phát chậm, dừng, tua từng khung.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Philosopher;src:url(assets/fonts/Philosopher-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:light;--paper:#efe4ca;--sheet:#f8f1df;--ink:#1f302b;--soft:#5a5f4c;--jade:#1f5446;--seal:#983d2d;--line:#c4ae80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-x:clip}
+h1,h2,.name,#go{font-family:Philosopher,Georgia,serif;font-weight:700}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+button:disabled{cursor:default;opacity:.5}
+button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff6dc}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100dvh}
+.left{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--ink);color:#f3ead2}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;container-type:size}
+iframe{border:0;width:min(100cqw,100cqh);aspect-ratio:1;background:#f5eedf}
+.tall iframe{width:min(100cqw,56.25cqh);aspect-ratio:9/16}
+#wait{position:absolute;inset:auto 0 24px;margin:auto;width:fit-content;padding:8px 16px;border-radius:6px;background:var(--ink);color:#f3ead2}
+.deck{padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.time{position:relative;height:44px}
+.time input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.time input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#c9ad74 var(--at,0%),#4a5c52 var(--at,0%))}
+.time input::-moz-range-track{height:8px;border-radius:4px;background:#4a5c52}.time input::-moz-range-progress{height:8px;border-radius:4px;background:#c9ad74}
+.time input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:#fff6dc}
+.time input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff6dc}
+#hits i{position:absolute;top:8px;width:3px;height:28px;margin-left:-1px;background:#e08a6c;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.deck button{background:#2f443c;border-color:#53685c;color:#f3ead2;min-width:44px;padding:0 12px}
+.deck button[aria-pressed=true]{background:#c9ad74;border-color:#c9ad74;color:#1f302b}
+.deck #go{background:var(--seal);border-color:var(--seal);color:#fff6dc;font-size:18px;padding:0 20px}
+#clock{margin:-8px 0 8px;font-size:15px;font-variant-numeric:tabular-nums}
+.side{overflow:auto;padding:20px 20px 32px}
+h1{font-size:32px;line-height:1.05;margin:0 0 16px}
+h2{font-size:18px;margin:20px 0 8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.seg button{padding:4px;line-height:1.2;font-size:15px}
+#items{display:grid;gap:6px;margin-top:8px}
+#items button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px;align-items:center;text-align:left;padding:4px 10px 4px 4px}
+#items i{width:52px;height:52px;grid-row:span 2;background-repeat:no-repeat}
+#items .plain{grid-template-columns:minmax(0,1fr);padding:8px 14px}#items .plain i{display:none}
+#items .name{font-size:17px;line-height:1.2;align-self:end}
+#items small{font-size:14px;color:var(--soft);align-self:start}
+#items [aria-pressed=true] small{color:#dfe6cc}
+select{width:100%;padding:0 10px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two h2{margin-top:20px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--jade);flex:none}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:820px){
+ main{display:block;height:auto}
+ .left{position:sticky;top:0;z-index:2;display:block}
+ .stage{height:min(100vw,52dvh)}.tall .stage{height:72dvh}
+ .deck{padding:0 12px 10px}.side{overflow:visible;padding:16px 12px 40px}h1{font-size:26px;margin-bottom:12px}
+ .deck button{padding:0 9px}.row{gap:6px}
+}
+</style></head><body>
+<main id="app">
+<div class="left"><div class="stage"><iframe id="scene" src="xem-thu-san.html" title="Sân khấu" allow="autoplay"></iframe><div id="wait" role="status">Đang tải hình</div></div>
+<div class="deck">
+<div class="time"><span id="hits"></span><input id="bar" type="range" min="0" max="1" step="0.001" value="0" aria-label="Tua chiêu"></div><div id="clock"></div>
+<div class="row"><button id="go">Tung chiêu</button><button id="pause" aria-label="Dừng hoặc chạy tiếp">Dừng</button><button id="back" aria-label="Lùi một khung">‹</button><button id="next" aria-label="Tới một khung">›</button>
+<span class="row" id="speeds"></span><button id="loop" aria-pressed="true">Lặp</button><button id="sound" aria-pressed="false">Tiếng</button><button id="full" aria-pressed="false">Cả màn</button></div>
+</div></div>
+<div class="side"><h1>Xem thử chiêu Linh Sơn</h1>
+<div class="seg" id="groups"></div><div id="items"></div>
+<div id="fight">
+<div id="tierBox"><h2>Tầng</h2><div class="seg" id="tiers"></div><div class="seg" id="bigs" style="margin-top:6px"></div><p class="hint" id="bigHint">Tuyệt kỹ chỉ có ở tầng Hợp nhất. Trong trận, cứ ba lần tung có một lần.</p></div>
+<div id="foes"><h2>Đối thủ</h2><div class="seg" id="scenes"></div></div>
+<div class="two"><div id="mapBox"><h2>Bản đồ</h2><select id="map" aria-label="Bản đồ"></select></div><div><h2>Boss</h2><select id="boss" aria-label="Boss"></select></div></div>
+<h2>Cảnh giới</h2><div class="seg" id="realms"></div>
+<label class="check"><input type="checkbox" id="normal">Kèm phi kiếm và đòn thường</label>
+<p class="hint">Hình và nhịp đòn lấy thẳng từ game. Số sát thương chỉ để minh họa, quái ở đây không chết.</p>
+</div></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),scene=$('scene')
+const pick={group:'bond',id:0,lv:3,big:false,scene:'pack',boss:7,map:1,realm:2,normal:false}
+let book,state={ready:false},speed=1,dragging=false,wanted=null
+const send=m=>scene.contentWindow.postMessage({xemThuLenh:m},'*')
+const group=()=>book.groups.find(g=>g.id===pick.group)
+// Dựng một hàng nút: list là [giá trị, nhãn, khóa].
+function buttons(box,list,current,choose){
+ $(box).replaceChildren(...list.map(([v,label,off])=>{
+  const b=document.createElement('button');b.textContent=label;b.disabled=!!off;b.setAttribute('aria-pressed',v===current);b.onclick=()=>choose(v);return b}))
+}
+function change(v){Object.assign(pick,v);if(pick.lv!==3)pick.big=false;draw();send({set:{...pick}})}
+function options(box,list,key){
+ if(!$(box).options.length)list.forEach((v,i)=>$(box).add(new Option(v,i)))
+ $(box).onchange=e=>change(key==='boss'?{boss:+e.target.value,scene:'boss'}:{map:+e.target.value+1,scene:pick.scene==='boss'?'pack':pick.scene})
+}
+function draw(){
+ const g=group()
+ buttons('groups',book.groups.map(g=>[g.id,g.name]),pick.group,id=>{
+  const first=book.groups.find(v=>v.id===id).items.find(v=>!v.soon)
+  const boss=book.groups.find(v=>v.id===id).boss
+  change({group:id,id:first?.id,...(boss?{scene:'boss'}:pick.scene==='boss'?{scene:'pack'}:{})})})
+ $('items').replaceChildren(...g.items.map(v=>{
+  const b=document.createElement('button'),i=document.createElement('i'),name=document.createElement('span'),note=document.createElement('small')
+  const {url,cols,rows,at}=v.icon||{}
+  if(!url)b.classList.add('plain')
+  else i.style.cssText='background-image:url('+url+');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+at%cols*100/(cols-1)+'% '+Math.floor(at/cols)*100/(rows-1||1)+'%'
+  name.className='name';name.textContent=v.name;note.textContent=[v.skill,v.note].filter(Boolean).join(' · ')
+  b.disabled=v.soon;b.setAttribute('aria-pressed',v.id===pick.id);b.append(i,name,note);b.onclick=()=>change({id:v.id});return b}))
+ $('fight').hidden=g.still;$('tierBox').hidden=!g.tiers;$('foes').hidden=$('mapBox').hidden=g.boss
+ buttons('tiers',book.tiers.map((v,i)=>[i,v]),pick.lv,lv=>change({lv}))
+ buttons('bigs',[[false,'Đòn thường'],[true,'Tuyệt kỹ']],pick.big,big=>change(big?{big,lv:3}:{big}))
+ buttons('scenes',[['one','Một quái'],['pack','Cả bầy'],['elite','Tinh anh'],['boss','Boss']],pick.scene,scene=>change({scene}))
+ buttons('realms',book.realms.map(v=>[v.id,v.name]),pick.realm,realm=>change({realm}))
+ options('map',book.maps,'map');options('boss',book.bosses,'boss')
+ $('map').value=pick.map-1;$('boss').value=pick.boss
+ buttons('speeds',[[.25,'¼'],[.5,'½'],[1,'1×']],speed,v=>{speed=v;send({speed:v});draw()})
+}
+const seconds=v=>v.toFixed(2).replace('.',',')
+function show(){
+ const end=state.end||1,u=Math.min(state.u||0,end)
+ $('wait').hidden=state.ready
+ for(const id of ['go','pause','back','next','bar'])$(id).disabled=!state.ready
+ if(!dragging){$('bar').max=end;$('bar').value=u}
+ $('bar').style.setProperty('--at',$('bar').value/end*100+'%')
+ $('pause').textContent=state.paused?'Chạy tiếp':'Dừng'
+ const mark=state.marks?.findLast(m=>u>=m[0]),after=state.hits?.length&&u>=state.hits[0]
+ $('clock').textContent=(after?'Trúng đòn · ':mark?mark[1]+' · ':'')+seconds(u)+' / '+seconds(end)+' giây'
+ const key=JSON.stringify([state.hits,end])
+ if($('hits').dataset.key!==key){
+  $('hits').dataset.key=key
+  // Tâm núm trượt đi từ 10px tới hết chiều dài trừ 10px.
+  $('hits').innerHTML=(state.hits||[]).map(h=>'<i style="left:calc(10px + '+h/end+' * (100% - 20px))"></i>').join('')
+ }
+}
+addEventListener('message',e=>{
+ const m=e.data?.xemThu
+ if(e.source!==scene.contentWindow||!m)return
+ if(m.hello){book=m.hello;pick.id=group().items.find(v=>!v.soon).id;change({})}
+ if(m.state){state=m.state;if(book)show()}
+})
+const seek=u=>send({seek:Math.max(0,Math.min(state.end||0,u))})
+$('go').onclick=()=>send({play:1})
+$('pause').onclick=()=>send({pause:!state.paused})
+$('back').onclick=()=>seek(state.u-1/30)
+$('next').onclick=()=>seek(state.u+1/30)
+$('bar').oninput=()=>{dragging=true;clearTimeout(wanted);wanted=setTimeout(()=>seek(+$('bar').value),60);show()}
+$('bar').onchange=()=>{dragging=false}
+const toggle=(id,run)=>$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);run(on)}
+toggle('loop',loop=>send({loop}));toggle('sound',sound=>send({sound}));toggle('full',on=>$('app').classList.toggle('tall',on))
+$('normal').onchange=e=>change({normal:e.target.checked})
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+/* Màn giới thiệu boss trước trận Vấn Đạo */
+.bossIntro{position:absolute;inset:0;z-index:8940;overflow:hidden;container-type:size;background:#d9cdb0;transition:opacity .25s;font-family:var(--script)}
+.bossIntro.leaving{opacity:0;pointer-events:none}
+/* Màn ngang thì giữ khung dọc ở giữa, để chữ và boss không bị cắt. */
+.biFrame{--w:min(100cqw,75cqh);--u:max(var(--w)/360,100cqh/640);position:absolute;top:0;bottom:0;left:calc(50cqw - var(--w)/2);width:var(--w)}
+.biFrame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Chữ nằm trên vệt mực. --u là tỷ lệ phủ của object-fit trên khung 360 x 640. */
+.biText{position:absolute;left:max(16px,calc(var(--w)/2 - 160*var(--u)));top:calc(50cqh + 177*var(--u));transform:translateY(-50%);width:min(calc(var(--w) - 40px),calc(284*var(--u)));color:#fbf1d6;opacity:0;transition:opacity .18s}
+.biText.on{opacity:1}
+.biName{display:flex;align-items:center;gap:calc(10*var(--u))}
+.biText h2{margin:0;font-size:calc(40*var(--u));line-height:1.1;font-weight:700;color:#fff6dc;white-space:nowrap}
+.biText strong{display:block;font-size:calc(19*var(--u));line-height:1.25}
+.biText small{font-size:calc(14*var(--u));font-weight:400;color:#e9dcb8;white-space:nowrap}
+.biText .over{color:#ff9a7d}.biText .even{color:#f4cd72}.biText .under{color:#9fdcbb}
+.biText p{margin:calc(4*var(--u)) 0 0;font-size:calc(14*var(--u));line-height:1.28;color:#f1e6c8}
+.biText p b{color:#fff6dc}
+.biSeal{flex:none;min-width:calc(34*var(--u));padding:calc(3*var(--u)) calc(5*var(--u));box-sizing:border-box;background:#a5301f;border:1px solid #ffd9bf80;border-radius:4px;color:#fff1dc;font-style:normal;font-size:calc(12*var(--u));line-height:1.05;text-align:center}
+.biSeal b{display:block;font-size:calc(16*var(--u))}
+.biSkip{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;box-shadow:none;cursor:pointer;color:#2b3a32;font:inherit}
+.biSkip span{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));font-size:16px;text-shadow:0 0 5px #f8f1df,0 0 5px #f8f1df}
+.quick .biSkip span{display:none}
+.biSkip:focus-visible{outline:3px solid #f4cd72;outline-offset:-6px}
+@container (min-aspect-ratio:3/4){.biSkip span{display:none}}

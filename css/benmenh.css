@@ -1,0 +1,32 @@
+/* Bảng Pháp bảo bản mệnh, dùng chung cho Luyện bảo (menu7) và Pháp bảo (menu12). */
+#road .bStage{position:relative;display:block;width:100%;max-width:min(33dvh,315px);aspect-ratio:1;margin:auto}
+#road .bForge{display:grid;justify-items:center;gap:6px;text-align:center;color:#302616}
+#road .bForge .bStage{width:min(33dvh,280px)}
+#road .bForge b{font-size:17px;color:#164d40}
+#road .bClock{font-variant-numeric:tabular-nums}
+#road.menu12 .ingredients{margin:9px 0}
+#road.menu12 article .ingredients button[data-r]{display:grid;justify-items:center;gap:3px;margin:1px;padding:4px;min-width:0;font-size:13px;line-height:1.3;background:#fff6df;color:#33291c;border:1px solid #bfa77c;border-radius:5px;outline:none;text-shadow:none}
+#road.menu12 .ingredients button b{color:#205446}
+#road.menu12 .ingredients button:not(.on) b{color:#912d22}
+#road:is(.menu7,.menu12) .ingredients :is(.lsIcon,.gem,.soulIcon){width:40px;height:40px}
+#road .soulIcon{display:inline-block;flex:none;background-size:400% 100%;background-repeat:no-repeat;vertical-align:middle}
+#road article :is(.ingredients,.bSoul) .duelFace{width:40px;height:40px;aspect-ratio:1;margin:0;display:inline-block;vertical-align:middle}
+#road .bSoul{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0;font-size:14px;color:#205446}
+#road .bSoul .soulIcon{width:34px;height:34px}
+#road .bBar{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;margin:6px 4px;font-size:14px;color:#302616}
+#road .bBar progress{width:100%}
+#road .bBar b{font-variant-numeric:tabular-nums;color:#164d40}
+#road .bPicks,#road .bLines{display:grid;gap:5px;margin:7px 0}
+#road .bPicks{grid-template-columns:repeat(3,minmax(0,1fr))}
+#road .bLines{grid-template-columns:repeat(4,minmax(0,1fr))}
+#road article .bPicks button[data-r],#road article .bLines :is(button[data-r],span){display:grid;justify-items:center;align-content:center;gap:2px;margin:0;min-width:0;min-height:48px;padding:5px 3px;font-size:14px;line-height:1.25;text-align:center;color:#33291c;background:#fff6df;border:1px solid #bfa77c;border-radius:5px;outline:none;text-shadow:none}
+#road article .bPicks b{color:#205446}
+#road article .bLines small{margin:0;font-size:12px;color:#75562d}
+#road article .bLines span{color:#8b7b62;background:#efe5cd;border-style:dashed}
+#road article .bLines button.on[data-r]{background:#264d43;color:#fff2cd}
+#road article .bLines button.on small{color:#e2c380}
+#road .bName{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin:8px 0}
+#road .bName input{min-width:0;min-height:44px;padding:4px 10px;font:16px var(--script);color:#302616;background:#fffaf0;border:1px solid #a48251;border-radius:5px;user-select:text;-webkit-user-select:text}
+#road .bBook{margin:4px;font-size:14px;color:#302616}
+#road .bBook b{color:#753c22}
+#road .bRename summary{min-height:44px;line-height:44px;font-size:14px;color:#75562d}
