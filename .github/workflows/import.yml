@@ -1,0 +1,25 @@
+name: Import Linh Son snapshot
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          test ! -e index.html || exit 0
+          curl -fsSL --retry 3 https://github.com/minhanh1413/LinhSon-Game/releases/download/source-snapshot/LinhSon.bundle -o /tmp/game.bundle
+          echo 'bbde966b9fb9cbd33cdd73feb5ef10d4ed6c064d5ca516827445fca08c0c0a09  /tmp/game.bundle' | sha256sum -c -
+          git fetch /tmp/game.bundle refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = f5d045ad1e6de2281eb8ba463e4e669730441e64
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --allow-unrelated-histories FETCH_HEAD -m 'Import Linh Sơn game'
+          git push origin HEAD:main
