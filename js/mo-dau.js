@@ -5,11 +5,10 @@ window.LinhMoDau=(()=>{
  const list=window.MoDauChieu,W=360,H=640,GROUND=418,HERO=78,FOE=262
  const base='assets/sprites/',slots=()=>window.LinhSlots
  const file=name=>name.startsWith('moi/')?slots()?.url(name.slice(4))||base+name+'.webp':base+name+'.webp'
- const kinds=['throw','slam','sweep','power']
  const swordAt=k=>[(k-1)%3,Math.floor((k-1)/3)]
  const urls=()=>[...new Set([...list.relics.flatMap(r=>[r.before,r.sheet,r.after]),...list.grand.map(r=>r.sheet),
   'swords','van-arts2','idle-qi','van-rare','relic-10','vandao/rage-loop','vandao/demon-blade','vandao/mask-break','vandao/spirit-dispel',
-  'moi/hero-strike-r4','moi/hero-rest-r4','moi/md-nen-xa','moi/md-nen-gan','moi/md-ma-ton','moi/hero-md-thi-trien','moi/hero-md-nga','moi/md-binh','moi/hero-md-tinh','moi/mob-shadow','moi/mob-warlock','moi/mob-golem','moi/lose-ink','moi/rise-break','moi/rise-gather','moi/map-01',
+  'moi/hv-r4-chuong3','moi/hv-r4-dung','moi/md-nen-xa','moi/md-nen-gan','moi/md-ma-ton','moi/hero-md-thi-trien','moi/hero-md-nga','moi/md-binh','moi/hero-md-tinh','moi/mob-shadow','moi/mob-warlock','moi/mob-golem','moi/lose-ink','moi/rise-break','moi/rise-gather','moi/map-01',
   ...list.puppets.map(i=>'design/puppets/puppet-0'+i)].filter(Boolean).map(file))]
  const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
  function play(done,{root=document.getElementById('road')?.parentNode||document.body,still=matchMedia('(prefers-reduced-motion: reduce)').matches}={}){
@@ -20,7 +19,7 @@ window.LinhMoDau=(()=>{
    const node=document.createElement('section')
    node.className='moDau'
    node.setAttribute('aria-label','Màn mở đầu')
-   node.innerHTML='<canvas width="720" height="1280"></canvas><button class="mdSkip">Bỏ qua</button>'
+   node.innerHTML='<canvas width="'+360*(window.LinhNet||2)+'" height="'+640*(window.LinhNet||2)+'"></canvas><button class="mdSkip">Bỏ qua</button>'
    root.append(node)
    const canvas=node.querySelector('canvas'),c=canvas.getContext('2d')
    const img=name=>window.LinhLoad.image(file(name))
@@ -41,7 +40,7 @@ window.LinhMoDau=(()=>{
    }
    const add=(dur,draw,front=true)=>fx.push({start:t,dur,draw,front})
    const run=(name,x,y,size,dur,o={})=>add(dur,u=>cell(name,o.cols||4,o.rows||4,Math.min((o.to??15),(o.from||0)+Math.floor(u*((o.to??15)-(o.from||0)+1))),x,y,size,.5,o.ay??.5,1,o.angle||0),o.front!==false)
-   function strike(kind){hero.mode='strike';hero.row=kinds.indexOf(kind);hero.at=t}
+   function strike(){hero.mode='strike';hero.at=t}
    function quake(n){shake=Math.max(shake,still?0:n)}
    const say=(text,dur=2.6)=>line={text,start:t,dur}
    const call=(text,dur=.8,big=false)=>title={text,start:t,dur,big}
@@ -64,7 +63,7 @@ window.LinhMoDau=(()=>{
     add(.7,u=>cell('moi/lose-ink',8,2,15-Math.floor(u*16),FOE,GROUND-70,300))})
    for(let i=0;i<12;i++)at(.9+i*.13,()=>spawn(['mob-shadow','mob-warlock','mob-golem'][i%3],374+i%4*14,GROUND-24+i%4*14))
    // 2. Linh Bạo mở màn, phi kiếm và khôi lỗi ra cùng lúc
-   at(2.2,()=>{strike('power');cue('cast')})
+   at(2.2,()=>{strike();cue('cast')})
    at(2.42,()=>add(.24,u=>cell('idle-qi',6,6,Math.min(5,Math.floor(u*6)),HERO+34+u*130,GROUND-58,100)))
    at(2.66,()=>{for(const x of [160,226,296])run('idle-qi',x,GROUND+4,240,.5,{cols:6,rows:6,from:18,to:23,ay:.72});sweep(9);quake(12);cue('boom')})
    at(2.5,()=>{cue('steel');list.swords.forEach((k,i)=>swords.push({k,i,born:t+i*.03,shots:[]}))
@@ -168,19 +167,19 @@ window.LinhMoDau=(()=>{
    }
    function shadow(x,y,w){c.fillStyle='#0a121266';c.beginPath();c.ellipse(x,y,w,w*.22,0,0,7);c.fill()}
    function drawHero(){
-    const age=t-hero.at,person=(name,cols,rows,i,y=0)=>cell('moi/'+name,cols,rows,i,HERO,GROUND+y,128,.5,221/256)
+    const age=t-hero.at,person=(name,n,i,y=0)=>LinhNguoi.draw(c,name,n,i,HERO,GROUND+y,128)
     if(hero.mode!=='fall')shadow(HERO,GROUND+1,24)
-    if(hero.mode==='strike'&&age<.62)person('hero-strike-r4',8,4,hero.row*8+Math.min(7,Math.floor(age/.075)))
+    if(hero.mode==='strike'&&age<.72)person('hv-r4-chuong3',24,age<.22?Math.floor(age/.22*13):Math.min(23,13+Math.floor((age-.22)*22)))
     // Nâng tay rồi giữ thế ngự bảo cho tới khi đẩy cả hai tay ra.
-    else if(hero.mode==='cast')person('hero-md-thi-trien',8,2,age<.5?Math.floor(age*10):5+Math.floor((age-.5)*7)%4)
-    else if(hero.mode==='push'&&age<1.7)person('hero-md-thi-trien',8,2,age<.12?9:age<1.2?10+Math.floor(age*8)%3:Math.min(15,13+Math.floor((age-1.2)*6)))
+    else if(hero.mode==='cast')person('hero-md-thi-trien',16,age<.5?Math.floor(age*10):5+Math.floor((age-.5)*7)%4)
+    else if(hero.mode==='push'&&age<1.7)person('hero-md-thi-trien',16,age<.12?9:age<1.2?10+Math.floor(age*8)%3:Math.min(15,13+Math.floor((age-1.2)*6)))
     else if(hero.mode==='fall'){
      // Trúng đòn, khuỵu, ngã, tan thành mực, chỉ còn đốm hồn bay lên.
      const i=age<1.8?Math.floor(age*7.3):13+Math.floor(age*7)%3
      const rise=Math.max(0,age-1.6)*46
      if(age>1.4){const y=GROUND-36-rise,g=c.createRadialGradient(HERO,y,2,HERO,y,46);g.addColorStop(0,'#8ff5c4aa');g.addColorStop(1,'#8ff5c400');c.fillStyle=g;c.fillRect(HERO-46,y-46,92,92)}
-     person('hero-md-nga',8,2,Math.min(15,i),-rise)
-    }else person('hero-rest-r4',8,2,Math.floor(t*6.25)%8)
+     person('hero-md-nga',16,Math.min(15,i),-rise)
+    }else person('hv-r4-dung',16,Math.floor(t*10)%16)
    }
    function drawSwords(){
     for(const s of swords){
@@ -247,7 +246,7 @@ window.LinhMoDau=(()=>{
     const v=u-2.4
     if(!woke){woke=true;line=null;cue('bell');title={text:'Luyện Khí tầng 1',start:t+.5,dur:2.4,big:true}}
     const bg=img('moi/map-01');if(bg.naturalWidth)c.drawImage(bg,0,0,W,H)
-    shadow(W/2,GROUND+1,24);cell('moi/hero-md-tinh',8,2,Math.max(0,Math.min(15,Math.floor((v-.4)*7.5))),W/2,GROUND,128,.5,221/256)
+    shadow(W/2,GROUND+1,24);LinhNguoi.draw(c,'hero-md-tinh',16,Math.max(0,Math.min(15,Math.floor((v-.4)*7.5))),W/2,GROUND,128)
     c.fillStyle='rgba(246,250,240,'+Math.max(0,1-v*1.5)+')';c.fillRect(0,0,W,H)
     letters()
     if(v>3)finish()
@@ -256,7 +255,7 @@ window.LinhMoDau=(()=>{
     t+=dt
     for(let k=0;k<events.length;)if(events[k].time<=t){const [e]=events.splice(k,1);e.fn();k=0}else k++
     shake=Math.max(0,shake-dt*26);flash=Math.max(0,flash-dt*2.2);dark+=(1-dark)*Math.min(1,dt*.6)
-    c.setTransform(2,0,0,2,0,0)
+    c.setTransform(window.LinhNet||2,0,0,window.LinhNet||2,0,0)
     if(scene==='war'){
      war()
      // Cảnh nhỏ để lát nữa chiếu ngược.

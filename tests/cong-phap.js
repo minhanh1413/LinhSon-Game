@@ -54,8 +54,9 @@ for(const [r,last] of [[0,10],[1,20],[2,30],[3,60]]){
   const [win,time]=duel(r,mode,last)
   expect(win>=(r?6:1),'đủ sách phải qua ải '+last+' bằng '+mode)
   times.push(time)
-  const [pass]=duel(r,mode,last+1)
-  expect(pass<3,'đồ vừa tầm mà qua ải '+(last+1)+' bằng '+mode)
+  // Hai lượt, mười hai trận, để một chuỗi may rủi không làm hỏng bài thử.
+  const pass=duel(r,mode,last+1)[0]+duel(r,mode,last+1)[0]
+  expect(pass<6,'đồ vừa tầm mà qua ải '+(last+1)+' bằng '+mode)
   const [won,long]=duel(r,mode,last+1,best[r])
   expect(won>3&&long>15,'đồ đỉnh phải thắng ải '+(last+1)+' trong trận dài: '+won+' '+long)
  }

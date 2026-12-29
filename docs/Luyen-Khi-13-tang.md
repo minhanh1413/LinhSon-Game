@@ -54,7 +54,7 @@ Ba nhịp nối nhau, mỗi nhịp 0,83 giây chia tốc đánh, nghỉ quá 1,8
 | Phân tia | 1,2 | tách tia bắn 3 đến 6 địch |
 | Niệm tụ | 1,4 | niệm lâu, dồn một địch, đẩy lùi, quái thường choáng 0,4 giây |
 
-Trong Vấn Đạo cả ba chia 1,2 để trung bình bằng bản cũ. Hình: hàng throw, sweep, power của `hero-strike-rN`; đạn và vụ nổ vẽ bằng `js/don-tay.js`, xem Cong-phap-Bi-tich.md.
+Trong Vấn Đạo cả ba chia 1,2 để trung bình bằng bản cũ. Hình: `hv-rN-chuong1`, `chuong2`, `chuong3`; đạn và vụ nổ vẽ bằng `js/don-tay.js`, xem Cong-phap-Bi-tich.md.
 
 Quái đánh theo cú: thường 0,9 giây, tinh anh 1,1, thủ vệ 1,3. Sát thương mỗi giây không đổi, chỉ dồn vào khung chạm.
 

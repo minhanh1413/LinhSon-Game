@@ -20,6 +20,9 @@ Ryan yêu cầu Gemini vẽ riêng (24/12/2026), gói 26 đến 31. Mỗi loại
 - `phu-bay-1`, `phu-bay-2`: lá phù, mỗi hàng một loại, 4 khung bay rồi 4 khung cháy. `icon-phu`: icon trong túi.
 - `phu-roi-*`: 4×4, khung 0 đến 5 tụ, 6 đến 15 lặp khi rơi. Điểm chạm đất trong ô 512: lửa 484, băng 467, chùy 481.
 - Hình đứng trên đất và quanh người: 4×4, mặt đất ở 440, vẽ qua `scene` và `paintScene`. `loop` là đoạn giữ khi hiệu lực còn.
+- Ryan chốt 29/12/2026: hiệu ứng phải nhỏ, đơn giản, KHÔNG che quái. Vì vậy vệt nổ, sét, trụ đá đều vẽ sau lưng địch (`behind`), nổ dài 0,3 đến 0,7 giây, chỉ dùng vài khung đầu, bỏ khói (`cells` trong `scene`). Đừng thêm cảnh to phủ cả bầy.
+- Cỡ hiện tại: quả rơi 84 (Liên Châu 62, Phần Thiên 50), nổ 104 đến 112 (Liên Châu 84 mỗi quả), sét 132, sét lan 88, trụ Định Thân 84, lửa bám 60 sau và 26 trước. Boss: sét gấp 1,25, trụ 150.
+- Liên Châu nổ ba lần nhỏ ở ba chỗ. Phần Thiên chỉ còn lửa bám từng con. `phu-no-lien-chau`, `phu-phan-thien` không còn dùng.
 - `phu-chay`, `phu-han-bam`, `phu-giap-nut`, `tr-choang`: 8×2, bám trên địch, vẽ trong `ailing`.
 - `kiem-khi`: chỉ dùng hàng 1, vết kiếm chạm. Hàng 0 là vệt chạy theo kiếm, Ryan chê che mất hình thanh kiếm (24/12/2026) nên bỏ. Đừng thêm vệt sau kiếm.
 - Chuông Kim Cang mờ đi sau khi úp xuống để còn thấy động tác bên trong.
@@ -30,11 +33,11 @@ Ryan yêu cầu Gemini vẽ riêng (24/12/2026), gói 26 đến 31. Mỗi loại
 
 ## Ba thế
 
-- Thúc kiếm: `hero-ngu-rN` hàng 0 và 1, đứng thẳng, chỉ kiếm quyết, tối đa một lần mỗi 1,15 giây.
-- Ném phù: `hero-ngu-rN` hàng 2 và 3, rút lá phù, vung từ thấp lên trời. Tay không chỉ chen vào sau 0,72 giây.
-- Tay không: `hero-tay-rN`, Linh Chỉ hàng 0, Linh Chưởng hàng 1, Linh Bạo hàng 2 và 3.
+- Thúc kiếm: `hv-rN-kiem`, một tay chỉ kiếm quyết ngang vai, tối đa một lần mỗi 1,15 giây.
+- Ném phù: `hv-rN-phu`, rút lá phù, tung lên trời. Tay không chỉ chen vào sau 0,72 giây.
+- Tay không: `hv-rN-chuong1`, `chuong2`, `chuong3` cho Linh Chỉ, Linh Chưởng, Linh Bạo.
 
-Nhịp từng khung nằm ở `point`, `toss`, `palm` trong motion.js. Chưa tải xong hoặc thiếu file thì dùng tạm hero-strike.
+Nhịp từng khung nằm ở `point`, `toss`, `palm` trong motion.js. Khung và điểm tay ở docs/Nhan-vat.md.
 
 ## Cân bằng đã đo
 

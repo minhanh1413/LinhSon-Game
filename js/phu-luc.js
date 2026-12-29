@@ -44,8 +44,8 @@ const PhuLuc=(()=>{
   s.paper-=n*a;s.cinnabar-=n*b;s.ink-=n*c;s.stock[i]+=10*n
  }
  // Hình riêng của từng loại, tải khi đeo. bay là lá phù, kế đó là hình rơi, hình chạm, hình bám.
- const own=[,['roi-hoa','no-hoa','chay'],['roi-hoa','no-lien-chau','chay'],['kim-cang'],['roi-han','no-han','han-bam'],['roi-kim','no-kim','giap-nut'],
-  ['roi-hoa','no-hoa','phan-thien','chay'],['hoi-xuan'],['thien-loi'],['tat-phong'],['dinh-than']]
+ const own=[,['roi-hoa','no-hoa','chay'],['roi-hoa','no-hoa','chay'],['kim-cang'],['roi-han','no-han','han-bam'],['roi-kim','no-kim','giap-nut'],
+  ['roi-hoa','chay'],['hoi-xuan'],['thien-loi'],['tat-phong'],['dinh-than']]
  const paper=i=>'phu-bay-'+(i<6?1:2)
  const art=i=>[paper(i),...own[i].map(n=>'phu-'+n)]
  const price=i=>list[i].cost.map((n,k)=>n?n+' '+['giấy','chu sa','mực'][k]:'').filter(Boolean).join(' · ')

@@ -23,7 +23,7 @@ function canhXem({btn,fmt,icon,charm,dot,root}){
  const hero=v=>'<div class="cMinh'+(v.hp/v.max<.3?' gap':'')+'"><div class="cMat"><i class="portrait"></i></div><b>Khí huyết</b>'+(v.block?'<small>Chắn '+v.block+'%</small>':'')+bar(v.hp,v.max,fmt(v.hp)+' / '+fmt(v.max)+(v.giap?' <em>+'+fmt(Math.ceil(v.giap))+'</em>':'')).replace('</u>','</u>'+(v.giap?'<u class="cGiap" style="width:'+(100*Math.min(1,v.giap/v.max)).toFixed(1)+'%"></u>':''))+'</div>'
 
  // Thần thức: nhân vật ở giữa, năm món mang theo xếp quanh. Ô `trong` là đang bỏ phí.
- const spirit=(list,used,limit,swap='')=>'<div class="spiritSheet cVong"><div class="cDai"></div><div class="cNguoi"></div>'+
+ const spirit=(list,used,limit,swap='')=>'<div class="spiritSheet cVong"><div class="cDai"></div><canvas class="cThien" width="512" height="512"></canvas>'+
   list.map((v,i)=>v?cls(btn(v.cmd,'<span class="cO">'+icon(v.icon)+'</span><em>'+v.fee+'</em><b>'+v.name+'</b><small>'+v.note+'</small>'),'cMon m'+i+(v.empty?' trong':'')):'').join('')+
   '<div class="cSuc"><span>Đang dùng '+used+' / '+limit+' · Còn '+(limit-used)+'</span>'+bar(used,limit)+swap+'</div></div>'
 

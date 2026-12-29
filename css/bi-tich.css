@@ -41,7 +41,7 @@
 #road article .cpBag button[data-r]{position:relative;margin:0;padding:3px;min-width:0;border:2px solid var(--tone)!important;border-radius:9px;background:#fffaeb!important}
 #road article .cpBag button.on[data-r]{outline:2px solid #25584a;outline-offset:1px;border-radius:9px}
 #road .cpBag em{position:absolute;right:0;bottom:0;min-width:22px;padding:1px 5px;border-radius:7px 0;background:var(--tone);color:#fff;font:700 13px/17px var(--script)}
-#road .sachCard .cover{width:62px;grid-row:1}
+#road .sachCard .cover{width:62px;grid-row:1}#road .sachCard>small{grid-column:1/-1}
 #road .sachCard .cover.plain{width:40px;margin:4px 10px}
 #road .cpScene .cpSlot{width:100%!important;aspect-ratio:auto!important;min-height:92px;margin:6px 0!important;background:#fffaeb!important}
 #road .cpScene .cpSlot span{font-size:12px}

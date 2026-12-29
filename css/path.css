@@ -33,7 +33,6 @@
 #road .roadFX em{width:200px;height:200px;background:url(../assets/sprites/world_fx.webp) 0 100%/800% 600%;animation:sparks7 .75s .35s steps(8) both}
 #road .roadFX i{animation:item7 1.3s both}
 #road .roadFX.pull div,#road .roadFX.craft div{background:url(../assets/sprites/items.webp) 20% 0/600% 400%;animation:scroll7 1s both}
-#road .roadFX.rise div{background:url(../assets/sprites/meditate.webp) 0 66.666%/800% 400%;animation:sparks7 1s steps(8)}
 #road .roadFX.use div{background:url(../assets/sprites/tigers.webp) 0 0/600% 600%;animation:assemble7 1s steps(6)}
 @keyframes brew7{0%{background-position:0 0}15%{background-position:33.33% 0}30%{background-position:66.66% 0}40%{background-position:100% 0}50%{background-position:0 33.33%}60%{background-position:33.33% 33.33%}70%{background-position:66.66% 33.33%}80%{background-position:100% 33.33%}90%{background-position:0 66.66%}100%{background-position:33.33% 66.66%}}
 @keyframes smith7{to{background-position-x:-576px}}
@@ -47,7 +46,7 @@
 #road{--ink:#243f38;--seal:#983d2d;--paper:#fff9e9;--jade:#226958}
 #road .rh{padding:calc(12px + env(safe-area-inset-top)) 4% 28px;background:linear-gradient(#fcf8eb 10%,#faf6eacc 60%,transparent);text-align:left}
 #road .profile{display:flex;align-items:center;gap:8px}
-#road .profile i{background:url(../assets/frames/hero/01-01.webp) center 45%/132% no-repeat,#e6e4d4;border:2px solid #44695b;border-radius:50%;width:48px;height:48px;box-shadow:0 0 0 2px #fcf5e5,0 0 0 3px #768477}
+#road .profile i{background:#e6e4d4;border:2px solid #44695b;border-radius:50%;width:48px;height:48px;box-shadow:0 0 0 2px #fcf5e5,0 0 0 3px #768477}
 #road .profile small{font:12px var(--script);margin:1px 0}
 #road .profile progress{display:block;height:7px;width:26cqw}
 #road .rh button,#road .rail button,#road .ra button:not(.on){background:none;border:0;display:flex;align-items:center;gap:4px;padding:4px}
@@ -202,8 +201,7 @@
 #road article .formation{position:relative;height:clamp(150px,26dvh,225px);margin:-12px -4% 0;background:linear-gradient(#f6f2dd30,#f6f2dd55 70%,#f6f2dd),url(../assets/sprites/retreat.jpg) center 57%/cover;isolation:isolate}
 #road .formation:before{content:'';position:absolute;inset:21% 12% 23%;border-radius:50%;border:3px double #947a45aa;outline:1px dashed #fff6dc;outline-offset:4px;background:radial-gradient(#fff6dc9e,transparent)}
 #road .formation small{position:absolute;bottom:0;width:100%;text-align:center;color:#233e34;text-shadow:0 0 5px white}
-#road .adept{position:absolute;left:50%;top:47%;width:100px;height:100px;transform:translate(-50%,-50%);background:url(../assets/sprites/idle-adept.webp) 0 -1400px/600px 1600px;animation:adeptIdle 1.45s steps(6) infinite}
-@keyframes adeptIdle{to{background-position-x:-600px}}
+#road .adept{position:absolute;left:50%;top:47%;width:100px;height:100px;transform:translate(-50%,-50%);background:0 0/400% 400% no-repeat}
 #road.menu8 article .formation button.flying{position:absolute;left:0;top:0;offset-path:ellipse(37% 28% at 50% 48%);offset-rotate:0deg;animation:swordCircle 10s linear var(--phase) infinite;min-width:44px;min-height:44px;padding:0;margin:0;background:none;border:none;filter:drop-shadow(0 2px 2px #1e423f99);z-index:1}
 #road .flying i{transform:rotate(25deg) scale(1.35)}
 @keyframes swordCircle{to{offset-distance:100%}}
@@ -313,7 +311,7 @@
 #road{--dock:calc(72px + env(safe-area-inset-bottom));--top:env(safe-area-inset-top,0px);overflow:hidden}
 #road .rh{inset:var(--top) auto auto 3%;padding:6px 0 0;display:grid;background:none;justify-items:start}
 #road .rh button{padding:0;min-height:44px;text-align:left;gap:8px;font-size:15px}
-#road .portrait{background:url(../assets/frames/hero/01-01.webp) center 45%/132% no-repeat,#f6f0dd}
+#road .portrait{background:center/cover no-repeat #f6f0dd}
 #road .rh .portrait{width:44px;height:44px;border:2px solid #335444;box-shadow:0 0 0 1px #bd9b62;border-radius:50%}
 #road .rh small{display:block;font:700 12px var(--script);color:#8f402c;margin:0}
 #road .rh [data-r=preset]{font-size:12px;min-height:44px;padding-inline:10px;background:linear-gradient(transparent 16%,#f3ebd9 16% 82%,transparent 82%)}
@@ -409,7 +407,6 @@
  #road .cultivate{min-height:34px}
  #road .guide{bottom:calc(var(--dock) + 42px)}
 }
-#road.menu8 .adept{animation:none;background-size:400% 400%;background-position:0 0}
 #road .loadout>.rankChoice{gap:3px;padding:0 3px}
 #road .loadout>.rankChoice button{min-height:44px;background:#fff7de;border:1px solid #a99367;border-radius:9px;padding:0;font-weight:bold}
 #road .loadout>.rankChoice button.on{background:#22584b;color:#ffefbf;border-color:#dcb960}

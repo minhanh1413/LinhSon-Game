@@ -37,9 +37,15 @@
   }).join('')+'}'
  }
  const present=Object.keys(sheets).filter(has)
+ // The hero wherever css draws him: face, standing, seated, and the two palms shown at level-up.
+ const heroes=()=>[0,1,2,3,4].map(r=>{
+  const on='#realm #road.ao'+r+' ',bg=n=>'{background-image:url('+url(n)+')}'
+  return (has('mat-r'+r)?on+'.portrait'+bg('mat-r'+r):'')+(has('hv-r'+r+'-dung')?on+':is(.cNguoi,.cDung)'+bg('hv-r'+r+'-dung'):'')
+ }).join('')+
+  [['chuong2',4],['chuong3',6]].filter(([n])=>has('hv-r0-'+n)).map(([n,cols])=>'#road .stepUp .heroPose.'+n+'{background-image:url('+url('hv-r0-'+n)+');background-size:'+cols*100+'% 400%;animation:grid'+cols+'x4 1.2s steps(1) infinite}').join('')
  if(files.size&&document.head){
   const style=document.createElement('style')
-  style.textContent=steps(8,2)+steps(4,4)+steps(4,2)+'@keyframes artTurn{from{opacity:0}to{opacity:1}}'+
+  style.textContent=steps(8,2)+steps(4,4)+steps(4,2)+steps(6,4)+heroes()+'@keyframes artTurn{from{opacity:0}to{opacity:1}}'+
    ['now','next'].map((n,i)=>has('realm-seal-'+n)?'#road .risePanel>strong span'+(i?':nth-child(3)':'')+'{background-image:url('+url('realm-seal-'+n)+')}':'').join('')+
    '.newArt{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background-repeat:no-repeat}'+
    (has('linh-nang-dong')?'#road .gPouch i.bagArt{background-image:url('+url('linh-nang-dong')+')}':'')+

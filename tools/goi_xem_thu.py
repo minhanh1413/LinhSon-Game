@@ -12,12 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "xem-thu-san.html"
 # Ảnh trong thư mục sprites gốc mà sân đấu có vẽ. Thiếu ảnh nào trang vẫn chạy, chỉ hụt hình đó.
 LOOSE = """van-pass van-dev van-fx van-rare van-loot van-foes van-arts0 van-arts1 van-arts2 van-arts3
-van-rank2a van-rank3a idle-qi swords spirits demons dolls tigers lords world_fx items battle_fx shrine
-meditate ui_skills ui_artifacts fx_paper beasts spirits2""".split()
+idle-qi swords spirits demons dolls tigers lords world_fx items battle_fx shrine
+ui_skills ui_artifacts fx_paper beasts spirits2""".split()
 KEEP = [
     r"assets/sprites/vandao/(?!vd-(nodes|portraits|route))",
-    r"assets/sprites/motion/(motion-fx|sword-r[234]-g[123])\.",
-    r"assets/sprites/moi/(map|mob|bao|bo-|pt-|th-|la-|hn-|ph-|mc-|md-ma-ton|lose-ink|hero-(?!(strike|ngu|tay)-r[01]|rest-r0)|ch-|dt-|(tc|kd|na|ht)-|linh-khi|thu|phu-|kiem-khi|tr-choang)",
+    r"assets/sprites/motion/(motion-fx)\.",
+    r"assets/sprites/moi/(map|mob|bao|bo-|pt-|th-|la-|hn-|ph-|mc-|md-ma-ton|lose-ink|hero-|hv-r[1-4]|mat-|ch-|dt-|(tc|kd|na|ht)-|linh-khi|thu|phu-|kiem-khi|tr-choang)",
     r"assets/sprites/relic-(01|02|03|07|08|09|12|13)\.webp",
     r"assets/sprites/retreat\.jpg",
     r"assets/sprites/forge/forge-(pedestal|relics)\.",

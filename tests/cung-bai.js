@@ -1,22 +1,24 @@
 // Người cúng ở Lư hương: đủ số người, tự tan hết, bấm dồn không giật khung, thiếu hình vẫn chạy.
 globalThis.window=globalThis
+load('js/nhan-vat.js')
 load('js/cung-bai.js')
 const check=(ok,why)=>{if(!ok)throw Error(why)}
-const {cast,own,borrowed,span,at,MAX}=CungBai
+const {cast,own,span,at,MAX}=CungBai
 check(cast.length===MAX&&MAX===10,'mười người')
-for(const [set,from,to] of [[own,0,31],[borrowed,0,7]])for(const v of cast){
+for(const [set,from,to] of [[own,0,31]])for(const v of cast){
  const list=set[v.kind]
  check(list?.every(([i,ms])=>i>=from&&i<=to&&ms>0),'khung '+v.kind)
  check(at(list,0)===list[0][0]&&at(list,span(list)+1)===list[list.length-1][0],'đầu cuối '+v.kind)
 }
 let drawn=0
 const ctx={canvas:{},clearRect(){drawn=0},save(){},restore(){},translate(){},scale(){},beginPath(){},ellipse(x,y){check(x>0&&x<382&&y>0&&y<=202,'đứng ngoài khung')},fill(){},
- drawImage(img,x,y,w,h,...to){check(x>=0&&y>=0&&x+w<=img.w&&y+h<=img.h&&to.every(Number.isFinite),'cắt sai ô '+img.src);if(img.src.includes('hero'))drawn++}}
-const size={'hero-vai':[2048,1024],'hero-rest':[2048,512],'khoi':[2048,512],'motion-fx':[1024,512]}
-window.LinhLoad={image:src=>{const [w,h]=size[Object.keys(size).find(k=>src.includes(k))];return {src,w,h,naturalWidth:w}}}
+ drawImage(img,x,y,w,h,...to){check(x>=0&&y>=0&&x+w<=img.w&&y+h<=img.h&&to.every(Number.isFinite),'cắt sai ô '+img.src);if(/hero|hv-/.test(img.src))drawn++}}
+const size={'hero-vai':[2048,1024],'hv-':[2048,2048],'khoi':[2048,512],'motion-fx':[1024,512]}
+window.LinhLoad={image:src=>{const [w,h]=size[Object.keys(size).find(k=>src.includes(k))];return {src,w,h,naturalWidth:w,naturalHeight:h}}}
 for(const full of [false,true]){
  let still=false
- const slots={has:n=>full||n.startsWith('hero-rest'),url:n=>n}
+ const slots={has:n=>full||n.startsWith('hv-'),url:n=>n}
+ window.LinhSlots=slots
  const make=()=>cungBai({slots,rank:()=>2,still:()=>still})
  const peak=(folk,from,to)=>{let most=0;for(let t=from;t<to;t+=.02){folk.paint(ctx,382,218,t);most=Math.max(most,drawn)}return most}
  let folk=make()

@@ -21,24 +21,15 @@ window.RealmArt=(()=>{
   return {row:group<0?row:arrays[group][move],path,kind:k-1,group}
  }
  const spell=(id,turn)=>8+(id===2?2:0)+turn%2
- const sets=new Map(),fx=[]
+ const fx=[]
  function image(file){
   if(window.LinhLoad)return window.LinhLoad.image('assets/sprites/van-'+file+'.webp')
   const img=new Image()
   img.src='assets/sprites/van-'+file+'.webp'
   return img
  }
- function load(rank){
-  rank=Math.min(3,rank) // legacy fallback only
-  if(!sets.has(rank)){
-   // The road only shows the resting row; the other poses live in b, c and d.
-   const sheets=(window.realmPreview?['a','b','c','d']:['a']).map(key=>image('rank'+rank+key))
-   sets.set(rank,sheets)
-   if(sets.size>2&&!window.realmPreview)sets.delete(sets.keys().next().value)
-  }
-  if(!fx.length)for(let i=0;i<4;i++)fx.push(image('arts'+i))
-  return sets.get(rank)
- }
+ // The four sheets of ink effects. The people are drawn by js/nhan-vat.js.
+ function load(){if(!fx.length)for(let i=0;i<4;i++)fx.push(image('arts'+i))}
  function draw(ctx,img,row,frame,x,y,w,flip){
   if(!img?.naturalWidth)return false
   ctx.save()
@@ -51,14 +42,6 @@ window.RealmArt=(()=>{
  function effect(ctx,id,u,x,y,w,flip=false){
   if(u<0||u>=1)return
   draw(ctx,fx[id>>2],id,Math.floor(u*4),x,y,w,flip)
- }
- function body(ctx,rank,row,u,x,y,size,flip=false,still=false){
-  const sheets=load(rank)
-  const idle=row===0
-  const index=idle?(still?0:Math.floor(u*4)%4):u<.18?0:u<.41?1:u<.77?2:3
-  const img=sheets[row>>2]
-  if(!img?.naturalWidth)return draw(ctx,sheets[0],0,0,x,y,size,flip)
-  return draw(ctx,img,row,index,x,y,size,flip)
  }
  // A cast owns the body until it finishes. A charm can interrupt a sword,
  // while later blades still fire independently and never restart the pose.
@@ -87,16 +70,8 @@ window.RealmArt=(()=>{
     return move.path
    },
    charm(time,id){start(time,spell(id,turn('spell'+id)),3,.56,id===2?10:9)},
-   current(time){return pose&&time>=pose.start&&time<pose.start+pose.duration?pose:null},
-   paint(ctx,rank,time,x,y,size,flip,still){
-    const p=this.current(time),u=p?(time-p.start)/p.duration:time/1.65
-    const yy=y-(rank>=2?size*.09:0)
-    if(p?.group>=0&&!still)effect(ctx,15,u,x,yy+size*.12,size*(.85+p.group*.11),flip)
-    const drawn=body(ctx,rank,p?.row||0,u,x,yy,size,flip,still)
-    if(p?.priority===3&&u<.48)effect(ctx,p.kind,u/.48,x+(flip?-1:1)*size*.31,yy-size*.05,size*.42,flip)
-    return drawn
-   }
+   current(time){return pose&&time>=pose.start&&time<pose.start+pose.duration?pose:null}
   }
  }
- return {ranks,weapons,poses,strike,spell,load,body,effect,controller}
+ return {ranks,weapons,poses,strike,spell,load,effect,controller}
 })()

@@ -74,7 +74,10 @@ addEventListener('DOMContentLoaded',()=>{
  root.id='road';document.getElementById('realm').append(root)
  root.innerHTML='<canvas width="720" height="1280"></canvas><div class="rh"></div><div class="skHang2"></div><div class="skGap"></div><div class="summit"></div><div class="gIdle"></div><div class="ra"></div><div class="loadout"></div><div class="resources"></div><div class="guide"></div><div class="duelHud"></div><div class="hieuLuc"></div><div class="hieuDich"></div><div class="status" role="status"></div><footer></footer><article hidden></article><output aria-live="polite"></output>'
  const el=q=>root.querySelector(q),canvas=el('canvas'),c=window.giuHinh?.boc(canvas.getContext('2d'))||canvas.getContext('2d'),panel=el('article')
- c.scale(2,2)
+ // 1080 px wide on sharp screens, so the 64-unit hero keeps his ink lines. Battery saving stays at 720.
+ const SHARP=world().low?2:window.LinhNet||2
+ if(SHARP>2){canvas.width=360*SHARP;canvas.height=640*SHARP}
+ c.scale(SHARP,SHARP)
  const btn=(id,label,active=false)=>'<button data-r="'+id+'" class="'+(active?'on':'')+'">'+label+'</button>'
  const names=['Hành trang','Rèn kiếm','Phù lục','Công pháp','Chế khôi','Khí vận','Chiến báo','Luyện bảo','Phi kiếm','Phù lục','Đan phòng','Khôi lỗi','Pháp bảo','Đột phá','Kiếm vừa rèn','Lịch luyện trở về','Hành trình','Lực chiến','Nhân vật','Động phủ','Thiết lập','Lịch luyện','Vấn Đạo','Chiến báo','Vật phẩm','Trang bị','Thần thức','Linh nang','Nghiên cứu','Bí tịch','Linh Thú Viên','Sự kiện']
  const apparel=P.personal?gearView(P.personal,s,btn,P,()=>world().gold):null
@@ -276,7 +279,16 @@ addEventListener('DOMContentLoaded',()=>{
  }
  // A new step of Luyện Khí: stop the fight, show what arrived, let the player take it.
  let gained=null,tierSeen=Steps?.tier(s),tierUp=-9
- const pose=row=>'<i class="heroPose" style="--row:'+row*100/3+'%;background-image:url('+(slots?.url('hero-strike-r0')||'')+')"></i>'
+ const pose=act=>'<i class="heroPose '+act+'"></i>'
+ // The qi drawn in at the character sheet takes the colours of the spirit root in turn.
+ // Each element holds for four seconds, the last one melting into the next.
+ const rootColor=()=>{
+  const el=s.root?.el
+  if(!el?.length||!Can)return ''
+  const at=t/4,i=Math.floor(at),u=Math.max(0,(at-i)*4-3)
+  const [a,b]=[i,i+1].map(n=>{const v=parseInt(Can.elements[el[n%el.length]].color.slice(1),16);return [v>>16,v>>8&255,v&255]})
+  return 'rgb('+a.map((v,k)=>Math.round(v+(b[k]-v)*u))+')'
+ }
  let learnAt=0
  function advance(){
   if(t>learnAt&&!duel&&!test&&!editing&&!busy&&!gained&&!window.LinhLoad?.busy&&unlocked('phu')){
@@ -560,7 +572,7 @@ addEventListener('DOMContentLoaded',()=>{
   const than=when('tab26',btn('tab26',hIcon(15)+'<span>Thần thức</span><progress max="'+P.cap()+'" value="'+P.cost(a)+'"></progress><b>'+P.cost(a)+'/'+P.cap()+' ›</b>').replace('class="','class="hThan '))
   let main
   if(!profilePage){
-   main=title+than+'<div class="hScene" data-pending="'+packKey()+'"><div>'+[0,1,2,3].map(slot).join('')+'</div><div class="hStand">'+hFx(1)+'<canvas width="256" height="256" aria-hidden="true"></canvas></div><div>'+[4,5,6,7].map(slot).join('')+'</div></div>'+
+   main=title+than+'<div class="hScene" data-pending="'+packKey()+'"><div>'+[0,1,2,3].map(slot).join('')+'</div><div class="hStand">'+hFx(1)+'<canvas width="512" height="512" aria-hidden="true"></canvas></div><div>'+[4,5,6,7].map(slot).join('')+'</div></div>'+
     btn('profile:1',stats([2,0,1,9]))
   }else if(profilePage===3){
    main=title+Sach.circle()+hActions(btn('tab3','Đổi công pháp',true))
@@ -790,7 +802,7 @@ addEventListener('DOMContentLoaded',()=>{
   const short=next?Math.max(1,Math.ceil((v.tier+1)*100/parts)-s.xp):0
   const gateItem=i?btn('formula:'+i,pillIcon(i,48)+'<span>'+C.names[i]+'</span><b>'+p.pills[i]+'/1</b>'+caveArt('rooms/dot-pha/check-'+(p.pills[i]?'ok':'missing'),'check18'),!!p.pills[i]):''
   return '<div class="risePanel"><strong><span>'+v.name+'</span>'+(i?caveArt('rooms/dot-pha/transition-arrow')+'<span>'+target+'</span>':'')+'</strong>'+
-   '<div class="riseRing" style="--fill:'+s.xp+'%;--step:'+360/parts+'deg">'+btn('formula:'+Math.max(0,exp),'<img alt="" src="assets/frames/hero/01-01.webp"><b>Tu vi '+s.xp+'/100</b>')+'</div>'+
+   '<div class="riseRing" style="--fill:'+s.xp+'%;--step:'+360/parts+'deg">'+btn('formula:'+Math.max(0,exp),'<i class="portrait"></i><b>Tu vi '+s.xp+'/100</b>')+'</div>'+
    (short&&s.xp<100?'<p class="riseNext">Tầng kế: <b>'+next.name+'</b><br>còn '+short+' tu vi</p>':'')+
    (i?'<div class="riseNeeds">'+(needMap?btn('tab21','Mở bản đồ '+(s.stage+1)+'/6 ›'):'')+(needBoss()?btn('boss','Vấn Đạo ải '+s.bossCleared+'/'+needBoss()+' ›'):'')+gateItem+'</div><div class="pillButtons">'+
     (canRise()?btn('rise','Đột phá '+target,true):needMap?btn('tab21','Đi lịch luyện',true):needXP?btn('formula:'+Math.max(0,exp),exp<0?'Luyện đan tu vi':'Dùng đan tu vi',true):needBoss()&&p.pills[i]?btn('boss','Tới Vấn Đạo',true):btn('formula:'+i,'Tìm '+C.names[i],true))+'</div>':
@@ -986,7 +998,7 @@ addEventListener('DOMContentLoaded',()=>{
  page=Math.min(page,pages-1)
  const worn=blades(),inUse=x&&a.ids.includes(x.id),y=worn.find(v=>v.id===compare)||worn[0]
  const carousel=worn.map((v,n)=>`<button class="flying" style="--phase:${-10*n/worn.length}s" data-r="view:${v.id}" aria-label="Phi kiếm ${v.id}">${art('swords',v.k-1,3)}</button>`).join('')
- content='<div class="formation"><div class="adept" style="background-image:url(assets/sprites/van-rank'+Math.min(3,realm())+'a.webp)"></div>'+carousel+'<small>'+(worn.length?'Kéo kiếm xuống túi để tháo':'Kéo kiếm vào trận')+'</small></div>'+
+ content='<div class="formation"><div class="adept cDung"></div>'+carousel+'<small>'+(worn.length?'Kéo kiếm xuống túi để tháo':'Kéo kiếm vào trận')+'</small></div>'+
  '<div class="rack">'+(x?fastActions()+line(x)+btn('equip:'+x.id,inUse?'Tháo':'Trang bị',true)+btn('lock:'+x.id,stateIcon(5)+(x.lock?'Mở khóa':'Khóa'))+
  '<div class="scrapRow"><span>'+(x.lock?'Kiếm đang khóa':P.salvageable(x)?'Phá kiếm lấy lại '+P.refundFor(x)+' khoáng '+grades[x.q]:'Kiếm đang dùng, tháo ra trước')+'</span>'+(P.salvageable(x)?btn('scrap:'+x.id,'Phân giải'):'')+'</div>'+
  (!inUse&&y?'<details '+(compare?'open':'')+'><summary>Đổi với kiếm đang dùng</summary>'+grid(worn.map(v=>sword(v,'compare',v===y)).join(''))+line(y)+btn('swap:'+x.id+':'+y.id,'Thay #'+y.id,true)+'</details>':''):'')+
@@ -1263,7 +1275,7 @@ addEventListener('DOMContentLoaded',()=>{
   retreatUntil=t+3;return
  }
  if(editing&&['boss','preset','test','garden','map'].includes(id))return note('Đóng để về Vấn Đạo')
- if(test&&id==='model'&&Art.ranks[j]){previewRank=j;Art.load(j);motion?.reset();return}
+ if(test&&id==='model'&&Art.ranks[j]){previewRank=j;Art.load(j);window.LinhLoad?.quiet?.(window.LinhNguoi.files(j));motion?.reset();return}
  if(test&&id!=='abort')return note('Kết thúc thí kiếm trước khi đổi cấu hình')
  if(id==='thu')return Vien?.act(arg,other)
  if(id==='kn'&&kn?.open()&&tab===31&&!editing){
@@ -1639,13 +1651,13 @@ addEventListener('DOMContentLoaded',()=>{
  case 'doc':case 'docdu':{
   const ratio=hp/P.stats().hp,ids=id==='doc'?[arg]:BiTich.unread(s).filter(v=>!arg||BiTich.kids[v].set===arg),was=ids.map(v=>BiTich.level(s,v))
   let n=0,last='',lv=0
-  for(const v of ids)while(true){const r=BiTich.read(s,v);if(!r)break;n++;last=v;lv=r;if(id==='doc')break}
+  for(const v of ids)while(true){const f=BiTich.fee(s,v),r=BiTich.read(s,v);if(!r)break;n+=f;last=v;lv=r;if(id==='doc')break}
   if(!n)return note('Chưa đọc được')
   Luat?.dem('hop',n)
   ids.forEach((v,i)=>{if(!was[i]&&BiTich.level(s,v))BiTich.wear(s,a,v)})
   P.fitSets();hp=P.stats().hp*ratio
   bookFx('linh-ngo','tan',BiTich.kids[last].rank);cue('rise')
-  note(n>1?'Đã đọc '+n+' tàn quyển':lv>1?BiTich.kids[last].name+' lên trọng '+lv:'Đã học '+BiTich.kids[last].name);break
+  note(ids.length>1?'Đã đọc '+n+' tàn quyển':lv>1?BiTich.kids[last].name+' lên trọng '+lv:'Đã học '+BiTich.kids[last].name);break
  }
  case 'docbo':case 'hopbo':{
   const ratio=hp/P.stats().hp,r=id==='docbo'?BiTich.readBook(s,arg):+BiTich.bind(s,arg)
@@ -1838,7 +1850,7 @@ addEventListener('DOMContentLoaded',()=>{
   if(!window.LinhLoad)img.src=src
  }
  Art.load(realm())
- for(const file of ['van-pass','van-dev','van-fx','van-rare','van-loot','van-foes','idle-qi','swords','spirits','demons','dolls','tigers','lords','world_fx','items','battle_fx','shrine','meditate','ui_skills','retreat.jpg','ui_artifacts','fx_paper','beasts','spirits2']){const src='assets/sprites/'+file+(file.includes('.')?'':'.webp');loadArt(file,src)}
+ for(const file of ['van-pass','van-dev','van-fx','van-rare','van-loot','van-foes','idle-qi','swords','spirits','demons','dolls','tigers','lords','world_fx','items','battle_fx','shrine','ui_skills','retreat.jpg','ui_artifacts','fx_paper','beasts','spirits2']){const src='assets/sprites/'+file+(file.includes('.')?'':'.webp');loadArt(file,src)}
  for(const [name,src] of slots?.canvas||[])loadArt(name,src)
  loadArt('bond-icon','assets/sprites/design/sprites/icon-sword.webp')
  // Four foes per map: three common and one elite. Numbers are the original ink set,
@@ -2017,7 +2029,7 @@ addEventListener('DOMContentLoaded',()=>{
  // Sáu bộ công pháp: Chân ý và skill bị động có hình, ở js/bo-tran.js.
  const place=()=>{const p=motion?.sample(t,limit(),reduced.matches);return {x:p?.x??70,y:p?p.y-31:356,ground:p?.ground??387}}
  const bo=typeof boTran==='undefined'?null:boTran(P,{ctx:c,slots,strike:bondStrike,hit:(...v)=>hit(...v),land:v=>land(v),cue,at,feet:m=>sole(m),still:()=>reduced.matches,foes:()=>enemies(),mend,pose:place,
-  say:v=>{if(tab<0)note(v)},armed:()=>blades(duel?.a||build()).length>0,count:()=>blades(duel?.a||build()).length,life:()=>hp/P.stats().hp,swing:path=>motion?.sword(t,0,path),home:x=>{cool[x.id]=t+.3},pet:(id,k,x,y)=>{
+  say:v=>{if(tab<0)note(v)},armed:()=>blades(duel?.a||build()).length>0,count:()=>blades(duel?.a||build()).length,life:()=>hp/P.stats().hp,swing:path=>motion?.sword(t,0,path),shake:force=>{jolt={start:t,force}},home:x=>{cool[x.id]=t+.3},pet:(id,k,x,y)=>{
    const name='khoi-'+String(id).padStart(2,'0'),img=images[name]
    if(!img)squad.want(name)
    else if(img.naturalWidth)c.drawImage(img,k*256,2*256,256,256,x-37,y-61,74,74)
@@ -2094,12 +2106,15 @@ addEventListener('DOMContentLoaded',()=>{
  const TOSS={up:.37,turn:.84,fall:1.14,land:1.95}
  // Soles of a foe: where shadows lie and charms come down.
  const sole=m=>m.y+(m.elite?34:21)
- // A pack stands in two rows. What covers the pack rests on the front row's ground.
- const floorAt=m=>Math.max(sole(m),...enemies().filter(e=>Math.abs(at(e)-at(m))<80).map(sole))
- // A painted scene standing on the ground, 4 by 4 cells. loop holds a stretch of it for a long life.
+ // A painted scene standing on the ground, 4 by 4 cells. loop holds a stretch of it for a long life,
+ // cells names the frames to play when the whole sheet is too much.
  const scene=(file,x,y,size,life,more)=>fx.push({scene:'phu-'+file,x,y,size,life,start:t,...more})
- const bursts=[,['no-hoa',215,.95],['no-lien-chau',235,.95],,['no-han',210,1.1],['no-kim',205,1]]
- const auras={3:['kim-cang',124,[6,11]],7:['hoi-xuan',126],9:['tat-phong',124,[4,11]]}
+ // Small, brief and behind the foes, without smoke: the bodies must stay in plain sight.
+ const bursts=[,['no-hoa',112,.4,[0,1,2,1,0]],['no-hoa',84,.34,[0,1,1,0]],,['no-han',112,.7,[1,2,3,4,4,3,14]],['no-kim',104,.6,[0,1,1,2,14]]]
+ const burst=(id,x,y)=>{const [file,size,life,cells]=bursts[id];scene(file,x,y,size,life,{cells,behind:true})}
+ // The bolt and its cloud pass behind the bodies as well.
+ const bolt=(m,size,life,cells)=>scene('thien-loi',at(m),sole(m),m.boss?size*1.25:size,life,{cells,behind:true})
+ const auras={3:['kim-cang',104,[6,11]],7:['hoi-xuan',100],9:['tat-phong',98,[4,11]]}
  const landAt=v=>v.look==='self'?.92:v.look==='bolt'?1.2:TOSS.land
  // The middle of the pack, so one burst covers as many as it can.
  const heart=()=>{const near=enemies();return near[near.length>>1]}
@@ -2107,7 +2122,7 @@ addEventListener('DOMContentLoaded',()=>{
   const v=PhuLuc.list[id],goal=v.look==='bolt'?enemies().reduce((a,e)=>e.max>a.max?e:a,m):heart()||m
   if(duel){duel.used++;save()}
   cue('paper');body.charm(t,id);deed('phu')
-  fx.push({scroll:true,start:t,life:2.1,spell:id,m:goal,to:[at(goal),floorAt(goal)],targets:enemies().slice(0,(v.max||1)+arts.more)})
+  fx.push({scroll:true,start:t,life:2.1,spell:id,m:goal,to:[at(goal),sole(goal)],targets:enemies().slice(0,(v.max||1)+arts.more)})
  }
  // Fires left by charms never stack: the strongest one stays and burns afresh.
  function kindle(m,id,v,k=1){
@@ -2126,15 +2141,12 @@ addEventListener('DOMContentLoaded',()=>{
   const near=enemies().sort((a,b)=>(b===z.m)-(a===z.m)||Math.abs(at(a)-x)-Math.abs(at(b)-x)).slice(0,v.max+arts.more)
   if(v.look==='bolt'){
    cue('thunder')
-   near.forEach((m,i)=>{if(i)scene('thien-loi',at(m),sole(m),130,.7,{from:5});hit(m,v.amt*force*(i?v.chain:1),'Phù lục',true,z.spell);kindle(m,z.spell,v,i?v.chain:1)})
+   near.forEach((m,i)=>{if(i)bolt(m,88,.3,[6,7,8]);hit(m,v.amt*force*(i?v.chain:1),'Phù lục',true,z.spell);kindle(m,z.spell,v,i?v.chain:1)})
    return
   }
   cue('boom');blastAt=x
-  if(v.look==='fall'&&!v.balls)scene(bursts[z.spell][0],x,y,...bursts[z.spell].slice(1))
-  // One sea of fire under the whole pack, for as long as the pack burns.
-  if(z.spell===6)scene('phan-thien',x,y-6,250,v.burn[1]+.6,{loop:[5,12],behind:true,sea:true})
+  if(v.look==='fall'&&!v.balls)burst(z.spell,x,y)
   for(const m of near){
-   if(z.spell===6||v.look==='fall'&&Math.abs(at(m)-x)>62)scene(z.spell===6?'no-hoa':bursts[z.spell][0],at(m),sole(m),96,.7)
    if(v.amt)hit(m,v.amt*force,'Phù lục',true,z.spell)
    if(m.hp<=0)continue
    kindle(m,z.spell,v)
@@ -2181,7 +2193,7 @@ addEventListener('DOMContentLoaded',()=>{
   combo=t-comboAt>1.8?0:(combo+1)%known
   comboAt=t
   deed('tay');deed('tay'+combo);if(!test)practise()
-  const beat=beats[combo],lead=motion?.hand(t,beat.kind,!!blades(duel?.a||build()).length,Math.min(1,1/swift))??0
+  const beat=beats[combo],lead=motion?.hand(t,beat.kind,Math.min(1,1/swift))??0
   const el=Can?Can.beat(s.root,blows++):null,tier=DonTay.tier(arts.level)
   const marks=beat.many&&!duel?enemies().filter(e=>e!==m&&Math.abs(e.x-m.x)<140).sort((a,b)=>Math.abs(a.x-m.x)-Math.abs(b.x-m.x)).slice(0,DonTay.foes[tier]-1+(arts.on('huyen-chuong')?1:0)):[]
   const others=duel?[]:enemies().filter(e=>e!==m),row=beat.many&&!duel&&arts.level>=17?DonTay.line(m,enemies(),...handAt(t)).slice(0,DonTay.foes[tier]):[m]
@@ -2451,7 +2463,6 @@ addEventListener('DOMContentLoaded',()=>{
   hit(m,f.amt,'Phù lục',true,f.id);burning=false
   if(--f.left<=0)m.scorch=null
  }
- for(const z of fx)if(z.sea&&!mobs.some(m=>m.scorch&&m.hp>0)){z.sea=false;z.life=Math.min(z.life,t-z.start+.25)}
  summon()
  const visible=mobs.filter(m=>m.hp>0&&m.x<=326)
  const target=visible.find(m=>m.elite)||visible[0]
@@ -2524,28 +2535,26 @@ addEventListener('DOMContentLoaded',()=>{
   const v=PhuLuc.list[z.spell],age=t-z.start
   // The fall follows its foe, and picks another one while there is still time to turn.
   if(z.m.hp<=0&&age<TOSS.fall+.3)z.m=heart()||z.m
-  if(z.m.hp>0)z.to=[at(z.m),floorAt(z.m)]
+  if(z.m.hp>0)z.to=[at(z.m),sole(z.m)]
   if(!z.lit&&age>=(v.look==='self'?.6:TOSS.turn)){
    z.lit=true
    if(v.look!=='self')cue('flame')
    else{const [file,size,loop]=auras[z.spell];scene(file,0,0,size,v.lasts?v.lasts+.32:1.25,{loop,hero:true,spell:z.spell})}
-   // Clouds gather first; the bolt is their sixth frame.
-   if(v.look==='bolt')scene('thien-loi',...z.to,250,1.15,{from:0})
+   // The cloud gathers first and strikes when the harm lands.
+   if(v.look==='bolt')bolt(z.m,132,.72,[0,2,4,6,7,8])
   }
-  // The first two balls also strike what they come down on; the harm still counts once, with the third.
+  // Each ball strikes on its own. The first two also shake what they come down on; the harm still counts once, with the third.
   if(v.balls){
-   const down=age>=TOSS.land-.17?2:age>=TOSS.land-.34?1:0
+   const down=age>=TOSS.land?3:age>=TOSS.land-.17?2:age>=TOSS.land-.34?1:0
    if(down>(z.down||0)){
-    z.down=down;blastAt=z.to[0]+[-50,50][down-1]
-    for(const m of enemies())if(Math.abs(at(m)-blastAt)<46)flinch(m,12,'#ee7a2c')
+    z.down=down;blastAt=z.to[0]+[-50,50,0][down-1];burst(2,blastAt,z.to[1])
+    if(down<3)for(const m of enemies())if(Math.abs(at(m)-blastAt)<46)flinch(m,12,'#ee7a2c')
     blastAt=null
    }
   }
-  // The dome needs the first two balls to be down before the third one lands.
-  if(v.balls&&!z.burst&&age>=TOSS.land-.34){z.burst=true;scene(bursts[2][0],...z.to,...bursts[2].slice(1))}
   if(v.stun&&!z.burst&&age>=TOSS.land-.26){
    z.burst=true;let last=-99
-   for(const m of z.targets.filter(m=>m.hp>0).sort((a,b)=>at(a)-at(b)))if(at(m)-last>44){last=at(m);scene('dinh-than',last,sole(m)+3,m.boss?210:m.elite?150:112,(m.boss?.5:m.elite?.9:v.stun)+.56,{loop:[6,11],quick:true})}
+   for(const m of z.targets.filter(m=>m.hp>0).sort((a,b)=>at(a)-at(b)))if(at(m)-last>44){last=at(m);scene('dinh-than',last,sole(m)+3,m.boss?150:m.elite?110:84,(m.boss?.5:m.elite?.9:v.stun)+.56,{loop:[6,11],quick:true,behind:true})}
   }
   if(age>=landAt(v)){z.done=true;charmLands(z)}
  }
@@ -2574,7 +2583,7 @@ addEventListener('DOMContentLoaded',()=>{
   const a=duel?.a||build(),key=[realm(),a.spell,a.aid,a.treasure,...arts.great.map(v=>v.id),...bo?.art(arts)||[],DonTay.tier(arts.level),...squad.art(),...thuWar?.art()||[]].join()
   if(key===drawn||!window.LinhLoad?.quiet)return
   drawn=key
-  window.LinhLoad.quiet(['hero-ngu-r'+realm(),'hero-tay-r'+realm(),...[a.spell,a.aid].filter(Boolean).flatMap(PhuLuc.art),...Luc?.art||[],...squad.art(),...thuWar?.art()||[],...artWar?.art(arts.great,realm())||[],...bo?.art(arts)||[],...hands?.files([DonTay.tier(arts.level)])||[]].filter(n=>slots?.has(n)).map(slots.url).concat(
+  window.LinhLoad.quiet([...[a.spell,a.aid].filter(Boolean).flatMap(PhuLuc.art),...Luc?.art||[],...squad.art(),...thuWar?.art()||[],...artWar?.art(arts.great,realm())||[],...bo?.art(arts)||[],...hands?.files([DonTay.tier(arts.level)])||[]].filter(n=>slots?.has(n)).map(slots.url).concat(window.LinhNguoi?.files(realm())||[],
    [a.treasure,build().treasure].filter(Boolean).map(id=>'assets/sprites/'+sheetKey(id)+'.webp')))
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -2620,8 +2629,6 @@ addEventListener('DOMContentLoaded',()=>{
   if(root._frames!==ambient*10+step){
   root._frames=ambient*10+step
   const gate=el('.gate'),guide=el('.guide')
-  const adept=el('.adept')
-  if(adept?.style)adept.style.backgroundPositionX=ambient*100/3+'%'
   if(gate?.style)gate.style.backgroundPositionX=ambient*100/3+'%'
 
   if(guide?.style)guide.style.backgroundPositionY=ambient*100/3+'%'
@@ -2638,7 +2645,7 @@ addEventListener('DOMContentLoaded',()=>{
  thuWar?.paint(t,pose?.ground??387,duel?0:pace,true)
  shadow(hx,pose?.ground??387,20-(pose?.h||0)*.15)
  squad.back(c,t,reduced.matches,pose?.ground??387)
- if(!motion?.draw(c,pose,84,false,reduced.matches))body.paint(c,rank,t,hx,hy,84,false,reduced.matches)
+ motion?.draw(c,pose,84,false,reduced.matches)
  if(!reduced.matches&&t-tierUp<.9)design?.effect(c,'realm-condense',(t-tierUp)*1.3,hx,hy,118)
  if(!reduced.matches&&t-ascended<2.96&&(world().low||!slots?.has('rise-gather'))){
   const u=t-ascended
@@ -2654,7 +2661,11 @@ addEventListener('DOMContentLoaded',()=>{
   // The bell thins out once it stands, so every move inside stays readable.
   c.globalAlpha=z.spell===3&&f>.9&&life-f>.3?Math.max(.32,1-(f-.9)*1.7):1
   if(reduced.matches){if(loop)stand(z.scene,loop[0],x,y,z.size);return}
-  let k=z.from!=null?z.from+f*(z.from?14:5/(landAt({look:'bolt'})-TOSS.turn)):f*16/life
+  if(z.cells){
+   if(f<life){c.globalAlpha=Math.min(1,(life-f)/(life*.3));stand(z.scene,z.cells[Math.floor(f*z.cells.length/life)],x,y,z.size);c.globalAlpha=1}
+   return
+  }
+  let k=f*16/life
   if(loop){
    const [a,b]=loop,into=z.quick?a/22:a/16,out=(15-b)/14
    k=f<into?f/into*a:life-f<out?15-(life-f)*14:a+Math.floor((f-into)*11)%(b-a+1)
@@ -2671,21 +2682,21 @@ addEventListener('DOMContentLoaded',()=>{
   const topX=self?hx:Math.min(252,Math.max(duel?170:212,z.to[0]-12)),topY=self?hy-86:Math.max(172,sy-108)
   const x=sx+(topX-sx)*ease,y=sy+(topY-sy)*ease,flutter=Math.floor(f*13)%4
   const sheet=(k,x,y,w)=>tile(PhuLuc.paper(z.spell),8,5,k,(z.spell-1)%5,x,y,w)
-  if(reduced.matches||f<turn)return void sheet(reduced.matches?0:flutter,x,y,40+(self?36:58)*ease)
+  if(reduced.matches||f<turn)return void sheet(reduced.matches?0:flutter,x,y,34+(self?26:30)*ease)
   const marks=v.look==='rain'?z.targets.filter(m=>m.hp>0).map(m=>[at(m),sole(m)]):v.balls?[-50,50,0].map(d=>[z.to[0]+d,z.to[1]]):[z.to]
-  const n=marks.length,lane=i=>n>1?(v.balls?[-34,34,0][i]:(i-(n-1)/2)*Math.min(30,110/n)):0
+  const n=marks.length,lane=i=>n>1?(v.balls?[-24,24,0][i]:(i-(n-1)/2)*Math.min(30,110/n)):0
   if(v.stun){
    // One sheet of paper for each foe, laid at its feet.
-   if(f<TOSS.fall)return void sheet(flutter,x,y,98)
+   if(f<TOSS.fall)return void sheet(flutter,x,y,64)
    const u=Math.min(1,(f-TOSS.fall)/(TOSS.land-.2-TOSS.fall)),p=.35*u+.65*u*u*u
-   marks.forEach(([tx,ty],i)=>{const x0=x+lane(i)*Math.min(1,u*3);if(u<1)sheet((flutter+i)%4,x0+(tx-x0)*p,y+(ty-14-y)*p,66)})
+   marks.forEach(([tx,ty],i)=>{const x0=x+lane(i)*Math.min(1,u*3);if(u<1)sheet((flutter+i)%4,x0+(tx-x0)*p,y+(ty-14-y)*p,46)})
    return
   }
   const burnt=(f-turn)/.34
-  if(burnt<1)sheet(4+burnt*4,x,y,self?80:102)
+  if(burnt<1)sheet(4+burnt*4,x,y,self?60:66)
   if(self||v.look==='bolt')return
   const [body,tip]={0:['phu-roi-kim',481],2:['phu-roi-han',467],3:['phu-roi-hoa',484]}[v.el]
-  const size=v.look==='rain'?84:v.balls?122:172
+  const size=v.look==='rain'?50:v.balls?62:84
   if(f<TOSS.fall){
    const u=Math.max(0,(f-turn-.06)/(TOSS.fall-turn-.06))
    if(u)for(let i=0;i<(v.balls?3:1);i++)stand(body,u*5.99,x+(v.balls?lane(i)*u:0),y+size*.17,size,tip)
@@ -2706,12 +2717,12 @@ addEventListener('DOMContentLoaded',()=>{
   const cling=(file,k,height,size,y)=>tile(file,8,2,k%8,k>>3,x,height-size*(y/256-.5),size)
   if(m.scorch||m.fire){
    // A boss keeps its flames in front, as before.
-   if(m.boss){if(!behind)cling('phu-chay',k,foot+3,72*big,215)}
-   else if(behind)cling('phu-chay',k,foot+1,92*big,215)
-   else{const was=c.globalAlpha;c.globalAlpha=was*.85;cling('phu-chay',(k+7)%16,foot+4,40*big,215);c.globalAlpha=was}
+   if(m.boss){if(!behind)cling('phu-chay',k,foot+3,52*big,215)}
+   else if(behind)cling('phu-chay',k,foot+1,60*big,215)
+   else{const was=c.globalAlpha;c.globalAlpha=was*.8;cling('phu-chay',(k+7)%16,foot+4,26*big,215);c.globalAlpha=was}
   }
   if(m.slow>t&&!m.boss){
-   const size=78*big,mid=foot-3
+   const size=62*big,mid=foot-3
    c.save();c.beginPath();c.rect(x-size,behind?mid-size:mid,size*2,size);c.clip()
    cling('phu-han-bam',k,foot+7,size,215);c.restore()
   }
@@ -2723,7 +2734,7 @@ addEventListener('DOMContentLoaded',()=>{
   const x=at(m),big=m.boss?1.7:m.elite?1.3:1,foot=sole(m),k=Math.floor((t+m.y*.13)*12)%16
   // y is the row of the 256 px cell that sits on the given height.
   const cling=(file,height,size,y)=>tile(file,8,2,k%8,k>>3,x,height-size*(y/256-.5),size)
-  if(m.sunder>t||bo?.pierce(m))cling('phu-giap-nut',m.y,74*big,128)
+  if(m.sunder>t||bo?.pierce(m))cling('phu-giap-nut',m.y,56*big,128)
   if(m.stun>t)cling('tr-choang',m.y-(m.elite?48:32),62*big,128)
  }
  // Hit poses in one flat colour, cut once per sheet.
@@ -2931,9 +2942,9 @@ addEventListener('DOMContentLoaded',()=>{
  }
  if(tab===5)paintShrine()
  if(tab===30)Vien?.frame()
- if(tab===3||tab===18&&(!profilePage||profilePage===3)){
-  const portrait=panel.querySelector('.hStand canvas')?.getContext?.('2d')
-  if(portrait){portrait.clearRect(0,0,256,256);if(!motion?.rest(portrait,realm(),reduced.matches?0:t,128,238,214))Art.body(portrait,realm(),0,t,128,128,256,false,reduced.matches)}
+ if(tab===3||tab===26||tab===18&&(!profilePage||profilePage===3)){
+  const portrait=panel.querySelector('.hStand canvas,canvas.cThien')?.getContext?.('2d')
+  if(portrait){portrait.clearRect(0,0,512,512);window.LinhNguoi.sit(portrait,realm(),t,256,476,540,{still:reduced.matches,color:rootColor()})}
  }
  if((tab===7||tab===12)&&P.bond?.b.brew&&t>refresh){
   const clock=panel.querySelector('.bClock'),left=P.bond.b.brew.end-Date.now()

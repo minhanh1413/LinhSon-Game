@@ -14,9 +14,9 @@ const ChieuLon=(()=>{
   'huyet-nguyet':{file:'ch-huyet-nguyet',from:.2,pace:.075,hits:[[8,1]],reach:999,size:1.05,kind:'fire',cues:['boom']},
   'van-hon':{file:'ch-van-hon',from:.15,pace:.08,hits:[[7,.25],[14,.25],[21,.25],[28,.25]],reach:999,size:1.05,kind:'normal',cues:['boom','impact','impact','impact'],loop:[8,13],held:1.8},
   'lac-anh-vu':{file:'ch-lac-anh-vu',from:.2,pace:.08,hits:[[7,1]],reach:999,size:1.08,kind:'normal',cues:['cast'],loop:[8,12],held:1.3},
-  'hoa-khai':{file:'ch-hoa-khai',from:.2,pace:.08,hits:[[8,1]],reach:999,size:1.05,kind:'normal',cues:['boom']},
-  'van-ti':{file:'ch-van-ti',from:.2,pace:.075,hits:[[8,1]],reach:999,size:1.05,kind:'normal',cues:['steel'],loop:[8,12]},
-  'hop-kich':{file:'ch-co-quan',from:.2,pace:.075,hits:[[8,1]],reach:999,size:1.05,kind:'normal',cues:['boom']}}
+  'hoa-khai':{file:'ch-hoa-khai',from:.2,pace:.08,hits:[[8,1]],reach:999,size:.84,kind:'normal',cues:['boom']},
+  'van-ti':{file:'ch-van-ti',from:.2,pace:.075,hits:[[8,1]],reach:999,size:.92,kind:'normal',cues:['steel'],loop:[8,12]},
+  'hop-kich':{file:'ch-co-quan',from:.2,pace:.075,hits:[[8,1]],reach:999,size:.88,kind:'normal',cues:['boom']}}
  const FRAMES=16
  // Khung đang hiện sau `age` giây. held: số giây giữ đoạn lặp. null khi đã hết.
  function frame(v,age,held=0){
@@ -35,7 +35,7 @@ const ChieuLon=(()=>{
 function chieuFight(P,env){
  const {ctx,slots,strike,cue,still}=env,{list,frame,life}=ChieuLon,pages=BiTich.kids
  const gap=2.6                          // giây tối thiểu giữa hai chiêu bất kỳ
- let store={},next={},cast=null,rest=-99
+ let handX=60,store={},next={},cast=null,rest=-99
  const loaded={}
  function sheet(name){
   if(!slots?.has(name))return null
@@ -56,7 +56,7 @@ function chieuFight(P,env){
     next[id]??=t+p.every*.45
     if(t<next[id]||!store[id]||p.paper&&!pay(p.paper))continue
     const m=v.reach>300?foes[foes.length>>1]||target:target
-    cast={id,v,start:t,m,x:env.at(m),y:env.feet(m),big:m.boss?.62:m.elite?.46:.4,total:store[id]*share*(more?.(id)??1),hit:0,held:p.hold?p.hold[m.boss?1:0]:v.held||0}
+    cast={id,v,start:t,m,x:env.at(m),y:env.feet(m),big:m.boss?.43:m.elite?.36:.33,total:store[id]*share*(more?.(id)??1),hit:0,held:p.hold?p.hold[m.boss?1:0]:v.held||0}
     store[id]=0;next[id]=t+p.every;rest=t+gap
     begin(!!v.push);cue('cast')
     break
@@ -82,21 +82,32 @@ function chieuFight(P,env){
  }
  // Trong Vấn Đạo nền tối nhẹ lúc tụ lực, sáng lại sau nhát cuối.
  function back(t){
-  if(!cast||still()||!env.dueling())return
+  if(!cast||still())return
+  if(env.dueling())dim(t)
+  if(under(t))draw(t)
+ }
+ function dim(t){
   const u=t-cast.start,end=cast.v.from+cast.v.hits.at(-1)[0]*cast.v.pace
   ctx.fillStyle='rgba(16,30,28,'+.34*Math.max(0,Math.min(1,u/.25,1-(u-end)/.4))+')';ctx.fillRect(0,0,360,640)
  }
  function front(t,hx,hy){
   if(!cast)return
-  const {v}=cast,u=t-cast.start,img=sheet(v.file)
+  const u=t-cast.start
+  handX=hx
   if(u<1){const icons=sheet('bo-icon'),k=pages[cast.id].icon;if(icons){const u=icons.naturalWidth/8;ctx.drawImage(icons,k%8*u,(k>>3)*u,u,u,hx-60,hy-62,40,40)}}
+  if(!under(t))draw(t)
+ }
+ // Qua khung chạm đầu tiên thì hình lùi ra sau địch để luôn nhìn rõ nó; hình trói thì vẫn trùm phía trước.
+ const under=t=>!still()&&!pages[cast.id].hold&&t-cast.start>cast.v.from+(cast.v.hits[0][0]+1)*cast.v.pace
+ function draw(t){
+  const {v}=cast,u=t-cast.start,img=sheet(v.file)
   const i=still()?(u<v.from+.6?v.hits.at(-1)[0]:null):frame(v,u-v.from,cast.held)
   if(!img||i==null)return
   let size=cast.big*v.size*512,x=Math.min(cast.x,362-size*.4)-size/2,y=cast.y-size*440/512
   // Chưởng ấn nối liền từ tay nhân vật tới chỗ chạm, mực ở mép trái ô tan dần về phía tay.
   if(v.push&&cast.id==='pha-nguyen'){
-   size=512*Math.max(.36,Math.min(cast.m.boss?.62:.5,(cast.x-hx)/250))
-   x=Math.min(cast.x,300)-size*330/512;y=cast.y-(cast.m.boss?58:34)-size*280/512
+   size=512*Math.max(.36,Math.min(cast.m.boss?.38:.42,(cast.x-handX)/250))
+   x=Math.min(cast.x,300)-(cast.m.boss?36:0)-size*330/512;y=cast.y-(cast.m.boss?58:34)-size*280/512
   }
   ctx.drawImage(img,i%4*512,Math.floor(i/4)*512,512,512,x,y,size,size)
  }

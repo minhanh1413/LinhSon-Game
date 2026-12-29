@@ -26,12 +26,12 @@ const KhaiMo=(()=>{
   12:{cmd:'gslot:0',text:'Cường hóa trang bị',need:5,have:({s})=>sum(s.personal?.plus)}
  }
  const floorXp=tier=>Math.ceil((tier-1)*100/12)
- // Mỗi tầng mở một thứ. art: [nhóm icon, số] của game, hoặc pose là hàng trong hero-strike.
+ // Mỗi tầng mở một thứ. art: [nhóm icon, số] của game, hoặc pose là đòn tay của Luyện Khí (js/nhan-vat.js).
  // go: lệnh của nút khi nhận. wave: số yêu của đợt thử ngay sau đó.
  const list={
-  2:{id:'chuong',name:'Phân tia',pose:2,text:'Đòn thứ hai tách tia, bắn nhiều yêu thú một lúc. Kèm một tàn quyển công pháp, đọc là có skill mới.',go:['doc:huyen-chuong','Đọc'],wave:3,gift:{scroll:'huyen-chuong'}},
+  2:{id:'chuong',name:'Phân tia',pose:'chuong2',text:'Đòn thứ hai tách tia, bắn nhiều yêu thú một lúc. Kèm một tàn quyển công pháp, đọc là có skill mới.',go:['doc:huyen-chuong','Đọc'],wave:3,gift:{scroll:'huyen-chuong'}},
   3:{id:'do',name:'Linh nang',art:['consumable',7],text:'Yêu thú bắt đầu rơi trang bị. Túi đầu tiên đã ở đây.',go:['tab27','Mở linh nang'],gift:{bag:1}},
-  4:{id:'bao',name:'Niệm tụ',pose:3,text:'Đòn thứ ba niệm lâu, dồn hết lực vào một con. Lư hương cũng đã nhóm lửa, cúng nhang để đồ rơi tốt hơn.',wave:8,gift:{inc:5}},
+  4:{id:'bao',name:'Niệm tụ',pose:'chuong3',text:'Đòn thứ ba niệm lâu, dồn hết lực vào một con. Lư hương cũng đã nhóm lửa, cúng nhang để đồ rơi tốt hơn.',wave:8,gift:{inc:5}},
   5:{id:'kiem',name:'Phi kiếm',art:['sword',1],text:'Thần thức đủ để ngự kiếm. Khoáng này vừa đủ rèn một thanh.',go:['first','Rèn kiếm'],wave:5,gift:{ore:6}},
   6:{id:'dan',name:'Đan phòng',art:['pill',0],text:'Từ đây lên tầng bằng đan. Có sẵn hai viên và đủ thảo cho một mẻ.',go:['formula:0','Luyện đan'],gift:{pills:2,herbs:[[0,6],[2,4]],gold:30}},
   7:{id:'phu',name:'Phù lục',art:['road',7],text:'Hỏa Cầu nổ cả bầy khi yêu thú kéo tới đông.',wave:8,gift:{paper:10,cinnabar:10,stock:10}},

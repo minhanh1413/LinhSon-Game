@@ -46,7 +46,7 @@ function boTran(P,env){
  const reap=n=>{const was=rank();s.sach.hon=Math.min(FULL,(s.sach.hon||0)+n);if(mode()==='hon'&&rank()>was){grown=t;cue('rise')}}
  const reaping=()=>mode()==='hon'||['thu-hon','oan-linh','bat-diet','huyet-nguyet','van-hon'].some(on)
  function reset(){
-  stance=null;ready=0;flyers=[];marks=[];sword=null;souls=[];ghosts=[];bitten=0;leaked=1;swings=chops=0;wake=thirst=-9;used=-99
+  stance=null;ready=0;flyers=[];marks=[];sword=null;slashes=[];souls=[];ghosts=[];bitten=0;leaked=1;swings=chops=0;wake=thirst=-9;used=-99
   blooms=[];mirror=0;shell=null;guardUntil=-9;bursts=[];prints=[];thrown=0;flights=[];guarding=0;parry=-9;tied=null;tieAt=0;sallies=[];sallyAt=0
   cuts.clear()
  }
@@ -110,28 +110,38 @@ function boTran(P,env){
    else hit(m,n,name,false,0,x.k,bonus)
   }
  }
- const CUT={pace:.058,hit:4,every:1.03}
- const bladeSize=()=>512*[.38,.41,.44,.47][rank()],cutSize=m=>[210,245,290,340][rank()]*(m.boss?1.2:1)
- // Một huyết kiếm chém thay cho mọi thanh, mỗi nhát dồn sát thương của cả bộ kiếm.
- function chop(swords,target,foes,x,y){
+ // Mười sáu khung một nhát: lấy đà chậm, bổ thật nhanh, ghim lại lúc chạm rồi mới tan. Kiếm bên người hiện lại từ khung BACK.
+ const CUT={steps:[45,45,50,80,90,35,37,115,75,60,50,45,45,45,45,45].map(v=>v/1000),hit:7,back:11,every:1.03}
+ const CUTS=CUT.steps.map((_,i)=>CUT.steps.slice(0,i).reduce((a,v)=>a+v,0)),cutFrame=u=>{let i=CUT.steps.length-1;while(i&&u<CUTS[i])i--;return i}
+ const CHOP=[0,2,2,3,4,5,6,7,8,9,10,11,12,13,14,15] // khung 1 của tờ bổ có mép bị cắt nên bỏ qua
+ const CUT_LIFE=CUTS[15]+CUT.steps[15]
+ const bladeSize=()=>512*[.38,.41,.44,.47][rank()],cutSize=m=>[138,152,166,180][rank()]*(m.boss?1.1:1)
+ let slashes=[] // các nhát đang hiện, nhát cũ được tan nốt trong lúc nhát mới bắt đầu
+ function chop(swords,target,foes){
   sword??={phase:'cho',since:t}
-  const u=t-sword.since,pace=Math.min(1,1/(1+(thirst>t?on('khat-huyet')/100:0))),beat=CUT.every*pace
-  if(sword.phase==='cho'&&u>beat-.15-CUT.pace*8&&target){
+  const u=t-sword.since,beat=CUT.every/(1+(thirst>t?on('khat-huyet')/100:0))
+  if(sword.phase==='cho'){
+   if(u<beat-CUTS[CUT.back]||!target)return
    const sweep=++swings%3===0&&foes.length>1,m=sweep?foes[foes.length>>1]:target
-   sword={phase:'toi',since:t,m,sweep,x,y};env.swing(sweep?2:0);cue('swing')
-  }else if(sword.phase==='toi'&&u>.15)sword={...sword,phase:'chem',since:t,x:at(sword.m),y:env.feet(sword.m),w:cutSize(sword.m)}
-  else if(sword.phase==='chem'){
-   if(!sword.hit&&u>=CUT.pace*CUT.hit){
-    sword.hit=true;cue(sword.sweep?'cut':'boom')
-    const best=swords.reduce((a,v)=>v.amt/v.every>a.amt/a.every?v:a),sum=swords.reduce((n,v)=>n+v.amt/v.every,0)
-    const amt=sum*CUT.every*(1+share()*[0,1/3,2/3,1][rank()]),m=sword.m.hp>0?sword.m:foes[0]
-    if(m){
-     env.land({m,x:best.x,amt,name:best.name,bonus:best.bonus,count:best.count,big:true})
-     for(const o of foes)if(o!==m&&o.hp>0&&Math.abs(at(o)-sword.x)<sword.w*(sword.sweep?.48:.3))hit(o,amt*(sword.sweep?.75:.35),best.name,false,0,best.x.k,best.bonus)
-    }
-   }
-   if(u>=CUT.pace*8)sword={phase:'cho',since:t}
+   sword={phase:'chem',since:t,m,sweep,x:at(m),y:env.feet(m),w:cutSize(m),reach:[210,245,290,340][rank()]*(m.boss?1.2:1)}
+   slashes.push(sword);env.swing(sweep?2:0);cue('swing');return
   }
+  if(!sword.hit&&u>=CUTS[CUT.hit]){
+   sword.hit=true;cue(sword.sweep?'cut':'boom');env.shake?.(sword.sweep?1.6:2+rank()*.5)
+   const best=swords.reduce((a,v)=>v.amt/v.every>a.amt/a.every?v:a),sum=swords.reduce((n,v)=>n+v.amt/v.every,0)
+   const amt=sum*CUT.every*(1+share()*[0,1/3,2/3,1][rank()]),m=sword.m.hp>0?sword.m:foes[0]
+   if(m){
+    env.land({m,x:best.x,amt,name:best.name,bonus:best.bonus,count:best.count,big:true})
+    for(const o of foes)if(o!==m&&o.hp>0&&Math.abs(at(o)-sword.x)<sword.reach*(sword.sweep?.48:.3))hit(o,amt*(sword.sweep?.75:.35),best.name,false,0,best.x.k,best.bonus)
+   }
+  }
+  if(u>=CUTS[CUT.back])sword={phase:'cho',since:t}
+ }
+ // Tờ bổ có mũi kiếm chạm đất lệch phải, nên đặt ô lùi về phía người để mũi rơi đúng vào địch.
+ // Lưỡi kiếm và khoảnh khắc chạm vẽ trên địch, huyết khí phụt lên sau đó vẽ dưới địch để không che mất nó.
+ function drawCuts(over){
+  for(const v of slashes){if(cutFrame(t-v.since)<=CUT.hit!==over)continue
+   const i=cutFrame(t-v.since),x=v.x-v.w*(v.sweep?.18:.13);cell(v.sweep?'th-quet':'th-bo',4,4,v.sweep?i:CHOP[i],Math.max(v.w*.32,Math.min(x,362-v.w*.36)),v.y,v.w,440/512)}
  }
 
  // ---- Thôn Hồn
@@ -207,7 +217,7 @@ function boTran(P,env){
   v.n+=env.armed()?1:2;v.sum+=n;v.at=t
   if(v.n<LAYERS)return
   const x=at(m),sum=v.sum*share()
-  m.ap=null;bursts.push({x,y:mid(m),start:t,w:m.boss?210:150});cue('boom')
+  m.ap=null;bursts.push({x,y:mid(m),start:t,w:m.boss?150:120});cue('boom')
   for(const o of env.foes())if(o===m||Math.abs(at(o)-x)<95)strike(o,o===m?sum:sum*.7,'normal','tay')
  }
 
@@ -228,7 +238,7 @@ function boTran(P,env){
    if(near.length){k+=share();cue('flame')}
    prints.push({x,y,start:t,until:t+PhuLuc.EVERY*2+3});prints=prints.slice(-5)
   }
-  if(on('song-phu')&&++thrown%3===0){k+=on('song-phu')/100;bursts.push({x,y,start:t+.24,w:200,kind:'lua'})}
+  if(on('song-phu')&&++thrown%3===0){k+=on('song-phu')/100;bursts.push({x,y,start:t+.24,w:140,kind:'lua'})}
   return k
  }
 
@@ -246,7 +256,7 @@ function boTran(P,env){
  function broke(u){
   if(!on('co-bao'))return
   const near=env.foes().filter(m=>Math.abs(at(m)-u.x)<140)
-  bursts.push({x:u.x+20,y:u.y-20,start:t,w:150,co:true});cue('boom')
+  bursts.push({x:u.x+20,y:u.y-20,start:t,w:118,co:true});cue('boom')
   for(const m of near)hit(m,on('co-bao')/100,'Khôi lỗi',true,0,0,0,u.m.id)
  }
  function strings(foes,squad){
@@ -283,7 +293,8 @@ function boTran(P,env){
   if(stance&&(t>stance.until||mode()!=='than')){stance=null;for(const x of flyers)env.home?.(x.v.x);flyers=[]}
   if(!stance&&mode()==='than'&&t>=ready&&target&&swords.length)part(swords,pose.x,pose.y)
   if(stance)soar(dt,foes)
-  if(mode()==='hon'&&swords.length)chop(swords,target,foes,pose.x-20,pose.ground-4);else sword=null
+  if(mode()==='hon'&&swords.length)chop(swords,target,foes);else sword=null
+  slashes=slashes.filter(v=>t-v.since<CUT_LIFE)
   drift(foes);garden(dt,foes);strings(foes,squad)
   if(on('kinh-hoa')){if(!shell&&t>=mirror)shell={start:t}}else shell=null
   marks=marks.filter(v=>t-v.start<.34);bursts=bursts.filter(v=>t-v.start<.6)
@@ -318,10 +329,13 @@ function boTran(P,env){
 
  // ---- Vẽ
  function drawSword(){
-  if(!sword||sword.phase==='chem')return
-  const w=bladeSize();let {x,y}=sword.phase==='toi'?sword:{x:env.pose().x-20,y:env.pose().ground-4}
-  if(sword.phase==='toi'){const p=Math.min(1,(t-sword.since)/.15);x+=(at(sword.m)-26-x)*p;y+=(env.feet(sword.m)-46-y)*p-24*Math.sin(Math.PI*p)}
-  cell('th-kiem',4,4,rank()*4+Math.floor(t*8)%4,x,y,w,460/512)
+  if(sword?.phase==='cho')cell('th-kiem',4,4,rank()*4+Math.floor(t*8)%4,env.pose().x-20,env.pose().ground-4,bladeSize(),460/512)
+ }
+ // Ma khí bò quanh chân, bùng lên khi huyết kiếm lên nấc hoặc khi Huyết Bất Diệt cứu mạng.
+ function aura(){
+  if(mode()!=='hon'||env.still())return
+  const {x,ground}=env.pose(),from=Math.max(grown,wake),u=t-from
+  cell('th-khi',4,4,u<.72?8+flow(from,.09):Math.floor(t*9)%8,x,ground+6,u<.72?190:104+8*rank(),440/512)
  }
  // Kiếm Thuẫn: kiếm quang dựng đứng xoay vòng quanh người, nửa sau vẽ dưới thân, nửa trước vẽ trên. Đỡ đòn thì vòng siết nhanh và lóe.
  function ward(near){
@@ -337,21 +351,20 @@ function boTran(P,env){
  function back(){
   if(guarding&&!env.still())ward(false)
   for(const p of prints){cell('ph-an',8,3,p.gone?8+flow(p.gone,.062):Math.floor(t*8)%8,p.x,p.y+2,p.gone?150:104,p.gone?.84:.78)}
-  if(sword?.phase!=='toi')drawSword()
+  aura();drawSword();drawCuts(false)
  }
  function front(now,hx,hy,ground){
   t=now
   const foes=env.foes(),still=env.still()
   for(const v of marks)if(t<v.start)continue
-   else if(v.kind==='huyet')cell('th-chem',4,4,flow(v.start,.042),at(v.m),env.feet(v.m),v.w,440/512)
+   else if(v.kind==='huyet')cell('th-quet',4,4,7+flow(v.start,.05,7),at(v.m),env.feet(v.m),v.w,440/512)
    else if(v.kind==='phach')cell('th-hon',8,3,18+flow(v.start,.056,6),at(v.m),mid(v.m),v.w)
    else if(v.kind==='co')cell('mc-to',8,3,11+flow(v.start,.068,5),at(v.m),mid(v.m),v.w)
    else if(v.to)cell('mc-to',8,3,11+flow(v.start,.068,5),v.to.x,v.to.y-30,76)
    else cell('pt-anh',8,3,8+flow(v.start,.042),at(v.m),mid(v.m),v.w)
   if(guarding&&!still)ward(true)
   if(t-wake<.9)for(let i=0;i<8;i++){const p=(t-wake)/.9,a=i*Math.PI/4+p*5,r=72*(1-p);cell('th-hon',8,3,8+(Math.floor(t*12)+i)%8,hx+Math.cos(a)*r,ground-36+Math.sin(a)*r*.7,58)}
-  if(sword?.phase==='toi')drawSword()
-  if(sword?.phase==='chem')cell('th-chem',4,4,(sword.sweep?8:0)+flow(sword.since,CUT.pace),Math.min(sword.x,362-sword.w*.36),sword.y,sword.w,440/512)
+  drawCuts(true)
   for(const v of souls){
    const u=t-v.start
    if(u<0)continue
@@ -396,8 +409,8 @@ function boTran(P,env){
  }
  // Cánh hoa bay thay cho tia của đòn tay. f là phần quãng bay, trả false khi không dùng.
  const bolt=(f,x,y)=>mode()==='hoa'&&cell('la-hoa',8,4,Math.floor(f*7.9),x,y-10*Math.sin(Math.PI*f),62)
- const FILES={than:['pt-anh'],hon:['th-kiem','th-chem','th-hon'],hoa:['la-hoa'],huyen:['hn-ap'],phu:['ph-an'],moc:['mc-to']}
- const NEED={'phan-quang':'pt-anh','duong-kiem':'pt-anh','thu-hon':'th-hon','oan-linh':'th-hon','bat-diet':'th-hon','huyet-nguyet':'th-hon','van-hon':'th-hon','hoa-an':'la-hoa','lac-anh-vu':'la-hoa','hoa-khai':'la-hoa','kinh-hoa':'la-kinh','co-bao':'mc-to','linh-thuan':'hn-ap','dan-hoa':'ph-an','song-phu':'ph-an','kiem-thuan':'pt-anh','hoi-kiem':'pt-anh','kiem-mang':'phu-giap-nut','huyet-te':'th-chem','doat-phach':'th-hon','truyen-huong':'la-hoa','dong-co':'mc-to'}
+ const FILES={than:['pt-anh'],hon:['th-kiem','th-bo','th-quet','th-hon','th-khi'],hoa:['la-hoa'],huyen:['hn-ap'],phu:['ph-an'],moc:['mc-to']}
+ const NEED={'phan-quang':'pt-anh','duong-kiem':'pt-anh','thu-hon':'th-hon','oan-linh':'th-hon','bat-diet':'th-hon','huyet-nguyet':'th-hon','van-hon':'th-hon','hoa-an':'la-hoa','lac-anh-vu':'la-hoa','hoa-khai':'la-hoa','kinh-hoa':'la-kinh','co-bao':'mc-to','linh-thuan':'hn-ap','dan-hoa':'ph-an','song-phu':'ph-an','kiem-thuan':'pt-anh','hoi-kiem':'pt-anh','kiem-mang':'phu-giap-nut','huyet-te':'th-quet','doat-phach':'th-hon','truyen-huong':'la-hoa','dong-co':'mc-to'}
  const art=arts=>[...new Set([...arts.heart?FILES[arts.heart.id]:[],...Object.keys(NEED).filter(arts.on).map(id=>NEED[id])])]
  return {reset,step,back,front,fell,edge,cut,palm,charm,puppet,broke,open,touch,shield,rescue,power,pierce,reaps,bolt,art,
   leap:(from,m)=>fly('lua',from,m,.4),

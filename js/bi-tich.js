@@ -14,7 +14,9 @@ const BiTich=(()=>{
  // Phần cộng của lối chính cho mỗi thần thức còn trống, theo cảnh giới. hon là huyết kiếm, dành cho người đeo ít kiếm.
  const SPARE={tay:[.8,1,1.5,1.5,1.5],phu:[.4,.45,.45,.45,.45],khoi:[.7,.35,.3,.25,.25],hon:[.5,.6,.9,.42,.42]}
  const SCRAPS=15,PITY=50               // sách nghề: tàn trang cho một cuốn Trắng, lượt bảo đảm trọn cuốn
- const CAM=80,LUCK=.008                // tham ngộ công pháp: lượt chắc được quyển Cam, cơ hội mỗi lượt
+ const CAM=100,LUCK=.005               // tham ngộ công pháp: lượt chắc được quyển Cam, cơ hội mỗi lượt
+ // Số tàn quyển để lên từng trọng, số quyển Cam để lên Đỏ, trọng cả tám skill để hợp thành quyển Cam, số tàn quyển thừa đổi một vé.
+ const FEE=[1,1,2,3,4],RED=3,RIPE=3,SWAP=4
  const ODDS=[.52,.29,.15,.04]          // bậc của tàn quyển
  const FOCUS=.65                       // phần tàn quyển thuộc bộ đang chọn
  const EFFORT=[1,1.25,1.5,2,2.5,3]     // số lần luyện trang nghề nhân theo bậc
@@ -40,7 +42,7 @@ const BiTich=(()=>{
    cast('hop-kiem','Hợp Kiếm',6,[20,26,32,40,50],'Đeo từ 3 kiếm: vạn kiếm hợp một chém xuống',{swords:3}),
    cast('kiem-tran','Kiếm Trận',9,[25,32,40,50,65],'Đeo từ 4 kiếm: kiếm trận vây cả bầy',{swords:4})]},
   {id:'hon',name:'Thôn Hồn Huyết Kiếm Kinh',short:'Thôn Hồn',phai:'Ma đạo',src:'kiem',color:'#8e2a26',
-   heart:'Mọi phi kiếm nhập thành một huyết kiếm. Đủ 20, 50, 100 hồn thì kiếm lớn thêm một nấc, mạnh tới {v}%',heartV:[45,70],want:'Một kiếm thật tốt, thần thức để trống, farm trước khi đánh boss',skills:[
+   heart:'Mọi phi kiếm nhập thành một huyết kiếm. Đủ 20, 50, 100 hồn thì kiếm lớn thêm một nấc, mạnh tới {v}%',heartV:[45,70],want:'Một kiếm thật tốt, thần thức để trống',skills:[
    skill('thu-hon','Thu Hồn',0,[1,1.3,1.6,2,2.5],'Địch chết nhả hồn, hồn bay về hồi {v}% khí huyết'),
    skill('huyet-te','Huyết Tế',0,[15,20,25,30,40],'Càng mất máu đánh càng đau, tối đa thêm {v}% sát thương phi kiếm'),
    skill('khat-huyet','Khát Huyết',1,[20,25,30,40,50],'Vừa hạ địch thì phi kiếm ra đòn nhanh hơn {v}% trong 2 giây'),
@@ -78,21 +80,21 @@ const BiTich=(()=>{
    skill('luu-hoa','Lưu Hỏa',0,[8,12,16,22,30],'Phù để lại lửa, đốt thêm {v}% đòn nổ trong 3 giây'),
    skill('linh-van','Linh Văn',0,[5,8,12,18,25],'Phù nổ mạnh hơn {v}%, trúng thêm {n} địch',{n:[1,1,2,2,3]}),
    skill('tiet-phu','Tiết Phù',1,[15,20,25,32,40],'Mỗi lá tung ra có {v}% cơ hội không mất phù'),
-   skill('tran-phu','Trấn Phù',1,[.6,.8,1,1.3,1.6],'Địch trúng phù bị chậm {v} giây'),
+   skill('tran-phu','Trấn Phù',1,[.5,.6,.7,1,1.3],'Địch trúng phù bị chậm {v} giây'),
    skill('song-phu','Song Phù',2,[40,50,60,75,90],'Lá thứ ba nổ thêm một lần bằng {v}% sát thương'),
    skill('dan-hoa','Dẫn Hỏa',2,[1,1,2,2,3],'Địch đang cháy mà chết thì lửa lan sang {v} con khác'),
    cast('lien-bao','Huyền Hỏa Liên Bạo',6,[20,26,32,40,50],'Đốt 2 lá phù, lửa nổ liên hoàn',{paper:2}),
-   cast('phong-an','Huyền Phù Phong Ấn',9,[25,32,40,50,65],'Đốt 1 lá phù, xiềng cả bầy 2 giây, boss 1 giây',{paper:1,hold:[2,1]})]},
+   cast('phong-an','Huyền Phù Phong Ấn',10,[18,23,29,38,50],'Đốt 1 lá phù, xiềng cả bầy 2 giây, boss 1 giây',{paper:1,hold:[2,1]})]},
   {id:'moc',name:'Mộc Cơ Linh Kinh',short:'Mộc Cơ',phai:'Cơ quan',src:'khoi',color:'#7d5a33',
-   heart:'Giật tơ linh lực: mỗi 1,2 giây một khôi lỗi được nối tơ, đòn kế tiếp mạnh thêm {v}%',heartV:[75,105],want:'Đội khôi lỗi đông và khỏe',skills:[
+   heart:'Giật tơ linh lực: mỗi 1,2 giây một khôi lỗi được nối tơ, đòn kế tiếp mạnh thêm {v}%',heartV:[60,90],want:'Đội khôi lỗi đông và khỏe',skills:[
    skill('dan-ti','Dẫn Ti',0,[10,14,18,24,30],'Khôi lỗi đứng đầu đội gây thêm {v}% sát thương'),
    skill('co-giap','Cơ Giáp',0,[3,4,5,7,9],'Khôi lỗi ra trận: chủ nhân thêm {v}% khí huyết'),
    skill('tu-co','Tu Cơ',1,[12,16,20,26,32],'Khôi lỗi mất máu ít hơn {v}%, gãy thì lắp lại nhanh hơn {v}%'),
-   skill('dong-co','Đồng Cơ',1,[25,32,40,50,60],'Hai khôi lỗi đánh cùng mục tiêu thì cứ đòn thứ ba nối thêm {v}% đòn đó'),
+   skill('dong-co','Đồng Cơ',1,[20,26,32,40,50],'Hai khôi lỗi đánh cùng mục tiêu thì cứ đòn thứ ba nối thêm {v}% đòn đó'),
    skill('co-bao','Cơ Bạo',2,[150,190,230,290,360],'Khôi lỗi gãy thì nổ vào bầy, gây {v}% Pháp lực'),
    skill('phan-niem','Phân Niệm',2,[60,75,90,110,140],'Cứ 6 giây một khôi lỗi đang nghỉ lao ra đánh, gây {v}% Pháp lực'),
-   cast('van-ti','Vạn Ti Khiên',9,[20,26,32,40,50],'Tơ trói cả bầy 2 giây, boss 1 giây',{hold:[2,1]}),
-   cast('hop-kich','Cơ Quan Hợp Kích',7,[25,32,40,50,65],'Cả đội khôi lỗi dồn chung một đòn')]}
+   cast('van-ti','Vạn Ti Khiên',10,[15,19,24,30,38],'Tơ trói cả bầy 2 giây, boss nửa giây',{hold:[2,.5]}),
+   cast('hop-kich','Cơ Quan Hợp Kích',8,[20,26,32,40,50],'Cả đội khôi lỗi dồn chung một đòn')]}
  ]
  sets.forEach((b,row)=>b.skills.forEach((k,i)=>Object.assign(k,{set:b.id,src:b.src,extra:i>7,icon:i>7?48+['khong-thu','vo-kiem','van-hoa','doan-kiem'].indexOf(k.id):row*8+i})))
  const skills=sets.flatMap(b=>b.skills),kids=Object.fromEntries(skills.map(k=>[k.id,k]))
@@ -228,38 +230,41 @@ const BiTich=(()=>{
  const slots=(s,active)=>SLOTS[realm(s)][+!!active]
  const worn=(b,id)=>!!b.phap&&(b.phap.bi.includes(id)||b.phap.chu.includes(id))
  const readable=(s,id)=>kids[id].rank<=LEARN[realm(s)]
- // Đọc một tàn quyển: học skill, hoặc lên một trọng. Trả về trọng mới, 0 khi không đọc được.
+ const fee=(s,id)=>FEE[level(s,id)]||0
+ const canRead=(s,id)=>!!kids[id]&&level(s,id)<TOP&&readable(s,id)&&s.sach.tq[id]>=fee(s,id)
+ // Đọc tàn quyển: học skill, hoặc lên một trọng. Trả về trọng mới, 0 khi không đọc được.
  function read(s,id){
   const d=s.sach
-  if(!(d.tq[id]>0)||!readable(s,id)||level(s,id)>=TOP)return 0
-  if(!--d.tq[id])delete d.tq[id]
+  if(!canRead(s,id))return 0
+  if(!(d.tq[id]-=fee(s,id)))delete d.tq[id]
   return d.sk[id]=level(s,id)+1
  }
  const teach=(s,id,floor)=>{for(const k of set(id).skills)s.sach.sk[k.id]=Math.max(level(s,k.id),floor)}
  // Đọc quyển Cam: 1 là Cam, 2 là Đỏ, 3 là dư nên đổi ra vé, 0 khi chưa đọc được.
- const OVER=20
- const bookOpen=(s,id)=>s.sach.qc[id]>0&&realm(s)>=((s.sach.bo[id]||0)===1?2:1)
+ const OVER=10
+ const bookOpen=(s,id)=>s.sach.qc[id]>=(s.sach.bo[id]===1?RED:1)&&realm(s)>=(s.sach.bo[id]===1?2:1)
  function readBook(s,id){
   const d=s.sach,has=d.bo[id]||0
   if(!bookOpen(s,id))return 0
-  if(!--d.qc[id])delete d.qc[id]
+  if(!(d.qc[id]-=has===1?RED:1))delete d.qc[id]
   if(has>1){s.tickets+=OVER;return 3}
   d.bo[id]=has+1;teach(s,id,has?TOP:3)
   return has+1
  }
- // Gom đủ 8 tàn quyển của một bộ thì tự hợp thành quyển Cam, không mất gì.
+ // Cả 8 skill của một bộ tới trọng RIPE thì hợp thành quyển Cam, không mất gì.
  const gathered=(s,id)=>set(id).skills.filter(k=>!k.extra&&level(s,k.id)).length
- const canBind=(s,id)=>!s.sach.bo[id]&&realm(s)>0&&gathered(s,id)===8
+ const ripe=(s,id)=>set(id).skills.filter(k=>!k.extra&&level(s,k.id)>=RIPE).length
+ const canBind=(s,id)=>!s.sach.bo[id]&&realm(s)>0&&ripe(s,id)===8
  function bind(s,id){
   if(!canBind(s,id))return false
   s.sach.bo[id]=1;teach(s,id,3)
   return true
  }
- // Tàn quyển của skill đã đủ trọng: hai cuốn đổi một vé.
+ // Tàn quyển của skill đã đủ trọng: SWAP cuốn đổi một vé.
  const surplus=s=>Object.entries(s.sach.tq).filter(([id])=>level(s,id)>=TOP).reduce((n,[,v])=>n+v,0)
  function trade(s){
-  let left=surplus(s)&~1
-  const ve=left/2
+  const ve=Math.floor(surplus(s)/SWAP)
+  let left=ve*SWAP
   for(const id of Object.keys(s.sach.tq))if(left&&level(s,id)>=TOP){const n=Math.min(left,s.sach.tq[id]);left-=n;if(!(s.sach.tq[id]-=n))delete s.sach.tq[id]}
   s.tickets+=ve
   return ve
@@ -480,9 +485,9 @@ const BiTich=(()=>{
  const ramp=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u))
  const bulk=n=>n<=10?1:n<=20?ramp(2,4,(n-11)/9):n<=30?ramp(4,8,(n-21)/9):ramp(8,10,(n-31)/29)
  // Tàn quyển đọc được ngay, quyển Cam đọc được, bộ gom đủ.
- const unread=s=>Object.keys(s.sach.tq).filter(id=>readable(s,id)&&level(s,id)<TOP)
+ const unread=s=>Object.keys(s.sach.tq).filter(id=>canRead(s,id))
  const ready=s=>unread(s).length>0||sets.some(b=>bookOpen(s,b.id)||canBind(s,b.id))
- return {ranks,colors,STEPS,MOST,TOP,HEART,SLOTS,CRAFT,LEARN,MAIN,SPARE,SCRAPS,PITY,CAM,LUCK,ODDS,FOCUS,GIFTS,OVER,LINES,sets,set,skills,kids,books,book,pages,byId,fresh,bare,legacy,valid,validWorn,attach,refund,
+ return {ranks,colors,STEPS,MOST,TOP,HEART,SLOTS,CRAFT,LEARN,MAIN,SPARE,SCRAPS,PITY,CAM,LUCK,ODDS,FOCUS,GIFTS,OVER,RED,RIPE,SWAP,fee,canRead,ripe,LINES,sets,set,skills,kids,books,book,pages,byId,fresh,bare,legacy,valid,validWorn,attach,refund,
   level,slots,worn,readable,read,bookOpen,readBook,gathered,canBind,bind,surplus,trade,wear,wearSet,heart,count4,follow,line,climb,rise,force,lead,
   rankOf,reach,task,waiting,count,learn,gain,give,scraps,draw,fuse,fuseAll,reward,choose,value,spirit,arts,worth,saving,skill:craftSkill,body,say,sayHeart,tell,copies,mergeable,bulk,unread,ready,
   // Skill học được ngoài skill có sẵn.

@@ -31,7 +31,7 @@ Thần thức là ngân sách chung cho kiếm, phù, khôi lỗi, pháp bảo. 
 | Màn đột phá bốn cảnh giới, điều kiện lên Hóa Thần (`PEAK`, `proof` trong js/path.js) | js/dot-pha.js, css/dot-pha.css, `case 'rise'` trong js/road.js. docs/Dot-pha.md |
 | Linh căn: trắc bằng 3 câu hỏi, màu và sức của đòn tay, lợi thế nghề | js/linh-can.js (số liệu), js/trac-linh.js (màn trắc), css/linh-can.css, `rootTouch` trong js/road.js, lưu ở `s.root`. Luật và số: docs/Linh-can.md |
 | Bảy chỉ số, trang bị 8 ô, linh nang, cường hóa, tẩy luyện | js/gear.js + css/gear.css. Luật và số: docs/Bay-chi-so.md |
-| Người vái ở Lư hương, ×10 phân thân mười người | js/cung-bai.js (chỗ đứng `cast`, nhịp khung `own`), `paintShrine` và `case 'bow'` trong js/road.js. Hình riêng: hero-vai-rN, khoi-phan-than; thiếu thì mượn hàng quỳ lạy của hero-rest-rN |
+| Người vái ở Lư hương, ×10 phân thân mười người | js/cung-bai.js (chỗ đứng `cast`, nhịp khung `own`), `paintShrine` và `case 'bow'` trong js/road.js. Hình riêng: hero-vai-rN, khoi-phan-than; thiếu thì đứng thở |
 | Độ sâu map, địa khí, thủ vệ | js/path.js (RoadCore.enemy, descend, ascend), js/road.js (step) |
 | Pháp bảo bản mệnh (mở ở Kết Đan) | js/benmenh.js + css/benmenh.css, lưu ở `s.bond`. Luật và số: docs/Phap-bao-ban-menh.md |
 | Phù lục (10 loại, hai ô), phi kiếm chọn mục tiêu, ba thế đánh | js/phu-luc.js (số liệu), `throwCharm`, `charmLands`, `paintCharm`, `pickFoe` trong js/road.js, `paintScene` trong js/road.js, `point`, `toss`, `palm` trong js/motion.js, lưu ở `s.stock`, `b.spell`, `b.aid`, `s.phu`. Luật và số: docs/Phu-luc.md |
@@ -40,7 +40,8 @@ Thần thức là ngân sách chung cho kiếm, phù, khôi lỗi, pháp bảo. 
 | Quái thường trúng đòn, giật lùi, lóe sáng, ngã | `flinch`, `recoil`, `pale`, `clinging` trong js/road.js. Luật và số: docs/Trung-don.md |
 | Phi kiếm, pháp bảo | js/equipment.js, js/relic-battle.js, js/armory-ui.js |
 | Đan phương, dược viên | js/crafting.js, js/garden.js |
-| Động tác nhân vật, kiếm | js/motion.js, js/realm-art.js |
+| Hình nhân vật (một chỗ vẽ duy nhất, 5 cảnh giới) | js/nhan-vat.js (`LinhNguoi.draw`, `stand`, `sit`; tờ `hv-rN-<động tác>`, ô 512, chân ở 256,442), ảnh đại diện `mat-rN`. Nhận hình mới: `python3 tools/nhan_vat.py <folder PNG>`. Luật và điểm tay: docs/Nhan-vat.md |
+| Động tác lúc đánh, giờ ra tay | js/motion.js; js/realm-art.js chỉ còn hiệu ứng mực |
 | Tải tài nguyên, màn loading | js/loading.js, css/loading.css, js/asset-list.js; sw.js giữ ảnh trên máy người chơi |
 | Hệ thống cũ (bản đồ GPS, Tháp) còn được màn chính dùng chung dữ liệu | js/world.js, js/travel.js, js/game.js, js/systems.js |
 
@@ -68,7 +69,7 @@ Game tải hết tài nguyên rồi mới mở, nên dung lượng ảnh là th�
 
 ## Ghép hình mới từ LinhSon-Design
 
-Bỏ file vào `assets/sprites/moi/` đúng tên trong `LinhSon-Design/cong-cu/spec.json`, chạy `python3 tools/nen_anh.py` là game tự dùng. Thiếu file nào thì giữ hình cũ. Danh sách chỗ cắm: js/art-slots.js (cảnh rèn, vẽ phù, lửa khói lò đan, khôi lỗi, đột phá, map-01…06, mob-*). Riêng `hero-strike-*`, khung máu và các icon HUD chưa có chỗ cắm, cần đo tọa độ khi có file.
+Bỏ file vào `assets/sprites/moi/` đúng tên trong `LinhSon-Design/cong-cu/spec.json`, chạy `python3 tools/nen_anh.py` là game tự dùng. Thiếu file nào thì giữ hình cũ. Danh sách chỗ cắm: js/art-slots.js (cảnh rèn, vẽ phù, lửa khói lò đan, khôi lỗi, đột phá, map-01…06, mob-*). Riêng khung máu và các icon HUD chưa có chỗ cắm, cần đo tọa độ khi có file. Hình nhân vật đi đường riêng, xem docs/Nhan-vat.md.
 
 css/readable.css nạp sau cùng, giữ các chỉnh sửa theo góp ý tester 22/12/2026.
 

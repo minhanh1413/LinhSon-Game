@@ -77,7 +77,7 @@ window.XemThu=(()=>{
   },
   phu:{name:'Phù lục',
    list:()=>PhuLuc.ids.map(id=>({id,name:PhuLuc.list[id].name,skill:PhuLuc.list[id].text,note:PhuLuc.list[id].slot==='tro'?'Trợ phù':'Công phù'})),
-   files:id=>[...PhuLuc.art(id),'kiem-khi','tr-choang',...['ngu','tay'].map(n=>'hero-'+n+'-r'+want.realm)].map(moi),
+   files:id=>[...PhuLuc.art(id),'kiem-khi','tr-choang',...LinhNguoi.acts.map(a=>LinhNguoi.name(want.realm,a))].map(moi),
    use(){P.s.threshold=1;P.s.stock.fill(999)},
    // Đeo phù đúng một nhịp rồi tháo ra, nên mỗi lần bấm chỉ tung một lá. Hồi Xuân bỏ điều kiện mất máu.
    gate(id){
@@ -99,7 +99,7 @@ window.XemThu=(()=>{
     // Bốn cách mở dần, ép ra ngay nhịp của nó để khỏi phải chờ đúng thế trận.
     ...DonTay.modes.map((v,i)=>({id:'cach-'+i,name:v.name,skill:'Mở ở cấp '+v.from,note:'',soon:false})).filter((v,i)=>DonTay.modes[i].from>1)],
    rank:id=>typeof id==='number'?id:DonTay.tier(DonTay.modes[id.slice(5)].from),
-   files:id=>[...handArt(groups.tay.rank(id)),'hero-tay-r'+want.realm].map(moi),
+   files:id=>[...handArt(groups.tay.rank(id)),...LinhNguoi.acts.map(a=>LinhNguoi.name(want.realm,a))].map(moi),
    use(id){
     P.build().phap=BiTich.bare()
     P.build().spell=P.build().aid=0

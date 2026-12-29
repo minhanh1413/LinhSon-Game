@@ -7,16 +7,11 @@ images=sorted(p.relative_to(root).as_posix() for p in (root/'assets/sprites').rg
 have={Path(f).stem for f in images if '/moi/' in f}
 # Artwork of retired systems stays on disk, outside the boot queue.
 retired=re.compile(r'''sprites/(?:worldland|sea|ocean|flight|ride|terrain|valley|zen|vandu|magic|azure|hero|jade|relic-fx
- |idle-charms|van-hero|kiem_thuan_fx|cast01_\w+|combo_[\w-]+|fx_(?:body|puppet|sword)|van-rank\d[bcd]|preview_\d+|aura|idle-adept
+ |idle-charms|kiem_thuan_fx|cast01_\w+|combo_[\w-]+|fx_(?:body|puppet|sword)|preview_\d+|aura
  |zen-\w+|env-(?:breeze|ripple)|forge-(?:heat|quench)|hit-(?:boss-death|break|execution|explosion|shield|puppet)-[abc]
  |status-(?!crit)[\w-]+|hud-(?:avatar|button-\w+|crafting|panel|pity|slider|tab|tooltip)
- |icon-(?:active|arts|book|branch|fortune|link|mount|run|unlock)|dt-(?:chuong|bao)-\d)\.''',re.X)
+ |icon-(?:active|arts|book|branch|fortune|link|mount|run|unlock)|dt-(?:chuong|bao)-\d|hero-(?:rest|strike|tay|ngu)-r\d)\.''',re.X)
 images=[f for f in images if not (retired.search(f) if '/design/' not in f and '/moi/' not in f else retired.search('sprites/'+Path(f).name))]
-# Older body sheets only return for a realm whose painted sheets are missing.
-def replaced(f):
- rank=re.search(r'/motion/(?:sword|motion)-r(\d)-',f)
- return rank and {'hero-strike-r'+rank[1],'hero-rest-r'+rank[1]}<=have
-images=[f for f in images if not replaced(f)]
 # The same for a boss: its older sheet is only read when a painted one is missing.
 def repainted(f):
  n=re.search(r'/vandao/vd-(\d\d)\.',f)

@@ -12,6 +12,7 @@ window.LinhMotion=(()=>{
  // Keep the V15 silhouette at 64 logical pixels, anchored at the feet.
  const bodyScale=(c,i,size)=>c.bodyPx?size*64/(84*c.bodyPx[i]):size/(c.cell||128)
  function sprite(ctx,c,i,x,y,size,flip,alpha=1){
+  if(c.painted)return Nguoi.draw(ctx,c.sheet,c.painted,c.frames[i],x,y,size*512*64/(84*400),{flip,alpha})
   const img=window.LinhLoad.image(c.src||'assets/sprites/motion/'+c.sheet+'.webp')
   // Sheets outside the boot queue arrive on first use.
   if(!img.naturalWidth){if(!img.src)img.src=c.src||'assets/sprites/motion/'+c.sheet+'.webp';return false}
@@ -23,63 +24,84 @@ window.LinhMotion=(()=>{
   ctx.restore()
   return true
  }
- // Full-body sheets: hero-strike-rN holds four attacks, hero-rest-rN an idle loop
- // above a kneeling bow (js/cung-bai.js). Until a realm's file exists, its older clips keep playing.
- // Palm at frames 3 and 4 of each row, relative to the feet in the 256 px cell.
- const kinds=['throw','slam','sweep','power']
- const palms=[
-  [[93,-125,93,-126],[70,-124,67,-56],[67,-99,83,-132],[67,-126,67,-126]],
-  [[94,-121,89,-123],[69,-86,57,-59],[70,-72,95,-131],[70,-123,71,-121]],
-  [[86,-122,82,-122],[63,-135,68,-106],[83,-94,75,-133],[66,-121,67,-121]],
-  [[88,-121,86,-120],[61,-65,71,-77],[78,-125,81,-125],[69,-120,69,-119]],
-  [[96,-128,95,-129],[76,-68,71,-65],[77,-134,81,-135],[70,-108,71,-128]]
- ]
- const attackFor={cut:'slam',converge:'slam',sweep:'sweep',dance:'sweep',array:'power',seal:'power',burst:'power'}
- const painted={}
- // order and times replace the plain left-to-right play of a row; the palm leaves at release.
- function sheet(name,row,ms,hand,loop=false,n=8,order=null,times=null,release=null){
-  if(!window.LinhSlots?.has(name))return null
-  const src=window.LinhSlots.url(name)
-  if(!window.LinhLoad.image(src).naturalWidth)return null
-  return painted[name+row]??={sheet:name,src,row,cols:8,cell:256,pivot:[128,221],frames:order||Array.from({length:n},(_,i)=>i),
-   frameMs:times||Array(n).fill(ms/n),ms,loop,releaseMs:release??(loop?null:n>8?ms/2:ms*3/8),bodyPx:Array(n).fill(200),
-   hand:Array.from({length:n},(_,i)=>{const [x,y]=hand[i]||hand[0];return [128+x,221+y]})}
+ // The painted hero, one set of sheets per realm: see js/nhan-vat.js. Hands are where the fingertips are,
+ // in the 512 px cell whose feet stand at (256,442). Frames before `hit` are the wind-up; the blade, the
+ // paper or the qi leaves when `hit` begins.
+ const Nguoi=window.LinhNguoi
+ const rest=[300,258]
+ // Fingertips on the frame that lets go, by realm.
+ const tips={
+  chuong1:[[423,203],[443,195],[437,192],[410,189],[389,146]],
+  chuong2:[[425,192],[422,190],[437,198],[400,172],[408,140]],
+  chuong3:[[423,208],[408,216],[409,197],[402,199],[386,147]],
+  kiem:[[444,183],[375,194],[418,195],[384,186],[416,131]],
+  phu:[[360,142],[399,105],[386,139],[397,133],[395,92]]}
+ // Where the qi gathers while the arm draws back: [frame, x, y], straight lines in between.
+ const gathers={
+  chuong1:[[[1,332,303],[2,352,279],[3,324,311],[4,324,262],[5,332,262],[6,389,225]],[[1,350,300],[4,358,307],[5,340,243],[6,422,205]],
+   [[1,366,287],[4,366,287],[5,392,230],[6,417,210]],[[1,330,292],[4,346,294],[5,392,223],[6,397,200]],[[1,240,240],[2,307,225],[4,371,210],[5,379,164],[6,346,154]]],
+  chuong2:[[[1,338,303],[2,352,276],[3,389,307],[5,381,303],[6,389,209]],[[2,218,282],[3,133,269],[4,154,184],[5,346,218],[6,392,200]],
+   [[2,371,230],[4,358,210],[5,302,230],[6,389,195]],[[2,212,294],[3,218,287],[4,123,195],[5,340,205],[6,389,197]],[[2,282,218],[4,294,218],[5,366,212],[6,384,184]]],
+  chuong3:[[[1,358,246],[2,295,283],[4,297,287],[5,338,256],[6,285,268],[7,268,281],[10,277,281],[11,369,225],[12,379,219]],
+   [[1,366,265],[2,373,258],[3,283,287],[5,276,301],[6,208,280],[10,208,280],[11,373,233],[12,380,226]],
+   [[1,391,247],[3,391,247],[4,265,269],[6,233,280],[10,233,280],[11,391,208],[12,391,200]],
+   [[1,376,247],[2,376,247],[3,308,258],[5,308,258],[6,172,269],[9,172,269],[10,340,233],[11,391,215],[12,387,208]],
+   [[1,229,211],[3,344,222],[5,344,222],[6,305,208],[9,305,208],[10,308,222],[11,337,179],[12,326,179]]]}
+ function drawn(points,i){
+  let a=points[0],b=a
+  for(const p of points){b=p;if(p[0]>=i)break;a=p}
+  const u=b[0]>a[0]?clamp((i-a[0])/(b[0]-a[0]),0,1):0
+  return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]
  }
- const strike=(rank,id,row=kinds.indexOf(attackFor[id]||'throw'))=>{
-  const [a,b,c,d]=palms[rank][row],rest=[22,-92]
-  return sheet('hero-strike-r'+rank,row,600,[rest,rest,[a/2,b],[a,b],[c,d],[c/2,d],rest,rest])
- }
- // One body for each art, so a glance tells them apart. hero-ngu-rN: blades answer a pointing
- // finger, charms are flung at the sky. hero-tay-rN: three palms. Sixteen frames run over two rows.
- // Hand positions are where the fingertips are on the frame that lets go.
- const rest=[22,-92]
- const tips=[[107,-125],[95,-125],[85,-125],[89,-125],[91,-125]]
- const flung=[[-21,-209],[-21,-196],[-21,-189],[-21,-190],[-21,-188]]
- const reach=[[[89,-128],[96,-98],[85,-122]],[[81,-124],[67,-121],[75,-118]],[[83,-122],[90,-112],[85,-119]],[[90,-116],[77,-103],[78,-115]],[[84,-121],[76,-59],[85,-119]]]
  const sum=times=>times.reduce((a,b)=>a+b,0)
- // hit is the frame of release or contact; the frames before it add up to the wind-up.
- function act(name,row,times,hit,at,draw=null){
-  const n=times.length
-  return sheet(name,row,sum(times),Array.from({length:n},(_,i)=>i>=hit&&i<hit+5?at:i<hit&&draw?draw[i]:rest),false,n,null,times,sum(times.slice(0,hit)))
+ const held=(n,ms)=>Array(n).fill(ms)
+ const painted={}
+ // Null until the sheet is there; asking for it starts the download.
+ function sheet(name,times,hands,{loop=false,release=null,from=0,total=times.length,key=name}={}){
+  if(!Nguoi?.image(name))return null
+  return painted[key]??={sheet:name,painted:total,cell:512,pivot:[256,442],row:0,frames:times.map((_,i)=>from+i),
+   frameMs:times,ms:sum(times),loop,releaseMs:release,bodyPx:held(times.length,400),hand:hands}
  }
- const point=rank=>act('hero-ngu-r'+rank,0,[20,35,40,40,45,45,45,120,70,70,70,70,50,50,45,45],7,tips[rank])
- const toss=rank=>act('hero-ngu-r'+rank,2,[25,55,60,60,60,65,55,90,60,60,60,60,70,50,45,45],7,flung[rank])||strike(rank,null,1)
- // Where the qi gathers on each frame before the push: the raised palm, the hand drawn back, both hands at the belt.
- const gathers=[[[22,-92],[4,-84],[47,-110]],[[22,-92],[4,-84],[-60,-116]],
-  [[22,-92],[-13,-84],[-10,-84],[-6,-84],[6,-86],[60,-92],[83,-112]]]
- // The wind-up is long enough to watch the qi grow. A whole blow still fits between two blows.
- const palmMs=[[50,80,100,110,90,60,50,40],[60,110,130,110,90,60,40,40],[50,60,70,80,90,90,80,90,60,50,40,20,10,10,10,20]]
- const palm=(rank,kind)=>{
-  const k=['throw','sweep','power'].indexOf(kind)
-  return act('hero-tay-r'+rank,k,palmMs[k],k===2?7:3,reach[rank][k],gathers[k])
+ // The hand stays out for eight frames after the hit, then drops.
+ function act(rank,id,times,hit){
+  const at=tips[id][rank],draw=gathers[id]?.[rank]
+  return sheet(Nguoi?.name(rank,id),times,times.map((_,i)=>i>=hit&&i<hit+8?at:i<hit&&draw?drawn(draw,i):rest),{release:sum(times.slice(0,hit))})
  }
- const gesture=(rank,id)=>id==='seal'&&toss(rank)||point(rank)||strike(rank,null,0)||window.SwordClips?.['r'+rank]?.[id]
- const idle=rank=>sheet('hero-rest-r'+rank,0,1280,[[22,-92]],true)
+ // Every wind-up keeps the length the fight was tuned to: .27 s for a blade, .34, .41 and .52 for the palms,
+ // and paper is in the air at .37 (TOSS.up in road.js). A whole palm fits between two blows.
+ const ms={
+  chuong1:[...held(6,48),52,90,...held(8,36)],
+  chuong2:[...held(6,58),62,90,...held(8,33)],
+  chuong3:[...held(13,40),80,...held(10,22)],
+  kiem:[...held(5,24),...held(6,25),120,...held(12,39)],
+  phu:[...held(5,32),...held(5,33),35,90,...held(12,36)]}
+ const hitAt={chuong1:7,chuong2:7,chuong3:13,kiem:11,phu:11}
+ const play=(rank,id)=>act(rank,id,ms[id],hitAt[id])
+ const point=rank=>play(rank,'kiem')
+ const toss=rank=>play(rank,'phu')
+ const palm=(rank,kind)=>play(rank,{throw:'chuong1',sweep:'chuong2',power:'chuong3'}[kind])
+ const gesture=(rank,id)=>id==='seal'?toss(rank):id==='burst'?palm(rank,'power'):point(rank)
+ const idle=rank=>sheet(Nguoi?.name(rank,'dung'),held(16,100),held(16,rest),{loop:true})
+ // The same body in a longer move, for a cast whose own sheet has not arrived.
+ function slow(rank,id,total,release){
+  const c=play(rank,id)
+  if(!c)return null
+  const k=hitAt[id],before=release/k,after=(total-release)/(c.frames.length-k)
+  return painted[c.sheet+total]??={...c,frameMs:c.frames.map((_,i)=>i<k?before:after),ms:total,releaseMs:release}
+ }
  // Long cast of a bonded relic, one sheet per realm. Nothing else may cut it short.
  // The wheel comes back to the hand, so that cast runs longer.
- const bonded=(rank,file)=>sheet('hero-bao-r'+rank+'-'+file,0,file==='luan'?2200:1600,[[22,-92]],false,16)
- // The six great arts of the high manuals: a seal and a point to the sky, or both palms pushed out.
- const great=(rank,push)=>act('hero-chieu-r'+rank,push?2:0,push?[40,45,50,55,60,60,55,45,45,110,80,70,60,55,50,50]:[40,40,45,45,50,50,50,50,55,60,120,80,70,60,50,50],push?9:10,push?[102,-115]:[95,-85])
+ const bonded=(rank,file)=>{
+  const total=file==='luan'?2200:1600
+  return sheet('hero-bao-r'+rank+'-'+file,held(16,total/16),held(16,rest),{release:total/2})||slow(rank,file==='an'?'chuong3':'kiem',total,total/2)
+ }
+ // The great arts of the high manuals: a seal and a point to the sky, or both palms pushed out.
+ const reach=[[[401,105],[418,125],[431,144],[404,54]],[[432,210],[412,209],[436,193],[431,128]]]
+ const great=(rank,push)=>{
+  const times=push?[40,45,50,55,60,60,55,45,45,110,80,70,60,55,50,50]:[40,40,45,45,50,50,50,50,55,60,120,80,70,60,50,50],hit=push?9:10
+  return sheet('hero-chieu-r'+rank,times,held(16,reach[+push][rank-1]||reach[+push][0]),{release:sum(times.slice(0,hit)),from:push?16:0,total:32,key:'chieu'+rank+push})||
+   slow(rank,push?'chuong3':'phu',sum(times),sum(times.slice(0,hit)))
+ }
  // Paths follow the order of the twelve curves in road.js.
  const gestures=['cut','point','sweep','guide','orbit','dance','array','seal','remote','converge','recall','burst']
  function create(grounded=false){
@@ -101,7 +123,8 @@ window.LinhMotion=(()=>{
     // The finger does not follow every blade, or the bare hands would never be seen.
     if(!volley&&t-pointed<1.15)return
     const id=gestures[path]||'point'
-    const clip=gesture(rank,id)||sets['r'+rank].sword
+    const clip=gesture(rank,id)
+    if(!clip)return
     if(lead>clip.releaseMs/1000)return
     // One follow-through per short group. Each blade still emits a hand cue.
     if(volley?.released&&t-volley.at<Math.min(.34,(volley.clip.ms-volley.clip.releaseMs)/1000)){
@@ -126,11 +149,10 @@ window.LinhMotion=(()=>{
   // One bare-handed blow: point, sweep or push. Blades, charms and relics come first.
   // Returns seconds until the arm is out, or null while the body is busy.
   // pace below 1 shortens the whole blow for a faster fighter.
-  function hand(t,kind,armed=false,pace=1){
+  function hand(t,kind,pace=1){
    if(!grounded||rank<0||!move||move.bond&&t<move.until)return null
    if(volley&&!(volley.released&&t-volley.at>=.32)||!['guard','hand'].includes(move.id)&&t-move.t<(move.id==='charm'?.72:.35))return null
-   // On the older sheet a lone finger belongs to the blades, so it becomes a palm.
-   const raw=palm(rank,kind)||strike(rank,null,kinds.indexOf(armed&&kind==='throw'?'sweep':kind))
+   const raw=palm(rank,kind)
    if(!raw)return null
    const c=pace<1?{...raw,ms:raw.ms*pace,frameMs:raw.frameMs.map(v=>v*pace),releaseMs:raw.releaseMs*pace}:raw
    volley=null
@@ -192,11 +214,11 @@ window.LinhMotion=(()=>{
    if(!move)return null
    if(grounded){
     // Keep the same costume and empty hands between volleys, including support casts.
-    const support={guard:'point',charm:'seal',relic:'burst'}[move.id]
-    const waiting=!volley&&move.id==='guard',loop=waiting&&idle(rank)
-    const c=move.bond||move.id==='hand'&&!volley?move.c:loop||volley?.clip||(support==='burst'?strike(rank,null,3):0)||gesture(rank,support)||move.c
-    const rest=waiting&&!loop&&c.cell!==128
-    const elapsed=volley?clamp(c.releaseMs+(t-volley.at)*1000,0,c.ms):rest?0:(t-move.t)*1000
+    const support={charm:'seal',relic:'burst'}[move.id]
+    // A gesture still on its way from the network leaves the hero breathing; the older bodies never return.
+    const c=move.bond||move.id==='hand'&&!volley?move.c:volley?.clip||support&&gesture(rank,support)||idle(rank)
+    if(!c)return {time:t,id:move.id,c:null,i:0,x:70,y:387,ground:387,h:0,u:0,hand:[77,353],release:null}
+    const elapsed=volley?clamp(c.releaseMs+(t-volley.at)*1000,0,c.ms):(t-move.t)*1000
     const i=frame(c,still?0:elapsed),hand=c.hand[i],scale=bodyScale(c,i,84)
     const x=70,y=387
     return {time:t,id:volley?'sword':move.id,gesture:volley?.id,release:volley?.released?volley.last:null,c,i,x,y,ground:y,h:0,
@@ -240,7 +262,7 @@ window.LinhMotion=(()=>{
    return {time:t,id:name,c:pose,u:pose===c?u:elapsed/pose.ms,i,x:xx,y,h,ground,hide,tele:pose===c&&tele,hand:[xx+(hand[0]-64)*scale*(anchor?.flip?-1:1),y+(hand[1]-111)*scale]}
   }
   function draw(ctx,s,size=84,flip=false,still=false,anchored=false){
-   if(!s)return false
+   if(!s?.c)return false
    const {id,c,u,i,x,y,ground,tele}=s
    const fx=(key,age,xx,yy,ratio=.88)=>{
     const clip=sets.fx[key]
@@ -267,12 +289,7 @@ window.LinhMotion=(()=>{
    }
    return drawn
   }
-  // The breathing pose alone, for the character sheet.
-  function rest(ctx,rank,t,x,y,size){
-   const c=idle(rank)
-   return !!c&&sprite(ctx,c,frame(c,t*1000),x,y,size)
-  }
-  return {update,sample,draw,reset,sword,hand,rest}
+  return {update,sample,draw,reset,sword,hand}
  }
  return {create,frame}
 })()

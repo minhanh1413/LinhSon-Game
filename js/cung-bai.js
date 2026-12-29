@@ -2,7 +2,7 @@
 // Người cúng ở Lư hương. Cúng một nén thì một người vái, từ hai nén thì phân thân,
 // tối đa mười người, mỗi người một kiểu. Thưởng đã cộng ngay lúc bấm, đây chỉ là hình.
 // Hình riêng: hero-vai-rN (hàng 0-1 vái chính, 2 vái lia lịa, 3 ngủ gật) và khoi-phan-than.
-// Thiếu hình thì mượn dáng quỳ lạy ở hàng 1 của hero-rest-rN và khói của motion-fx.
+// Lúc rảnh thì đứng thở bằng hv-rN-dung. Thiếu hình khói thì mượn motion-fx. Người vẽ qua js/nhan-vat.js.
 const CungBai=(()=>{
  const MAX=10
  const even=(from,n,ms)=>Array.from({length:n},(_,i)=>[from+i,ms])
@@ -11,12 +11,6 @@ const CungBai=(()=>{
   chinh:[60,70,70,200,70,70,90,130,110,70,70,90,150,420,160,90].map((ms,i)=>[i,ms]),
   voi:[...even(16,8,62),...even(16,8,62),...even(16,8,62),...even(16,8,62)],
   ngu:[[24,260],[25,240],[26,280],[27,760],[28,300],[29,300],[30,170],[31,240]]
- }
- const borrowed={
-  chinh:[[1,170],[2,120],[3,150],[4,420],[5,170],[4,380],[5,170],[6,120],[7,120]],
-  voi:[[1,90],[2,80],...Array.from({length:6},()=>[[3,90],[4,130]]).flat(),[5,90],[6,90],[7,90]],
-  // Lạy xuống rồi ngủ luôn, tới lúc giật mình thì bật dậy.
-  ngu:[[1,200],[2,170],[3,240],[4,2050],[5,70],[6,60],[7,320]]
  }
  // Chỗ đứng: bên trái (-1) hay phải (1) lư, xa giữa bao nhiêu, chân cao bao nhiêu, cỡ người, trễ bao nhiêu giây.
  // Người đầu là bản thân, không bao giờ tan. `lac` là đứa vái nhầm hướng một lúc mới quay lại.
@@ -37,18 +31,16 @@ const CungBai=(()=>{
   for(const [i,d] of list){if(ms<d)return i;ms-=d}
   return list[list.length-1][0]
  }
- return {MAX,own,borrowed,cast,span,at}
+ return {MAX,own,cast,span,at}
 })()
 function cungBai({slots,rank,still}){
- const {MAX,own,borrowed,cast,span,at}=CungBai,PUFF=.45,FADE=.75,FOOT=16,TURN=.9
+ const {MAX,own,cast,span,at}=CungBai,Nguoi=window.LinhNguoi,PUFF=.45,FADE=.75,FOOT=16,TURN=.9
  const folk=cast.map(()=>null) // {born, act, gone}, tính theo đồng hồ của màn chính
  const image=src=>{const img=window.LinhLoad?.image(src);return img?.naturalWidth?img:null}
  const sheet=name=>slots?.has(name)?image(slots.url(name)):null
- const book=()=>sheet('hero-vai-r'+rank())?own:borrowed
  function offer(n,t){
-  const set=book()
   for(let i=0;i<Math.min(MAX,n);i++){
-   const v=cast[i],long=span(set[v.kind]),old=folk[i]
+   const v=cast[i],long=span(own[v.kind]),old=folk[i]
    // Bấm dồn thì vái nốt nhịp đang dở rồi vái thêm, không giật về khung đầu.
    if(old&&t<old.gone)old.gone=old.act+(Math.floor(Math.max(0,t-old.act)/long)+2)*long
    else{
@@ -71,22 +63,21 @@ function cungBai({slots,rank,still}){
  }
  // w và h là cỡ khung cảnh theo px màn hình. Lư ở giữa, chân lư cách đáy khung FOOT px để khói không bị cắt.
  function paint(c,w,h,t){
-  const set=book(),vai=set===own&&sheet('hero-vai-r'+rank()),calm=sheet('hero-rest-r'+rank())
+  const vai='hero-vai-r'+rank(),ready=!!Nguoi.image(vai)
   c.clearRect(0,0,w,h);h-=FOOT
-  if(!calm)return
   const half=Math.min(w/2-4,h*.98),tall=Math.min(h*.5,112)
   const row=cast.map((v,i)=>({v,i,f:folk[i]})).filter(({i,f})=>!i||!still()&&f&&t>=f.born&&t<f.gone+PUFF)
   for(const {v,i,f} of row.sort((a,b)=>a.v.y-b.v.y)){
    const body=tall*v.size,x=w/2+v.side*half*v.x,y=h*v.y
    const busy=!still()&&f&&t>=f.act&&t<f.gone
-   const list=set[v.kind],age=busy?(t-f.act)%span(list):0
+   const list=own[v.kind],age=busy?(t-f.act)%span(list):0
    // Đứa vái nhầm quay lưng về phía lư ở lượt đầu.
    const lost=v.lac&&f&&t<f.act+TURN,flip=(v.side>0)!==!!lost
    const shown=!i||t>=f.born+PUFF*.3&&t<f.gone+FADE*.2
    if(shown){
     c.fillStyle='#1f302b26';c.beginPath();c.ellipse(x,y,body*.27,body*.05,0,0,7);c.fill()
-    const img=busy?vai||calm:calm,frame=busy?at(list,age)+(vai?0:8):still()?0:Math.floor((t+v.late*3)*6.25)%8
-    cell(c,img,frame,8,256,x,y,body*256/200,.5,221/256,flip)
+    if(busy&&ready)Nguoi.draw(c,vai,32,at(list,age),x,y,body*256/200,{flip})
+    else Nguoi.stand(c,rank(),t+v.late*3,x,y,body*256/200,{flip,still:still()})
    }
    if(i){puff(c,0,(t-f.born)/PUFF,x,y,body);puff(c,1,(t-f.gone)/FADE,x,y,body)}
   }

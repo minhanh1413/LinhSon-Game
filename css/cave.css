@@ -101,7 +101,7 @@
 #road .riseRing{order:-1;width:min(48vw,25dvh);height:auto;aspect-ratio:1;position:relative;background:url(../assets/sprites/cave18/rooms/dot-pha/progress-ring-bg.webp) center/contain}
 #road .riseRing:before{content:"";position:absolute;inset:0;background:url(../assets/sprites/cave18/rooms/dot-pha/progress-ring-fill.webp) center/contain;mask:conic-gradient(black var(--fill),transparent 0);pointer-events:none}
 #road.menu13 article .riseRing button[data-r]{width:83%;height:83%;padding:0;border:none;background:#fdf6e7ed;color:#33291c;font-size:13px}
-#road .riseRing img{width:65%;max-height:14dvh;object-fit:contain}
+#road.menu13 .riseRing .portrait{width:56%;height:auto;aspect-ratio:1;border:0;border-radius:50%;box-shadow:none;background-color:transparent}
 #road.menu13 article .pillButtons button[data-r=rise]{background-image:url(../assets/sprites/cave18/rooms/dot-pha/btn-breakthrough.webp)}
 #road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header{justify-content:center;margin-inline:0}
 #road.managing:is(.menu1,.menu2,.menu4,.menu5,.menu7,.menu10,.menu13,.menu19) article header button[data-r=close]:not(.on){position:absolute;left:4px;background:transparent url(../assets/sprites/cave18/ui/shared/UI-11-btn-back.webp) center/contain no-repeat;color:transparent;box-shadow:none}

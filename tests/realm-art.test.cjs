@@ -1,7 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 require('./lib/webp-size.js')
-// The preview page is where every pose is drawn.
-const window={realmPreview:true},files=new Set()
+const window={},files=new Set()
 class Image{
  set src(f){
   assert.deepEqual(webpSize(fs.readFileSync(f)),[512,512])
@@ -16,9 +15,11 @@ const ctx={save(){},restore(){},translate(x,y){assert.equal(x,70);assert.equal(y
   assert.ok([0,128,256,384].includes(sx)&&[0,128,256,384].includes(sy))
   assert.deepEqual([w,h,x,y,dw,dh],[128,128,-42,-42,84,84])
  }}
-for(let rank=0;rank<4;rank++)for(let row=0;row<16;row++)
- for(let u of [0,.2,.5,.9])assert.ok(A.body(ctx,rank,row,u,70,356,84))
-assert.equal(files.size,20)
+for(let id=0;id<16;id++)for(const u of [0,.2,.5,.9])A.effect(ctx,id,u,70,356,84)
+assert.equal(files.size,0,'chưa gọi load thì chưa tải gì')
+A.load()
+for(let id=0;id<16;id++)for(const u of [0,.2,.5,.9])A.effect(ctx,id,u,70,356,84)
+assert.deepEqual([...files],[0,1,2,3].map(i=>'assets/sprites/van-arts'+i+'.webp'),'chỉ tải hiệu ứng, không tải người cũ')
 for(let k=1;k<=9;k++){
  const ctrl=A.controller(),moves=new Set()
  for(let j=0;j<3;j++){

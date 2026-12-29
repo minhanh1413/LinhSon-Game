@@ -48,7 +48,7 @@ const aimed=(n=40)=>{const m=new Map();for(let i=0;i<n;i++){check.tick(.05);for(
 {const [a1]=pack(foe(200)),m=aimed(16);expect(m.get(a1)>=4,'one foe takes them all '+[...m.values()])}
 {const list=pack(foe(150,{hp:1,max:1}),foe(200),foe(230)),m=aimed(16);expect((m.get(list[0])||0)<=2,'no overkill')}
 // Ba thế: ngón tay cho kiếm, vung phù lên trời, chưởng cho tay không. Đánh xen được cả ba.
-window.LinhSlots={has:n=>n.startsWith('hero-strike'),url:n=>n}
+window.LinhSlots={has:n=>n.startsWith('hv-'),url:n=>n}
 b.spell=1;s.stock[1]=1e4
 pack(...[150,180,210,240,270].map(x=>foe(x)))
 const seen={};let charmCut=0,tossed=-9,clock=0
@@ -80,11 +80,11 @@ action('tab9');for(let i=0;i<4;i++)paint()
 }})()
 `+'`)')
 
-// Mọi hình của mọi loại phù và hai sheet động tác của năm cảnh giới phải có trong danh sách ảnh.
+// Mọi hình của mọi loại phù và bộ động tác của năm cảnh giới phải có trong danh sách ảnh.
 {
  const window={};eval(readFile('js/asset-list.js'));eval(readFile('js/phu-luc.js')+';globalThis.Phu=PhuLuc')
  const have=n=>window.LinhAssets.includes('assets/sprites/moi/'+n+'.webp')
- const need=[...Phu.ids.flatMap(Phu.art),'icon-phu','kiem-khi','tr-choang',...[0,1,2,3,4].flatMap(r=>['hero-ngu-r'+r,'hero-tay-r'+r])]
+ const need=[...Phu.ids.flatMap(Phu.art),'icon-phu','kiem-khi','tr-choang',...[0,1,2,3,4].flatMap(r=>['mat-r'+r,...['dung','chuong1','chuong2','chuong3','kiem','phu'].map(a=>'hv-r'+r+'-'+a)])]
  if(!need.every(have))throw Error('thiếu hình '+need.filter(n=>!have(n)))
  print('hình',new Set(need).size)
 }

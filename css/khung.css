@@ -116,14 +116,9 @@
 @keyframes chamKhoi{0%{background-position:28.571% 0}8%{background-position:42.857% 0}16%{background-position:57.143% 0}24%{background-position:71.429% 0}32%{background-position:85.714% 0}40%{background-position:100% 0}48%{background-position:0 100%}56%{background-position:14.286% 100%}64%{background-position:28.571% 100%}72%{background-position:42.857% 100%}80%{background-position:57.143% 100%}88%{background-position:71.429% 100%}94%,100%{background-position:100% 100%}}
 @media(prefers-reduced-motion:reduce){#realm #road button.bung,#road .tuiTo.bung .bagArt{animation:none}#road .cham{display:none}}
 
-/* Ảnh đại diện: ô đầu của tờ hero-rest theo cảnh giới */
-#realm #road .portrait{background-size:1500% auto;background-position:3.1% 8.6%;background-repeat:no-repeat}
+/* Ảnh đại diện mat-rN theo cảnh giới, gắn ở js/art-slots.js */
+#realm #road .portrait{background-size:cover;background-position:center;background-repeat:no-repeat}
 
-#realm #road.ao0 .portrait{background-image:url(../assets/sprites/moi/hero-rest-r0.webp)}
-#realm #road.ao1 .portrait{background-image:url(../assets/sprites/moi/hero-rest-r1.webp)}
-#realm #road.ao2 .portrait{background-image:url(../assets/sprites/moi/hero-rest-r2.webp)}
-#realm #road.ao3 .portrait{background-image:url(../assets/sprites/moi/hero-rest-r3.webp)}
-#realm #road.ao4 .portrait{background-image:url(../assets/sprites/moi/hero-rest-r4.webp)}
 
 /* Bảng Linh nang: túi trên đài, Lư hương ngay dưới */
 #realm #road.menu27.managing article{position:absolute;inset:0 0 calc(70px + var(--day));z-index:30;box-sizing:border-box;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0 14px;border:0;outline:0;border-radius:0;box-shadow:none;background:linear-gradient(#0c1f1a66,#0c1f1ab8),url(../assets/sprites/hud17/cp-01.webp) center/cover;color:var(--kem)}

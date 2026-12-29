@@ -81,16 +81,16 @@ window.LinhLoad=(()=>{
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready)
    .then(r=>r.active.postMessage('fill')).catch(()=>{})
  }
- // Relics, bosses, charms, great arts, a realm's own gestures and the full-screen scenes load only
+ // Relics, bosses, charms, great arts, the hero of other realms and the full-screen scenes load only
  // when they are about to show.
- const later=/\/ky-nhan\/|\/hoat-dong\/(?!hud\.webp)|\/relic-\d|\/moi\/((hero-)?bao-|ch-|pt-|th-|la-|hn-|ph-|mc-|icon-chieu-lon|bo-|(hero-)?(md|tc|kd|na|ht)-|tl-|phu-|hero-(ngu|tay|trac|chieu)-|khoi-(\d|dan)|hk-|icon-linh-can|thu-(long|phuong|ho|cao|truc|loi|bang|cuu|quy|nen|trung|phoi|bao|chieu|dan|no)|vuon-|son-|icon-thu|linh-coc|ky-duyen|nen-(linh-mach|truy-na)|o-linh-mach|giay-truy-na|banner-khai-son|ho-than|hoi-mau)/
+ const later=/\/ky-nhan\/|\/hoat-dong\/(?!hud\.webp)|\/relic-\d|\/moi\/((hero-)?bao-|ch-|pt-|th-|la-|hn-|ph-|mc-|icon-chieu-lon|bo-|(hero-)?(md|tc|kd|na|ht)-|tl-|phu-|hv-|tho-nap|hero-(trac|chieu|vai)-|khoi-(\d|dan)|hk-|icon-linh-can|thu-(long|phuong|ho|cao|truc|loi|bang|cuu|quy|nen|trung|phoi|bao|chieu|dan|no)|vuon-|son-|icon-thu|linh-coc|ky-duyen|nen-(linh-mach|truy-na)|o-linh-mach|giay-truy-na|banner-khai-son|ho-than|hoi-mau)/
  // Fetch ahead without covering the screen. A failure here is met again, and shown, by ensure.
  const quiet=urls=>urls.forEach(url=>fetchAsset(url).then(img=>window.giuHinh?.giu(img)).catch(()=>{}))
  function load(title,urls,boot=false){
   if(boot&&typeof OfflineAudioContext==='function'&&window.LS?.preloadSample){
    for(const name of Object.keys(window.spritePilot||{}))extras.set('SFX/'+name,()=>window.LS.preloadSample(name))
   }
-  const list=[...new Set(boot?[...extras.keys(),...(window.LinhAssets||[]).filter(f=>!later.test(f)),...urls]:urls)]
+  const list=[...new Set(boot?[...extras.keys(),...(window.LinhAssets||[]).filter(f=>!later.test(f)),...window.LinhNguoi?.files(window.LinhNguoi.saved())||[],...urls]:urls)]
   if(!boot&&list.every(url=>ready.has(url)))return Promise.resolve(list.map(image))
   busy++
   const token=++epoch

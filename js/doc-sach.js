@@ -59,7 +59,7 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
   const b=P.build(),h=B.heart(s,b),tam=b.phap.tam,n=tam?B.count4(b,tam):0
   const note=h?'<b>Chân ý '+B.set(h.id).short+'</b><small>Đang chạy</small>':tam?'<b>Chủ tu '+B.set(tam).short+'</b><small>Còn '+(B.HEART-n)+' skill cùng bộ thì mở Chân ý</small>':'<b>Chưa có quyển chủ tu</b><small>Quyển Cam mới có Chân ý</small>'
   return '<div class="vong'+(h?' chay':'')+'"><div class="voTron"'+(slots?.has('vong-cong')?' style="background-image:url('+slots.url('vong-cong')+')"':'')+'>'+
-   '<div class="hStand"><canvas width="256" height="256" aria-hidden="true"></canvas></div>'+[0,1,2,3,4,5].map(i=>ring(i)).join('')+'</div>'+
+   '<div class="hStand"><canvas width="512" height="512" aria-hidden="true"></canvas></div>'+[0,1,2,3,4,5].map(i=>ring(i)).join('')+'</div>'+
    '<div class="voChu">'+ring(0,true)+(tam?btn('trang:bo-'+tam,note).replace('class="','class="voTam '):'<p class="voTam">'+note+'</p>')+ring(1,true)+'</div></div>'
  }
  function cell(i){
@@ -71,7 +71,7 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
  const nameOf=id=>B.set(id)?.short||B.book(id).tab
  const anyCover=(id,r)=>B.set(id)?setCover(id,r):cover(B.book(id).cover,r)
  const crafting=()=>!!B.book(s.sach.chon)
- const canRead=id=>s.sach.tq[id]>0&&B.readable(s,id)&&B.level(s,id)<B.TOP
+ const canRead=id=>B.canRead(s,id)
  const calls=b=>B.bookOpen(s,b.id)||B.canBind(s,b.id)||b.skills.some(k=>canRead(k.id))
  const setRank=id=>s.sach.bo[id]?s.sach.bo[id]+3:-1
  // Màn Công pháp chỉ bày thứ đã có: skill đã học hoặc còn tàn quyển, bộ có ít nhất một thứ như vậy.
@@ -87,17 +87,17 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
  function setPanel(b){
   const has=s.sach.bo[b.id],n=B.gathered(s,b.id),b0=P.build(),on=B.heart(s,b0)?.id===b.id,all=b.skills.some(k=>canRead(k.id))
   const act=B.bookOpen(s,b.id)?btn('docbo:'+b.id,has?'Đọc quyển Đỏ':'Đọc quyển Cam',true):B.canBind(s,b.id)?btn('hopbo:'+b.id,'Hợp thành quyển',true):all?btn('docdu:'+b.id,'Đọc tàn quyển',true):''
-  return '<div class="boThe" style="--bo:'+b.color+'">'+btn('trang:bo-'+b.id,setCover(b.id,setRank(b.id))+'<span><strong>'+b.name+'</strong><small>'+b.phai+' · '+B.LINES[b.src]+(has?'':' · '+n+'/8 skill')+'</small>'+(has?seal(has+3):'')+'<em>'+(on?'Chân ý đang chạy':'Xem Chân ý ›')+'</em></span>').replace('class="','class="boDau ')+
+  return '<div class="boThe" style="--bo:'+b.color+'">'+btn('trang:bo-'+b.id,setCover(b.id,setRank(b.id))+'<span><strong>'+b.name+'</strong><small>'+b.phai+' · '+B.LINES[b.src]+(has===1?s.sach.qc[b.id]?' · Đỏ '+s.sach.qc[b.id]+'/'+B.RED:'':has?'':' · '+n+'/8 skill')+'</small>'+(has?seal(has+3):'')+'<em>'+(on?'Chân ý đang chạy':'Xem Chân ý ›')+'</em></span>').replace('class="','class="boDau ')+
    '<div class="boKi">'+b.skills.filter(gotSkill).map(k=>{
     const lv=B.level(s,k.id),worn=B.worn(b0,k.id)
     return btn('trang:'+k.id,icon(k.id)+(k.active?'<s>Chủ động</s>':'')+dot(canRead(k.id))+'<span>'+k.name+'</span>'+(lv?pips(lv):'<small>Có tàn quyển</small>'),worn).replace('class="','class="ki'+(lv?' ':' chua '))
    }).join('')+'</div><div class="boNut">'+act+(n>1?btn('vanbo:'+b.id,'Vận cả bộ',!act):'')+(full()&&n<8?btn('timsach:'+b.id,'Tìm thêm'):'')+'</div></div>'
  }
  function wornPage(){
-  const all=full(),sets=B.sets.filter(gotSet),b=shownSet()
+  const all=full(),sets=B.sets.filter(gotSet),b=shownSet(),over=Math.floor(B.surplus(s)/B.SWAP)
   return '<div class="cp">'+(all?refund():'')+circle()+force()+(all&&s.sach.qua.length?'<div class="cpGift">'+bia(6,s.sach.qua[0])+'<p>Có <b>'+s.sach.qua.length+'</b> phần quà công pháp chưa nhận.</p>'+btn('timsach','Đi nhận',true)+'</div>':'')+
    (sets.length>1?shelf(sets.map(v=>pick('xemsach',v,setCover(v.id,setRank(v.id)),v.short,v===b,calls(v))),6):'')+(b?setPanel(b):'')+
-   (B.unread(s).length>1?btn('docdu','Đọc hết '+B.unread(s).reduce((n,id)=>n+s.sach.tq[id],0)+' tàn quyển'):'')+(B.surplus(s)>1?btn('doithua','Đổi '+(B.surplus(s)&~1)+' tàn quyển thừa lấy '+(B.surplus(s)>>1)+' vé'):'')+'</div>'
+   (B.unread(s).length>1?btn('docdu','Đọc hết '+'tàn quyển'):'')+(over?btn('doithua','Đổi '+over*B.SWAP+' tàn quyển thừa lấy '+over+' vé'):'')+'</div>'
  }
  // Màn tham ngộ: chọn quyển muốn tìm, xin sách, lật từng lá.
  const pct=n=>(+(n*100).toFixed(1)).toString().replace('.',',')+'%'
@@ -147,8 +147,8 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
    ...B.books.flatMap(b=>s.sach.cuon[b.id].map((n,r)=>({id:b.id,r,n,img:cover(b.cover,r),name:b.name,b}))).filter(v=>v.n).sort((x,y)=>y.r-x.r)]
   if(!list.length)return '<div class="cpEmpty">'+bia(6)+'<p>Chưa có quyển công pháp nào.</p>'+btn('timsach','Tham ngộ',true)+'</div>'
   const now=list.find(v=>picked&&v.id===picked[0]&&v.r===picked[1])||list[0],lv=now.k?B.level(s,now.id):0
-  const [text,act]=now.whole?['Đọc xong học trọn bộ và mở Chân ý.',B.bookOpen(s,now.id)?btn('docbo:'+now.id,'Đọc',true):'<small>'+(P.stats().realm?'Tới Kết Đan mới đọc được quyển thứ hai':'Tới Trúc Cơ mới đọc được')+'</small>']:
-   now.k?[B.say(s,now.id,Math.min(B.TOP,lv+1))+'.',lv>=B.TOP?'<small>Đã đủ '+B.TOP+' trọng</small>':B.readable(s,now.id)?btn('doc:'+now.id,lv?'Đọc · Lên trọng '+(lv+1):'Đọc · Học skill',true):'<small>'+stages[B.LEARN.findIndex(v=>v>=now.r)]+' mới đọc được</small>']:
+  const [text,act]=now.whole?[s.sach.bo[now.id]===1?'Đọc '+B.RED+' quyển thì cả bộ lên bậc Đỏ, đủ '+B.TOP+' trọng.':s.sach.bo[now.id]?'Đã có quyển Đỏ, đọc thì đổi thành '+B.OVER+' vé.':'Đọc xong học trọn bộ và mở Chân ý.',B.bookOpen(s,now.id)?btn('docbo:'+now.id,'Đọc',true):'<small>'+(!P.stats().realm?'Tới Trúc Cơ mới đọc được':P.stats().realm<2?'Tới Kết Đan mới lên bậc Đỏ':'Còn thiếu '+(B.RED-now.n)+' quyển')+'</small>']:
+   now.k?[B.say(s,now.id,Math.min(B.TOP,lv+1))+'.',lv>=B.TOP?'<small>Đã đủ '+B.TOP+' trọng</small>':canRead(now.id)?btn('doc:'+now.id,lv?'Đọc '+B.fee(s,now.id)+' cuốn · Lên trọng '+(lv+1):'Đọc · Học skill',true):B.readable(s,now.id)?'<small>Cần '+B.fee(s,now.id)+' cuốn để lên trọng '+(lv+1)+'</small>':'<small>'+stages[B.LEARN.findIndex(v=>v>=now.r)]+' mới đọc được</small>']:
    [now.r<5?'Hai cuốn '+ranks[now.r]+' hợp thành một cuốn '+ranks[now.r+1]+'.':'Bậc cao nhất.',btn('trang:'+now.b.pages[0].id,'Đọc',now.n<2||now.r>4)+(now.n>1&&now.r<5?btn('hop:'+now.id+':'+now.r,'Hợp nhất',true):'')]
   return '<div class="cpBag">'+list.map(v=>btn('ke:'+v.id+':'+v.r,v.img+'<em>'+v.n+'</em>',v===now).replace('class="','style="'+tone(v.r)+'" aria-label="'+v.name+' '+ranks[v.r]+', '+v.n+' cuốn" class="')).join('')+'</div>'+
    '<div class="itemCard sachCard">'+now.img+'<div><strong>'+now.name+'</strong><span>'+seal(now.r)+' Đang có <b>'+now.n+'</b></span></div><p>'+text+'</p>'+act+'</div>'+
@@ -188,7 +188,7 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
  // Trang đầu của một bộ: Chân ý.
  function intro(b,list){
   const has=s.sach.bo[b.id],b0=P.build(),n=B.count4(b0,b.id),on=B.heart(s,b0)?.id===b.id,got=B.gathered(s,b.id)
-  const state=on?'Chân ý đang chạy':has?(b0.phap.tam===b.id?'Đang vận '+n+'/'+B.HEART+' skill cùng bộ':'Chưa chọn làm quyển chủ tu'):'Đã học '+got+'/8 skill. Đủ 8 thì tự hợp thành quyển Cam'
+  const state=on?'Chân ý đang chạy':has?(b0.phap.tam===b.id?'Đang vận '+n+'/'+B.HEART+' skill cùng bộ':'Chưa chọn làm quyển chủ tu'):B.ripe(s,b.id)+'/8 skill tới trọng '+B.RIPE
   const act=B.bookOpen(s,b.id)?btn('docbo:'+b.id,'Đọc quyển',true):B.canBind(s,b.id)?btn('hopbo:'+b.id,'Hợp thành quyển',true):has&&b0.phap.tam!==b.id?btn('chutu:'+b.id,'Chủ tu',true):''
   return sheet('<small>'+b.phai+'</small><h3 class="dai">'+b.name+'</h3><div class="docHinh bia">'+setCover(b.id,setRank(b.id))+'</div>'+(has?seal(has+3):'<b class="bac none">Chưa có quyển</b>')+
    '<div class="docViec"><small>Chân ý</small><p>'+B.sayHeart(b.id,has||1)+'</p></div><p class="docCu">Hợp với: '+b.want+'</p><b class="docCo">'+state+'</b><div class="docNut">'+act+(got>1?btn('vanbo:'+b.id,'Vận cả bộ',!act):'')+'</div>',0,list.length)
@@ -198,7 +198,7 @@ function manualView(P,s,btn,{slots,band,meter,dot,ledgers=[],full=()=>true,itemI
  function skillPage(k,i,n){
   const lv=B.level(s,k.id),on=B.worn(P.build(),k.id),have=s.sach.tq[k.id]||0,ok=canRead(k.id),show=Math.max(1,lv)
   const next=lv&&lv<B.TOP?'<p class="docCu">Trọng '+(lv+1)+': '+vi(k.v[lv-1])+' → '+vi(k.v[lv])+'</p>':''
-  const where=ok?'Có '+have+' tàn quyển':have&&lv<B.TOP?stages[B.LEARN.findIndex(v=>v>=k.rank)]+' mới đọc được':lv>=B.TOP?'Đã đủ '+B.TOP+' trọng':lv?'Có thêm tàn quyển thì lên trọng':'Tìm tàn quyển bằng vé tham ngộ, hoặc đọc quyển Cam'
+  const where=lv>=B.TOP?'Đã đủ '+B.TOP+' trọng':have&&!B.readable(s,k.id)?stages[B.LEARN.findIndex(v=>v>=k.rank)]+' mới đọc được':lv||have?'Tàn quyển '+have+'/'+B.fee(s,k.id):'Tìm tàn quyển bằng vé tham ngộ, hoặc đọc quyển Cam'
   return sheet('<small>'+B.set(k.set).name+'</small><h3'+(k.name.length>16?' class="dai"':'')+'>'+k.name+'</h3><div class="docHinh">'+icon(k.id)+'<span>'+(k.active?'Tự tung<b>mỗi '+k.every+' giây</b>':'Bị động<b>'+B.LINES[k.src]+'</b>')+'</span></div>'+
    '<div class="docTrong">'+seal(k.rank)+(lv?pips(lv):'<b class="bac none">Chưa học</b>')+'</div><p class="docLoi">'+B.say(s,k.id,show)+'</p>'+next+'<b class="docCo">'+where+'</b>'+
    '<div class="docNut">'+(ok?btn('doc:'+k.id,lv?'Lên trọng '+(lv+1):'Học',true):'')+(lv?btn('vancong:'+k.id,on?'Thu công':'Vận công',!on&&!ok):'')+'</div>',i,n)

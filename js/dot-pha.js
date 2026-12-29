@@ -58,7 +58,7 @@ window.LinhDotPha=(()=>{
    }}
  }
  const slots=()=>window.LinhSlots,file=name=>slots()?.url(name)||''
- const names=(v,realm)=>[v.dir+'nen-xa',v.dir+'nen-gan','tc-tu',...v.sheets,v.sit,v.stand,'hero-rest-r'+realm]
+ const names=(v,realm)=>[v.dir+'nen-xa',v.dir+'nen-gan','tc-tu',...v.sheets,v.sit,v.stand,...LinhNguoi.acts.map(a=>LinhNguoi.name(realm,a))]
  const has=realm=>!!films[realm]&&names(films[realm],realm).every(n=>slots()?.has(n))
  const urls=realm=>has(realm)?names(films[realm],realm).map(file):[]
  const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
@@ -71,7 +71,7 @@ window.LinhDotPha=(()=>{
   function start(){
    const v=films[realm],node=document.createElement('section')
    node.className='dotPha';node.setAttribute('aria-label','Đột phá '+name)
-   node.innerHTML='<canvas width="720" height="1280"></canvas><button class="dpSkip">Bỏ qua</button><button class="dpPush" hidden>'+(v.push||'Chạm để xung quan')+'</button>'
+   node.innerHTML='<canvas width="'+360*(window.LinhNet||2)+'" height="'+640*(window.LinhNet||2)+'"></canvas><button class="dpSkip">Bỏ qua</button><button class="dpPush" hidden>'+(v.push||'Chạm để xung quan')+'</button>'
    root.append(node)
    const c=node.querySelector('canvas').getContext('2d'),push=node.querySelector('.dpPush'),skip=node.querySelector('.dpSkip')
    const cue=id=>{if(!document.hidden)window.LS?.sound(id)}
@@ -90,7 +90,7 @@ window.LinhDotPha=(()=>{
    const pha=(name,i,size,alpha=1)=>part(name,i,X,GROUND+8,size,.5,440/512,alpha)
    const body=(name,i,dark=0)=>{
     if(dark)c.filter='brightness('+(1-dark)+')'
-    cell(img(name),8,2,i,X,GROUND,158,.5,221/256);c.filter='none'
+    LinhNguoi.draw(c,name,16,i,X,GROUND,158);c.filter='none'
    }
    // Tay người chơi, hoặc tự phá sau hai giây.
    function smash(){
@@ -103,7 +103,7 @@ window.LinhDotPha=(()=>{
     const zoom=still?1.05:broke?1.05+.16*Math.max(0,1-b*1.6):1.05+.16*ease(t/3.5)
     // Có bảng kết quả thì máy quay nhích xuống để người không bị che.
     const lift=shown?(still?1:ease((t-shown)/.5)):0
-    c.setTransform(2,0,0,2,0,0);c.fillStyle='#1b2529';c.fillRect(0,0,W,H)
+    c.setTransform(window.LinhNet||2,0,0,window.LinhNet||2,0,0);c.fillStyle='#1b2529';c.fillRect(0,0,W,H)
     // Mọi thứ vẽ theo GROUND, cả cảnh dời theo mặt đài của từng nền.
     const off=v.stone-GROUND
     c.save();c.translate(X+Math.sin(t*61)*shake*.5,GROUND-60+off-(72+off*.7)*lift+Math.cos(t*53)*shake*.5);c.scale(zoom+.22*lift,zoom+.22*lift);c.translate(-X,60-GROUND)
@@ -132,7 +132,7 @@ window.LinhDotPha=(()=>{
      c.fillStyle='#0a121255';c.beginPath();c.ellipse(X,GROUND+1,30,7,0,0,7);c.fill()
      // Bóng đen giữa cột sáng rồi mới lộ áo mới.
      const seen=ease((b-1)/.7)
-     if(b>4)cell(img('hero-rest-r'+realm),8,2,still?0:Math.floor(t*6.25)%8,X,GROUND,158,.5,221/256)
+     if(b>4)LinhNguoi.stand(c,realm,t,X,GROUND,158,{still})
      else body(b<.5?v.sit:v.stand,b<.5?15:Math.min(15,Math.floor((b-.5)*5.2)),b<1.7?.92*(1-seen):0)
      v.over?.({b,cell:part})
     }

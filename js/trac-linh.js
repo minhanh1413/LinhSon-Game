@@ -7,8 +7,8 @@ window.LinhTracLinh=(()=>{
  const scene=()=>({
   bg:moi('tl-nen')||base+'cave18/rooms/dot-pha/bg.webp',floor:moi('tl-nen')?417:476,
   stone:moi('tl-da'),reach:moi('hero-trac-r0'),icon:moi('icon-linh-can'),
-  rest:moi('hero-rest-r0'),strike:moi('hero-strike-r0'),gather:moi('rise-gather'),burst:moi('rise-break')})
- const urls=()=>{const v=scene();return [v.bg,v.stone,v.reach,v.icon,v.rest,v.strike,v.gather,v.burst].filter(Boolean)}
+  rest:moi('hv-r0-dung'),gather:moi('rise-gather'),burst:moi('rise-break')})
+ const urls=()=>{const v=scene();return [v.bg,v.stone,v.reach,v.icon,v.rest,v.gather,v.burst].filter(Boolean)}
  // Nhuộm một sheet theo màu, giữ nguyên nét và độ trong. Mỗi màu chỉ nhuộm một lần.
  const dyed=new Map()
  function dye(img,color){
@@ -36,7 +36,7 @@ window.LinhTracLinh=(()=>{
   function start(){
    const art=scene(),node=document.createElement('section')
    node.className='tracLinh';node.setAttribute('aria-label','Trắc linh căn')
-   node.innerHTML='<canvas width="720" height="1280"></canvas>'+(later?'<button class="tlLater">Để sau</button>':'')+'<div class="tlPanel" aria-live="polite"></div>'
+   node.innerHTML='<canvas width="'+360*(window.LinhNet||2)+'" height="'+640*(window.LinhNet||2)+'"></canvas>'+(later?'<button class="tlLater">Để sau</button>':'')+'<div class="tlPanel" aria-live="polite"></div>'
    root.append(node)
    const c=node.querySelector('canvas').getContext('2d'),panel=node.querySelector('.tlPanel')
    const img=src=>src?window.LinhLoad.image(src):null
@@ -56,7 +56,7 @@ window.LinhTracLinh=(()=>{
     return lit.length?Can.elements[lit[lit.length-1]].color:'#7fae96'
    }
    function paint(){
-    c.setTransform(2,0,0,2,0,0);c.fillStyle='#efe6cf';c.fillRect(0,0,W,H)
+    c.setTransform(window.LinhNet||2,0,0,window.LinhNet||2,0,0);c.fillStyle='#efe6cf';c.fillRect(0,0,W,H)
     const bg=img(art.bg)
     if(bg?.naturalWidth)c.drawImage(bg,0,GROUND-art.floor,W,H)
     const now=color(),u=ritual>=0?t-ritual:0,strength=ritual>=0?Math.min(1,.4+u*.35):lit.length?Math.max(.45,1-(t-glowAt)*.4):.55
@@ -73,9 +73,8 @@ window.LinhTracLinh=(()=>{
      const m=img(art.gather)
      if(m?.naturalWidth)cell(dye(m,now),8,2,still?8:Math.floor(t*(ritual>=0?16:9))%16,STONE,GROUND-62,150,.5,.5,.35+strength*.65)
     }
-    if(ritual>=0&&art.reach)cell(img(art.reach),8,2,Math.min(11,Math.floor(u*9)),HERO,GROUND,146,.5,221/256)
-    else if(ritual>=0&&art.strike)cell(img(art.strike),8,4,Math.min(4,Math.floor(u*8)),HERO,GROUND,146,.5,221/256)
-    else cell(img(art.rest),8,2,still?0:Math.floor(t*6.25)%8,HERO,GROUND,146,.5,221/256)
+    if(ritual>=0&&art.reach)LinhNguoi.draw(c,'hero-trac-r0',16,Math.min(11,Math.floor(u*9)),HERO,GROUND,146)
+    else LinhNguoi.stand(c,0,t,HERO,GROUND,146,{still})
     if(ritual>=0&&u>2.2&&u<3&&!still){const m=img(art.burst);if(m?.naturalWidth)cell(dye(m,now),8,2,Math.min(15,Math.floor((u-2.2)*20)),STONE,GROUND-62,260)}
    }
    const option=(i,mark,text,small='')=>'<button data-tl="'+i+'">'+mark+'<span>'+text+(small?'<small>'+small+'</small>':'')+'</span></button>'

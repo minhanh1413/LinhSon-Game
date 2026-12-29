@@ -208,7 +208,7 @@ function side(force=false){
  const key=[tab,selected,drawer,s.l.join(),s.learn.join(),s.mode,s.w,s.shield,s.great,...arts.map((a,i)=>+canLearn(i)),floor(s.qi/100)].join('/');
  if(!force&&key===signature)return;signature=key;
  $('identity').textContent=gear(7)?'Vân Du':'Hàn Lập';
- $('portrait').src=gear(7)?'assets/sprites/avatar.webp':gear(5)||max(...s.l)>=4?'assets/frames/azure/01-01.webp':'assets/frames/hero/01-01.webp';
+ 
  $('bar').replaceChildren();$('branches').replaceChildren();
  for(let j=0;j<4;j++){
   const alert=arts.some((_,i)=>floor(i/6)===j&&canLearn(i));

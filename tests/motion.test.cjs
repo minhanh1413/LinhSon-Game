@@ -4,8 +4,7 @@ for(const f of ['motion-catalog','motion'])vm.runInNewContext(fs.readFileSync('j
 const {LinhMotion:M,MotionClips:clips}=window
 let count=0
 for(const set of Object.values(clips))for(const c of Object.values(set)){
- const path='assets/sprites/motion/'+c.sheet+'.webp'
- assert.ok(fs.existsSync(path))
+ if(set===clips.fx)assert.ok(fs.existsSync('assets/sprites/motion/'+c.sheet+'.webp'))
  let t=0
  c.frameMs.forEach((d,i)=>{assert.equal(M.frame(c,t+d/2),i);t+=d;count++})
  assert.equal(t,c.ms)

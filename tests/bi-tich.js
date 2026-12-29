@@ -32,22 +32,23 @@ same(B.draw(s,'than',lucky([.5,.1,.1,.6])),{got:[{skill:'hoi-kiem',rank:0}]},'m�
 same(B.draw(s,'than',lucky([.5,.99,.1,.1])),{got:[{skill:'hop-kiem',rank:3}]},'bậc Tím')
 same([s.sach.tq,s.tickets],[{'hoi-kiem':1,'hop-kiem':1},398],'vào túi')
 expect(B.draw(s,'hoa',lucky([.001])).got[0].set==='hoa'&&s.sach.qc.hoa===1&&s.pity[0]===0,'may mắn ra quyển Cam đúng bộ')
-{let n=0;for(let i=0;i<80;i++)n+=B.draw(s,'phu',()=>.5).got.filter(v=>v.set).length;expect(n===1&&s.sach.qc.phu===1,'lượt 80 chắc được quyển Cam')}
+{let n=0;for(let i=0;i<B.CAM;i++)n+=B.draw(s,'phu',()=>.5).got.filter(v=>v.set).length;expect(n===1&&s.sach.qc.phu===1,'lượt cuối chắc được quyển Cam')}
 s.tickets=0;expect(B.draw(s,'than',()=>0)===null&&s.tickets===0,'hết vé thì thôi')
 s.tickets=99;s.sach.tan.dan=14;same(B.draw(s,'dan',lucky([.5,.7])),{whole:0,books:1,scraps:3},'sách nghề vẫn ra tàn trang')
 
 // Đọc sách
-s.sach=B.fresh();s.sach.tq={'khai-thuc':7,'kiem-tran':1};s.sach.qc={than:3}
+s.sach=B.fresh();s.sach.tq={'khai-thuc':15,'kiem-tran':1};s.sach.qc={than:5}
 expect(!B.read(s,'kiem-tran')&&!B.readBook(s,'than')&&!B.read(s,'hop-kiem'),'Luyện Khí chỉ đọc tới Lam')
-same([1,2,3,4,5,6,7].map(()=>B.read(s,'khai-thuc')),[1,2,3,4,5,0,0],'mỗi tàn quyển một trọng, tối đa năm')
-expect(s.sach.tq['khai-thuc']===2&&B.trade(s)===1&&!s.sach.tq['khai-thuc'],'hai quyển thừa đổi một vé')
+same([1,2,3,4,5,6,7].map(()=>B.read(s,'khai-thuc')),[1,2,3,4,5,0,0],'11 tàn quyển lên đủ năm trọng')
+expect(s.sach.tq['khai-thuc']===4&&B.trade(s)===1&&!s.sach.tq['khai-thuc'],'bốn quyển thừa đổi một vé')
 s.up=true;expect(B.read(s,'kiem-tran')===1,'Trúc Cơ đọc được Tím')
 expect(B.readBook(s,'than')===1&&s.sach.bo.than===1&&B.set('than').skills.every(k=>s.sach.sk[k.id]>=3)&&s.sach.sk['khai-thuc']===5,'quyển Cam học cả bộ, không hạ trọng cũ')
-expect(!B.readBook(s,'than'),'quyển thứ hai cần Kết Đan');s.coreRealm=2
+expect(!B.readBook(s,'than'),'lên Đỏ cần Kết Đan');s.coreRealm=2
+s.sach.qc.than=2;expect(!B.readBook(s,'than'),'lên Đỏ cần ba quyển');s.sach.qc.than=4
 expect(B.readBook(s,'than')===2&&s.sach.sk['hoi-kiem']===5,'lên Đỏ thì đủ năm trọng')
 {const had=s.tickets;expect(B.readBook(s,'than')===3&&s.tickets===had+B.OVER&&!s.sach.qc.than,'dư nữa thì ra vé')}
 for(const k of B.set('moc').skills.slice(0,7))s.sach.sk[k.id]=1
-expect(!B.bind(s,'moc'),'thiếu một skill');s.sach.sk['hop-kich']=1;expect(B.bind(s,'moc')&&s.sach.bo.moc===1&&!B.bind(s,'moc'),'đủ tám tàn quyển hợp thành quyển Cam')
+expect(!B.bind(s,'moc'),'thiếu một skill');s.sach.sk['hop-kich']=1;expect(!B.bind(s,'moc'),'chưa đủ trọng');for(const k of B.set('moc').skills)s.sach.sk[k.id]=3;expect(B.bind(s,'moc')&&s.sach.bo.moc===1&&!B.bind(s,'moc'),'đủ tám tàn quyển hợp thành quyển Cam')
 
 // Vận công
 const b=p.build();b.phap=B.bare();b.ids=[];s.coreRealm=0;s.up=false
